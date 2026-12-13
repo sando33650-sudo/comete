@@ -1,6 +1,6 @@
-# Comète — Flipper roguelike · v1.0
+# Comète — Flipper roguelike · v1.2
 
-Flipper néon et cosmique jouable au doigt, en plein écran, sur iPad (portrait ou paysage). Chaque course traverse 3 actes de 3 manches. Chaque manche impose un score à atteindre, et la troisième manche de chaque acte est un boss. Entre les manches, la boutique propose des reliques, des améliorations de la table et des charmes.
+Flipper néon et cosmique jouable au doigt, en plein écran, sur iPad (portrait ou paysage). Chaque course traverse 3 mondes (actes) de 3 manches, chacun sur sa propre table. Chaque manche impose un score à atteindre, et la troisième manche de chaque acte est un boss. Entre les manches, la boutique propose des reliques, des améliorations de la table et des charmes.
 
 ## Installer sur iPad comme une application (PWA)
 
@@ -8,7 +8,7 @@ Une PWA doit être servie depuis une adresse web en HTTPS. La méthode ci-dessou
 
 ### GitHub Pages (recommandé)
 
-1. Dans l'app **Fichiers**, touche `comete-pwa-v1.0.zip` pour le décompresser.
+1. Dans l'app **Fichiers**, touche `comete-pwa-v1.2.zip` pour le décompresser.
 2. Dans Safari, connecte-toi sur **github.com** → **New repository** → nom `comete` → **Public** → **Create repository**.
 3. Touche **uploading an existing file**, puis sélectionne **tous les fichiers** du dossier décompressé (`index.html`, `sw.js`, `manifest.webmanifest`, les `icon-*.png` et les `splash-*.png`) → **Commit changes**.
 4. **Settings** → **Pages** → *Build and deployment* : Source **Deploy from a branch**, branche **main**, dossier **/(root)** → **Save**. Attends une à deux minutes.
@@ -21,35 +21,67 @@ L'icône Comète apparaît sur l'écran d'accueil. Le jeu s'ouvre en plein écra
 
 Sur `vercel.com/drop`, choisis directement le fichier `.zip`. Sans compte, le déploiement est temporaire ; avec un compte gratuit, l'adresse est permanente. Ensuite, même étape 6.
 
-### Mettre à jour
+### Mettre à jour (vers la v1.2)
 
-Remplace les fichiers dans le dépôt (même procédure d'envoi). Le jeu détecte la nouvelle version à l'ouverture suivante (stratégie réseau d'abord, cache en secours).
+1. Décompresse `comete-pwa-v1.2.zip` dans **Fichiers**.
+2. Sur github.com, ouvre le dépôt `comete` → **Add file** → **Upload files** → sélectionne **tous les fichiers** du dossier décompressé → **Commit changes** (les fichiers de même nom sont remplacés).
+3. Attends une à deux minutes (onglet **Actions** : coche verte), puis ouvre l'app Comète sur l'iPad. Si l'ancienne version s'affiche encore, ferme complètement l'app (balayage vers le haut) et rouvre-la.
+
+La course en cours et la progression sont conservées (v1.0 et v1.1) : les reliques de la v1.0 qui ont changé sont converties, celles qui ont disparu sont remboursées en éclats ✦. Une course v1.1 reprise en monde 2 ou 3 passe directement sur la nouvelle table du monde.
 
 ## Contrôles
 
 | Action | Tactile | Clavier |
 |---|---|---|
-| Flipper gauche | Toucher la moitié gauche de l'écran (maintenir = flipper levé) | Z, ←, Maj gauche |
-| Flipper droit | Toucher la moitié droite | M, →, Maj droite |
+| Flippers gauches | Toucher la moitié gauche de l'écran (maintenir = flippers levés) | Z, ←, Maj gauche |
+| Flippers droits | Toucher la moitié droite | M, →, Maj droite |
 | Lanceur | Glisser vers le bas puis relâcher (la force dépend de la course) | Espace (maintenir) |
 | Secousse | Glissement rapide vers le haut (attention au TILT) | ↑ |
 | Pause | Bouton ❚❚ | Échap |
 
+## Nouveautés v1.2 — une table par monde
+
+| Monde | Table | Ce qui change |
+|---|---|---|
+| 1 · La Nébuleuse | **Comète** | La table d'origine : 2 flippers, 1 rampe, trou noir, orbites. |
+| 2 · La Ceinture | **Tourbillon** | 3 flippers (un flipper supérieur droit nourri par l'orbite), 2 rampes qui se croisent en X et ramènent la bille vers le flipper opposé, 2 disques tournants qui s'emballent pendant la « tempête » (verrou allumé, multibille), « œil » central fermé par un iris : il s'ouvre verrou allumé, en multibille ou 12 s après un N·O·V·A complété. |
+| 3 · Le Cœur galactique | **Singularité** | 4 flippers sur deux niveaux : un **pont supérieur** (couloirs N·O·V·A, bumpers, cibles tombantes et fixes, 2 flippers) qui se vide par le centre vers le plateau du bas. On y monte par 2 rampes, par l'orbite ou par le **trou de ver** (le trou noir renvoie la bille sur le pont). L'orbite fait le tour du pont et redescend par la sortie droite (boucle). **Multibille à 4 billes.** |
+
+- Tous les flippers d'un même côté battent avec le même bouton.
+- La nouvelle table est annoncée au choix de route et à l'intro de la première manche du monde ; le codex et l'aide décrivent les trois tables. Le fond des menus montre la table du monde en cours.
+- Phénomènes et boss se placent automatiquement sur chaque table.
+- Robustesse : détection des billes coincées qui « tremblent » sans avancer (relance automatique), une bille posée au fond du trou noir est capturée.
+- Inspirations : Whirlwind (disques tournants, flipper supérieur), Black Knight (plateau supérieur, 4 flippers, rampes qui y montent), Twilight Zone (flipper intermédiaire).
+
+## Nouveautés v1.1
+
+- **Familles de reliques** : 46 reliques réparties en 6 familles (Fournaise, Trajectoire, Constellation, Gravité, Fortune, Gardien). Réunis-en 2 puis 4 de la même famille pour des bonus d'ensemble. La boutique propose plus souvent les familles déjà commencées.
+- **Reliques à déclencheurs** : en jeu, l'icône d'une relique s'illumine et affiche son effet (« +1 × », « Foudre ! »…). Certaines grandissent pendant toute la course (compteur sur l'icône).
+- **Décompte de fin de bille** façon Balatro : flux × multiplicateur, puis chaque relique de fin de bille s'applique ligne par ligne. Toucher l'écran accélère le décompte.
+- **Traits des éléments** : aux niveaux 3 et 5, chaque élément de la table gagne un trait (bumpers électriques puis pulsar, rampe double…) et change d'aspect.
+- **Phénomènes de secteur** : chaque route impose un phénomène qui modifie physiquement la table (astéroïde errant, portails, comète filante, satellites, amas, pluie de météores).
+- **Missions de 30 s** lancées par les cibles fixes et le trou noir.
+- **Boss incarnés** : le boss occupe le centre de la table, sa barre de vie est l'objectif, le frapper inflige des dégâts bonus et ses attaques sont annoncées. Le boss final a 3 phases.
+- **Menus redessinés** : icônes vectorielles néon, cartes lisibles (famille, rareté, mots-clés en couleur, ligne de synergie), fiche détaillée au toucher, résumé de construction en haut des écrans.
+- Correctif : avec l'anomalie « Rampe scellée », une bille pouvait rester coincée dans l'entonnoir de la rampe.
+
 ## Règles en bref
 
 - **Bonus × multiplicateur** : chaque cible remplit le *flux* ; à la fin de chaque bille, flux × multiplicateur s'ajoute au score. Les couloirs **N·O·V·A** (décalés par les flippers) augmentent le multiplicateur ; la rampe et les boucles allument un couloir.
-- **Multibille** : abattre les 4 cibles tombantes allume le verrou et dégage le trou noir ; deux verrous lancent le multibille (jackpots sur la rampe et les orbites, super jackpot au trou noir).
+- **Multibille** : abattre les 4 cibles tombantes allume le verrou et dégage le trou noir ; deux verrous lancent le multibille (jackpots sur les rampes et les orbites, super jackpot au trou noir). 3 billes sur Comète et Tourbillon, 4 sur Singularité.
 - **Combos** : rampe, orbites et trou noir enchaînés en moins de 4 s.
 - **Sauvegarde de bille** de 10 s au lancement, **kickback** à gauche (cibles fixes), **skill shot** sur la lettre clignotante.
 - **Économie** : éclats ✦ gagnés en fin de manche (billes non jouées, dépassement de l'objectif, défi, intérêts).
-- **Contenu** : 33 reliques, 7 charmes, 8 éléments améliorables, 12 anomalies de secteur, 7 boss, 11 défis, 3 noyaux de départ, 6 niveaux d'ascension.
+- **Contenu** : 46 reliques en 6 familles, 16 traits d'éléments, 6 phénomènes, 6 missions, 7 boss incarnés, 11 anomalies, 7 charmes, 11 défis, 3 noyaux de départ, 6 niveaux d'ascension.
 
 ## Technique
 
-- Un seul `index.html` autonome (HTML + CSS + JavaScript, ~260 Ko), sans dépendance externe ni ressource réseau.
-- Physique 2D maison : pas fixe de 1 ms (1 000 Hz), flippers dynamiques (inertie finie, cône arrondi), restitution dépendante de la vitesse d'impact, rampe sur une seconde couche, pente de la table calibrée à partir des valeurs réelles (inclinaison ~6,5°, bille 27 mm).
+- Un seul `index.html` autonome (HTML + CSS + JavaScript, ~455 Ko), sans dépendance externe ni ressource réseau.
+- Physique 2D maison : pas fixe de 1 ms (1 000 Hz), flippers dynamiques (inertie finie, cône arrondi), restitution dépendante de la vitesse d'impact, rampes sur des couches dédiées (tracé « tortue » générique), pente de la table calibrée à partir des valeurs réelles (inclinaison ~6,5°, bille 27 mm).
 - Rendu Canvas 2D : couches statiques pré-rendues, sprites lumineux en mélange additif, qualité adaptative.
 - Audio 100 % synthétisé (Web Audio) : effets accordés à l'harmonie de la musique, musique générative par couches d'intensité (menu, jeu, boss, multibille).
 - Sauvegarde locale (localStorage) : progression, réglages et course en cours (reprise entre les manches).
 
-Les sources (`comete-sources-v1.0.zip`) contiennent les modules (`src/`), le script d'assemblage (`build.py`), le générateur d'icônes et les tests headless (physique, bot de jeu, simulation de courses, captures).
+- Tables décrites par des données (`src/03_table.js` pour Comète et les briques communes, `src/03b_tables.js` pour Tourbillon et Singularité) : ajouter une table = une définition `build(c)` + son entrée dans `D.TABLE_BY_ACT`.
+
+Les sources (`comete-sources-v1.2.zip`) contiennent les modules (`src/`), le script d'assemblage (`build.py`), le générateur d'icônes et les tests headless : empreinte de la table Comète (`test/table_fingerprint.js`), recherche de poches (`test/pockets.js`), carte des tirs (`test/shotmap.js`), robustesse par table (`test/table_chaos.js`, `test/table_mods.js`), courses complètes (`test/runsim2.js`), parcours navigateur (`test/v12_browser.py`).
