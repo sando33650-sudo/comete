@@ -1,6 +1,6 @@
-# Comète — Flipper roguelike · v1.2
+# Comète — Flipper roguelike · v2.0
 
-Flipper néon et cosmique jouable au doigt, en plein écran, sur iPad (portrait ou paysage). Chaque course traverse 3 mondes (actes) de 3 manches, chacun sur sa propre table. Chaque manche impose un score à atteindre, et la troisième manche de chaque acte est un boss. Entre les manches, la boutique propose des reliques, des améliorations de la table et des charmes.
+Flipper néon et cosmique jouable au doigt, en plein écran, sur iPad (portrait ou paysage). Chaque course traverse 3 mondes (actes) de 3 manches ; chaque monde a deux tables, et la route choisie décide de la table. Chaque manche impose un score à atteindre, et la troisième manche de chaque acte est un boss. Entre les manches, la boutique propose des reliques, des améliorations de la table et des charmes.
 
 ## Installer sur iPad comme une application (PWA)
 
@@ -8,9 +8,9 @@ Une PWA doit être servie depuis une adresse web en HTTPS. La méthode ci-dessou
 
 ### GitHub Pages (recommandé)
 
-1. Dans l'app **Fichiers**, touche `comete-pwa-v1.2.zip` pour le décompresser.
+1. Dans l'app **Fichiers**, touche `comete-pwa-v2.0.zip`, `comete-musiques-v2.0-1.zip` et `comete-musiques-v2.0-2.zip` pour les décompresser, puis déplace les musiques (`mus_*.mp3`) dans le dossier `assets` du premier. Sans elles, le jeu marche mais garde la musique générative de la v1.
 2. Dans Safari, connecte-toi sur **github.com** → **New repository** → nom `comete` → **Public** → **Create repository**.
-3. Touche **uploading an existing file**, puis sélectionne **tous les fichiers** du dossier décompressé (`index.html`, `sw.js`, `manifest.webmanifest`, les `icon-*.png` et les `splash-*.png`) → **Commit changes**.
+3. Touche **uploading an existing file**, puis sélectionne **tous les fichiers** du dossier décompressé (`index.html`, `sw.js`, `manifest.webmanifest`, les `icon-*.png`, les `splash-*.png` et le dossier `assets`) → **Commit changes**.
 4. **Settings** → **Pages** → *Build and deployment* : Source **Deploy from a branch**, branche **main**, dossier **/(root)** → **Save**. Attends une à deux minutes.
 5. Ouvre `https://TON-IDENTIFIANT.github.io/comete/` dans **Safari**.
 6. Bouton **Partager** → **Sur l'écran d'accueil** → laisse activée l'option d'ouverture en tant qu'app web → **Ajouter**.
@@ -21,13 +21,13 @@ L'icône Comète apparaît sur l'écran d'accueil. Le jeu s'ouvre en plein écra
 
 Sur `vercel.com/drop`, choisis directement le fichier `.zip`. Sans compte, le déploiement est temporaire ; avec un compte gratuit, l'adresse est permanente. Ensuite, même étape 6.
 
-### Mettre à jour (vers la v1.2)
+### Mettre à jour (vers la v2.0)
 
-1. Décompresse `comete-pwa-v1.2.zip` dans **Fichiers**.
+1. Décompresse `comete-pwa-v2.0.zip` et les deux archives de musiques dans **Fichiers**, et déplace les `mus_*.mp3` dans `assets`.
 2. Sur github.com, ouvre le dépôt `comete` → **Add file** → **Upload files** → sélectionne **tous les fichiers** du dossier décompressé → **Commit changes** (les fichiers de même nom sont remplacés).
 3. Attends une à deux minutes (onglet **Actions** : coche verte), puis ouvre l'app Comète sur l'iPad. Si l'ancienne version s'affiche encore, ferme complètement l'app (balayage vers le haut) et rouvre-la.
 
-La course en cours et la progression sont conservées (v1.0 et v1.1) : les reliques de la v1.0 qui ont changé sont converties, celles qui ont disparu sont remboursées en éclats ✦. Une course v1.1 reprise en monde 2 ou 3 passe directement sur la nouvelle table du monde.
+La course en cours et la progression sont conservées (v1.0, v1.1 et v1.2). Le dossier `assets` (peintures des tables, musiques, sons des boss) doit être envoyé avec les autres fichiers. Pour les versions précédentes : les reliques de la v1.0 qui ont changé sont converties, celles qui ont disparu sont remboursées en éclats ✦. Une course v1.1 reprise en monde 2 ou 3 passe directement sur la nouvelle table du monde.
 
 ## Contrôles
 
@@ -38,6 +38,33 @@ La course en cours et la progression sont conservées (v1.0 et v1.1) : les reliq
 | Lanceur | Glisser vers le bas puis relâcher (la force dépend de la course) | Espace (maintenir) |
 | Secousse | Glissement rapide vers le haut (attention au TILT) | ↑ |
 | Pause | Bouton ❚❚ | Échap |
+
+## Nouveautés v2.0 — 6 tables, graphismes et son refaits
+
+### Deux tables par monde
+Chaque route mène à l'une des deux tables du monde ; le boss se joue sur l'autre (on voit donc les deux tables à chaque monde).
+
+| Monde | Tables | Inspiration et mécanique |
+|---|---|---|
+| 1 · La Nébuleuse | **Comète** · **Carrousel** | Carrousel : flippers « zipper » (Bally *Bazaar*, 1966) — allume les deux soucoupes et les flippers s'allongent 20 s ; moyeu central entouré de 4 poteaux chromés qui tournent (plus vite verrou allumé et en multibille) ; 5 bumpers. |
+| 2 · La Ceinture | **Tourbillon** · **Vaisseau-mère** | Vaisseau-mère : bouclier d'énergie devant le hangar (*Medieval Madness*, *Attack from Mars*), à briser en plusieurs coups (bille captive ou tirs directs) ; détruit, il allume le verrou ; il se reforme plus solide. Bille captive dans son couloir. |
+| 3 · Le Cœur galactique | **Singularité** · **Champ de force** | Champ de force : mini-plateau sans flippers (*Twilight Zone*, Powerfield) ; la rampe y dépose la bille, chaque bouton allume un aimant qui la relance vers le trou du haut (gros bonus et verrou allumé). |
+
+- Les cartes de route montrent la table (plan miniature, nom, mécaniques) ; le codex et l'aide décrivent les 6 tables.
+- Équilibrage par simulation ; objectif ajusté pour Champ de force (−15 %).
+
+### Graphismes (rendu iPad Retina)
+- Chaque table a sa peinture cosmique (comète, planète à anneaux, galaxie spirale, géante gazeuse, trou noir, pulsar), générée hors ligne.
+- Matériaux : rails chromés à lueur néon, caoutchoucs, plastiques translucides, inserts en verre, ombres portées douces, rampes en plastique clair avec leur ombre.
+- Bille chromée à reflets, flippers en plastique ivoire, bumpers à anneau chromé, cibles sérigraphiées.
+- Les 7 boss sont peints (Colosse de roche et de lave, planète à anneaux, gemme d'or, cyclone, éclipse, dévoreur, étoile mourante), avec parties animées (yeux, gueule, éruptions, éclairs).
+- Tout est pré-rendu à la résolution de l'écran : 60 images/s conservées.
+
+### Son
+- 15 musiques originales : écran titre, boutique, un thème par monde (avec une couche « multibille » calée sur la mesure), un thème par boss.
+- Chaque boss a sa signature sonore : apparition, alerte, attaque, coup reçu, défaite.
+- Mixage pensé pour les haut-parleurs de l'iPad (graves déplacés vers la zone audible, compression, limiteur) ; les effets restent accordés à la musique en cours.
+- Les musiques se chargent à la demande ; en attendant (ou hors ligne), la musique générative de la v1 prend le relais.
 
 ## Nouveautés v1.2 — une table par monde
 
@@ -76,12 +103,13 @@ La course en cours et la progression sont conservées (v1.0 et v1.1) : les reliq
 
 ## Technique
 
-- Un seul `index.html` autonome (HTML + CSS + JavaScript, ~455 Ko), sans dépendance externe ni ressource réseau.
+- `index.html` (HTML + CSS + JavaScript, ~560 Ko) et un dossier `assets` (~12 Mo : 6 peintures de tables et 7 boss en WebP, 15 musiques et 7 banques de sons en MP3), sans dépendance externe.
 - Physique 2D maison : pas fixe de 1 ms (1 000 Hz), flippers dynamiques (inertie finie, cône arrondi), restitution dépendante de la vitesse d'impact, rampes sur des couches dédiées (tracé « tortue » générique), pente de la table calibrée à partir des valeurs réelles (inclinaison ~6,5°, bille 27 mm).
 - Rendu Canvas 2D : couches statiques pré-rendues, sprites lumineux en mélange additif, qualité adaptative.
-- Audio 100 % synthétisé (Web Audio) : effets accordés à l'harmonie de la musique, musique générative par couches d'intensité (menu, jeu, boss, multibille).
+- Audio : musiques et sons de boss rendus hors ligne (synthèse Python numpy/scipy, encodage MP3), bouclage sans couture, chargement à la demande ; effets synthétisés en direct (Web Audio) et accordés à la piste en cours.
 - Sauvegarde locale (localStorage) : progression, réglages et course en cours (reprise entre les manches).
 
-- Tables décrites par des données (`src/03_table.js` pour Comète et les briques communes, `src/03b_tables.js` pour Tourbillon et Singularité) : ajouter une table = une définition `build(c)` + son entrée dans `D.TABLE_BY_ACT`.
+- Tables décrites par des données (`src/03_table.js` pour Comète et les briques communes, `src/03b_tables.js` pour Tourbillon et Singularité, `src/03c_tables_v2.js` pour Carrousel, Vaisseau-mère et Champ de force) : ajouter une table = une définition `build(c)` + son entrée dans `D.TABLES_BY_ACT`.
+- Rendu v2 : `src/07c_render_v2.js` ; musique v2 : `src/01c_music_v2.js` ; générateurs hors ligne dans `tools/` (`tools/art/playfields.py`, `tools/art/bosses.py`, `tools/art/poster.py`, `tools/audio/music.py`, `tools/audio/boss_sfx.py`).
 
-Les sources (`comete-sources-v1.2.zip`) contiennent les modules (`src/`), le script d'assemblage (`build.py`), le générateur d'icônes et les tests headless : empreinte de la table Comète (`test/table_fingerprint.js`), recherche de poches (`test/pockets.js`), carte des tirs (`test/shotmap.js`), robustesse par table (`test/table_chaos.js`, `test/table_mods.js`), courses complètes (`test/runsim2.js`), parcours navigateur (`test/v12_browser.py`).
+Les sources (`comete-sources-v2.0.zip`) contiennent les modules (`src/`), le script d'assemblage (`build.py`), le générateur d'icônes et les tests headless : empreinte de la table Comète (`test/table_fingerprint.js`), recherche de poches (`test/pockets.js`), carte des tirs (`test/shotmap.js`), robustesse par table (`test/table_chaos.js`, `test/table_mods.js`), courses complètes (`test/runsim2.js`), parcours navigateur (`test/v2_browser.py`), moteur audio (`test/audio_v2.py`), aperçus (`test/preview.py`, `test/boss_preview.py`).
