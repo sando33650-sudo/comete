@@ -1,6 +1,6 @@
-# Comète — Flipper roguelike · v3.0
+# Comète — Flipper roguelike · v4.0
 
-Flipper roguelike jouable au doigt, en plein écran, sur iPad (portrait ou paysage). Chaque course traverse 3 mondes (actes) de 3 manches ; chaque monde a deux tables, et la route choisie décide de la table. Chaque manche impose un score à atteindre ; l'objectif passé, toutes les billes se jouent et le score monte d'étoile en étoile. La troisième manche de chaque acte est un boss. Entre les manches, la boutique propose des reliques, des améliorations de la table et des charmes.
+Flipper roguelike jouable au doigt, en plein écran, sur iPad (portrait ou paysage). Chaque course traverse 3 mondes (actes) de 3 manches ; chaque monde a trois ou quatre machines, et la route choisie décide de la table. Chaque manche impose un score à atteindre ; l'objectif passé, toutes les billes se jouent et le score monte d'étoile en étoile. La troisième manche de chaque acte est un boss. Entre les manches, la boutique propose des reliques, des améliorations de la table et des charmes.
 
 ## Installer sur iPad comme une application (PWA)
 
@@ -10,7 +10,7 @@ La suite ne sert qu'à héberger sa propre copie (gratuit, permanent, faisable e
 
 ### GitHub Pages (recommandé)
 
-1. Dans l'app **Fichiers**, touche `comete-pwa-v3.0.zip`, `comete-musiques-v2.0-1.zip` et `comete-musiques-v2.0-2.zip` pour les décompresser, puis déplace les musiques (`mus_*.mp3`) dans le dossier `assets` du premier. Sans elles, le jeu marche mais garde la musique générative de la v1.
+1. Dans l'app **Fichiers**, touche `comete-pwa-v4.0.zip`, `comete-musiques-v2.0-1.zip`, `comete-musiques-v2.0-2.zip` et `comete-musiques-v4.0.zip` pour les décompresser, puis déplace les musiques (`mus_*.mp3`) dans le dossier `assets` du premier. Sans elles, le jeu marche mais garde la musique générative de la v1.
 2. Dans Safari, connecte-toi sur **github.com** → **New repository** → nom `comete` → **Public** → **Create repository**.
 3. Touche **uploading an existing file**, puis sélectionne **tous les fichiers** du dossier décompressé (`index.html`, `sw.js`, `version.json`, `manifest.webmanifest`, les `icon-*.png`, les `splash-*.png` et le dossier `assets`) → **Commit changes**.
 4. **Settings** → **Pages** → *Build and deployment* : Source **Deploy from a branch**, branche **main**, dossier **/(root)** → **Save**. Attends une à deux minutes.
@@ -31,7 +31,7 @@ Sur `vercel.com/drop`, choisis directement le fichier `.zip`. Sans compte, le d�
 
 Pour publier une nouvelle version sur sa propre copie :
 
-1. Décompresse `comete-pwa-v3.0.zip` dans **Fichiers**. Depuis la v2.0, les musiques n'ont pas changé ; depuis une version plus ancienne, ajoute celles des deux archives `comete-musiques-v2.0-*.zip` dans `assets`.
+1. Décompresse `comete-pwa-v4.0.zip` et `comete-musiques-v4.0.zip` (machines ajoutées en v4.0) dans **Fichiers**, puis déplace les musiques dans `assets`. Depuis une version antérieure à la v2.0, ajoute aussi celles des deux archives `comete-musiques-v2.0-*.zip`.
 2. Sur github.com, ouvre le dépôt `comete` → **Add file** → **Upload files** → sélectionne **tous les fichiers** du dossier décompressé, `version.json` compris (c'est lui qui annonce la nouvelle version) → **Commit changes**.
 3. Attends une à deux minutes (onglet **Actions** : coche verte) : les appareils se mettent à jour à l'ouverture suivante.
 
@@ -46,6 +46,55 @@ La course en cours et la progression sont conservées, quelle que soit la versio
 | Lanceur | Glisser vers le bas puis relâcher (la force dépend de la course) | Espace (maintenir) |
 | Secousse | Coup sec à la tablette, ou glissement rapide vers le haut (attention au TILT) | ↑ |
 | Pause | Bouton ❚❚ | Échap |
+
+## Nouveautés v4.0 — cinq machines des années 80 et 90, passages secrets, flippers sûrs
+
+Les six premières tables partageaient un même squelette : une arche, trois bumpers, une rampe. Les nouvelles ont chacune le leur, un gros jouet mécanique et un tir que les autres n'ont pas. Le bas du plateau (flippers, slings, couloirs) reste commun, et la physique des anciennes tables est inchangée, à deux petits murs près (plus bas).
+
+| Table | Monde | Époque | Ce qu'elle a d'unique |
+|---|---|---|---|
+| **Turbo** | 1 | Années 80 | Anneau accélérateur où la bille prend de la vitesse, péage à quatre voies, radar, tunnel, 3 rampes |
+| **Manoir** | 1 | Années 90 | Horreur. Grenier fermé avec son flipper, monte-plats, bibliothèque qui pivote sur une pièce secrète, horloge qui avance vers minuit |
+| **Donjon** | 2 | Années 90 | Pont-levis à enfoncer, catapulte à jauge que l'on tire d'un flipper, dragon qui avale la bille et la recrache |
+| **Far West** | 2 | Années 90 | Ni orbites ni couloirs : une rue, un fer à cheval, trois bandits qui surgissent, un revolver qui tire la bille, un train, une mine sous le plancher |
+| **Station Zéro** | 3 | Années 80 | Espace. Un hublot sous lequel la bille tombe vers le haut, avec deux flippers à l'envers et cinq panneaux à allumer |
+
+Une course montre d'abord les machines pas encore vues, et la première route de chaque monde en propose toujours une nouvelle.
+
+| Table | Multibille | Extra ball |
+|---|---|---|
+| **Turbo** | Les 3 feux ou le mot VITE donnent le feu vert ; une rampe vers l'anneau lance 3 billes en course | Trois passages au radar à plus de 200 km/h, puis la station-service |
+| **Manoir** | Tourniquet, rampes, BOUH et armures font avancer l'horloge ; à minuit, la pièce secrète libère 3 billes | Les 3 malles du grenier, puis la lucarne |
+| **Donjon** | Enfoncer la porte, puis prendre le trône : 3 billes | Nourrir le dragon deux fois, puis aller chercher l'œuf au flipper ou à la catapulte |
+| **Far West** | 4 bandits (6, puis 8), puis le saloon ou le fer à cheval | Toucher le train 2 fois |
+| **Station Zéro** | 4 panneaux allumés sous la vitre (5 ensuite) : décompression, 3 billes | 3 tours d'orbite, puis le sas |
+| **Sous le plateau** | Un fusible gagné (relais, timbres ou TILT), puis la boîte | Trois symboles pareils sur les rouleaux |
+
+Sur ces machines, un trou allumé attire la bille qui passe tout près, comme les aimants des flippers d'époque ; des cercles dorés le signalent.
+
+### Passages secrets
+Chaque machine a un mur fêlé. Deux à six coups au même endroit l'ouvrent ; la bille qui y entre découvre un passage :
+
+- au choix de route suivant, une troisième carte apparaît : la **voie secrète**, vers une table qu'aucune route ne propose, **Sous le plateau** (came géante, tapis roulants, rouleaux de compteur) ;
+- juste avant un boss, on choisit son adversaire : le boss prévu, ou **Court-Jus**, le lutin des relais. Trois ampoules sortent, une seule est allumée, et son attaque inverse gauche et droite pendant 4 s. Il paie mieux (reliques plus rares, +4 ✦).
+
+Le Codex compte les passages trouvés et donne un indice pour les autres. En jouant sans le chercher, une manche sur quatre environ en trouve un.
+
+### Flippers qui se bloquaient
+Signalé en appuyant sur les deux flippers en même temps. Quatre causes traitées, contrôlées par `test/doigts.py` :
+
+- le choc de deux pouces comptait comme une secousse de la tablette ; répété, il finissait en TILT, qui coupe les flippers. Il est maintenant reconnu et ignoré ;
+- Safari oublie parfois la fin d'un toucher quand deux doigts tapent ensemble : la liste des doigts posés fait désormais foi à chaque événement ;
+- un doigt « fantôme » resté dans cette liste ne bloque plus son flipper : le nouvel appui le remplace ;
+- pendant un multibille, un pouce qui glissait vers le bas était pris pour la tirette du lanceur.
+
+### Aussi
+- Sauvegarde de bille : 12 s au lancement (15 s avant).
+- 7 musiques et une quarantaine de sons pour les nouvelles machines et Court-Jus.
+- Deux endroits où une bille pouvait se poser quelques secondes (Carrousel, Vaisseau-mère) sont fermés.
+- Le bouton « C'est parti » reste visible sur un iPad en paysage, même quand la présentation est longue.
+- La mise à jour ne garde plus les images en double sur l'appareil.
+- Difficulté comparable : 60 courses simulées, joueur moyen, 5,7 manches jouées par course (6,1 en v3.0) et 15 % de courses terminées (17 %). La manche médiane passe de 131 à 110 s : sauvegarde de bille plus courte, machines plus vives.
 
 ## Nouveautés v3.0 — six machines, des boss en figurines, un multibille et une extra ball par plateau
 
@@ -216,28 +265,28 @@ Chaque route mène à l'une des deux tables du monde ; le boss se joue sur l'aut
 
 ## Règles en bref
 
-- **Bonus × multiplicateur** : chaque cible remplit le *flux* ; à la fin de chaque bille, flux × multiplicateur s'ajoute au score. Le **mot du haut** (NOVA, ROUE, ONDE, OVNI, ANKH ou VOLT ; les flippers décalent les lettres allumées) augmente le multiplicateur ; la rampe et les boucles allument une lettre.
-- **Multibille** : une recette par plateau (tableau plus haut). Chaque flèche allumée vaut un jackpot ; toutes prises, le trou central donne le super jackpot. 3 billes, 4 sur Singularité.
+- **Bonus × multiplicateur** : chaque cible remplit le *flux* ; à la fin de chaque bille, flux × multiplicateur s'ajoute au score. Le **mot** de la table (NOVA, ROUE, VITE, BOUH, DUEL… ; les flippers décalent les lettres allumées) augmente le multiplicateur ; la rampe et les boucles allument une lettre.
+- **Multibille** : une recette par plateau (tableaux plus haut). Chaque flèche allumée vaut un jackpot ; toutes prises, le trou central donne le super jackpot. 3 billes, 4 sur Singularité.
 - **Extra ball** : un exploit par plateau, une fois par manche, et une autre à la troisième étoile.
 - **Combos** : rampe, orbites et trou noir enchaînés en moins de 4 s.
 - **Manche** : 3 billes, toutes jouées. Objectif = première étoile et manche gagnée ; étoiles suivantes à ×2, ×4, ×8… de l'objectif (+2 ✦ chacune, et une extra ball pour la troisième).
-- **Sauvegarde de bille** de 15 s au lancement, **kickback** à gauche (cibles fixes), **skill shot** sur la lettre clignotante.
+- **Sauvegarde de bille** de 12 s au lancement, **kickback** à gauche (cibles fixes), **skill shot** sur la lettre clignotante.
 - **Économie** : éclats ✦ gagnés en fin de manche (étoiles, défi, intérêts).
-- **Contenu** : 46 reliques en 6 familles, 16 traits d'éléments, 6 phénomènes, 6 missions, 7 boss en figurines, 11 anomalies, 7 charmes, 13 défis, 3 noyaux de départ, 6 niveaux d'ascension.
+- **Contenu** : 46 reliques en 6 familles, 16 traits d'éléments, 6 phénomènes, 6 missions, 12 tables dont une secrète, 11 passages secrets, 8 boss en figurines, 11 anomalies, 7 charmes, 13 défis, 3 noyaux de départ, 6 niveaux d'ascension.
 
 ## Technique
 
-- `index.html` (HTML + CSS + JavaScript, ~700 Ko) et un dossier `assets` (~14 Mo : illustrations, jouets, figurines et motifs en WebP, 15 musiques et 7 banques de sons en MP3), sans dépendance externe.
+- `index.html` (HTML + CSS + JavaScript, ~860 Ko) et un dossier `assets` (~24 Mo : illustrations, jouets, figurines et motifs en WebP, 28 musiques (couches de multibille comprises) et 8 banques de sons en MP3 ; 11 Mo préchargés, le reste à la première écoute), sans dépendance externe.
 - Physique 2D maison : pas fixe de 1 ms (1 000 Hz), flippers dynamiques (inertie finie, cône arrondi), restitution dépendante de la vitesse d'impact, rampes sur des couches dédiées (tracé « tortue » générique), pente de la table calibrée à partir des valeurs réelles (inclinaison ~6,5°, bille 27 mm).
 - Rendu Canvas 2D (`src/07_render.js`) : une couche fixe par table, mise en cache et posée pixel pour pixel, puis uniquement ce qui bouge en sprites pré-rendus ; canevas limité à la table ; secousse et assombrissement en CSS ; qualité adaptative sans reconstruction (réglage Auto).
 - Audio : musiques et sons de boss rendus hors ligne (synthèse Python numpy/scipy, encodage MP3), bouclage sans couture, chargement à la demande ; effets synthétisés en direct (Web Audio) et accordés à la piste en cours.
 - Sauvegarde locale (localStorage) : progression, records par table, réglages et course en cours (reprise entre les manches, ou au début de la bille en cours).
 - Mise à jour : `build.py` calcule l'empreinte de la version et l'écrit dans `version.json` et dans la page ; le jeu les compare à chaque ouverture (`checkUpdate` dans `src/10_main.js`). Service worker : `src/sw.template.js`.
 
-- Tables décrites par des données (`src/03_table.js` pour Comète et les briques communes, `src/03b_tables.js` pour Tourbillon et Singularité, `src/03c_tables_v2.js` pour Carrousel, Vaisseau-mère et Champ de force) : ajouter une table = une définition `build(c)` + son entrée dans `D.TABLES_BY_ACT`.
-- Univers graphiques : palette et matières dans `src/05c_skins.js`, couches fixes dans `src/07c_render_v2.js`, jouets animés dans `src/07d_univers.js`. Boss : règles dans `src/04c_boss_v3.js`, dessin dans `src/07e_boss_v3.js`, emplacements des trappes dans `E.modPos.figs` de chaque table. Multibilles et extra balls : `src/04d_multibilles.js` (une recette par table, textes affichés dans `D.REGLES`). Afficheurs de score : `src/08d_afficheurs.js`. Phénomènes : `src/07b_render_ext.js`. Musique : `src/01c_music_v2.js`.
+- Tables décrites par des données (`src/03_table.js` pour Comète et les briques communes, `src/03b_tables.js` pour Tourbillon et Singularité, `src/03c_tables_v2.js` pour Carrousel, Vaisseau-mère et Champ de force, `src/03d_tables_v4.js` pour Turbo et Manoir, `src/03e_tables_v4b.js` pour Donjon, `src/03f_tables_v4c.js` pour Far West et Station Zéro, `src/03g_table_secrete.js` pour Sous le plateau) : ajouter une table = une définition `build(c)` + son entrée dans `D.TABLES_BY_ACT`.
+- Univers graphiques : palette et matières dans `src/05c_skins.js`, couches fixes dans `src/07c_render_v2.js`, jouets animés dans `src/07d_univers.js` et `src/07f_univers_v4.js`. Passages secrets : `src/04f_secrets.js`. Boss : règles dans `src/04c_boss_v3.js`, dessin dans `src/07e_boss_v3.js`, emplacements des trappes dans `E.modPos.figs` de chaque table. Multibilles et extra balls : `src/04d_multibilles.js` et `src/04e_multi_v4.js` (une recette par table, textes affichés dans `D.REGLES`). Afficheurs de score : `src/08d_afficheurs.js`. Phénomènes : `src/07b_render_ext.js`. Musique : `src/01c_music_v2.js`.
 - Illustrations : dessinées en SVG par du code, dans le repère de la table (`tools/art/planches/*.mjs`), puis rendues par Chrome. `python3 tools/art/rendre.py toutes` (tables), `tools/art/jouets.py toutes|boss|commun` (sprites et `src/05d_jouets.js`), `tools/art/fonds.py` (motifs), `tools/art/vignettes.py boss|tables` (portraits et photos des tables, après `build.py`). Polices des titres : `tools/art/polices` (licence OFL). Les générateurs de la v2 (`playfields.py`, `bosses.py`) ne servent plus. Musique et sons : `tools/audio/music.py`, `tools/audio/boss_sfx.py`.
 
-Les sources (`comete-sources-v3.0.zip`) contiennent les modules (`src/`), le script d'assemblage (`build.py`), le générateur d'icônes et les tests headless : empreinte de la table Comète (`test/table_fingerprint.js`), recherche de poches (`test/pockets.js`), carte des tirs (`test/shotmap.js`), robustesse par table (`test/table_chaos.js`, `test/table_mods.js`), courses complètes (`test/runsim2.js`), parcours navigateur (`test/v2_browser.py`), moteur audio (`test/audio_v2.py`), aperçus (`test/preview.py`, `test/boss_preview.py`).
+Les sources (`comete-sources-v4.0.zip`) contiennent les modules (`src/`), le script d'assemblage (`build.py`), le générateur d'icônes et les tests headless : empreinte de la table Comète (`test/table_fingerprint.js`), recherche de poches (`test/pockets.js`), carte des tirs (`test/shotmap.js`), robustesse par table (`test/table_chaos.js`, `test/table_mods.js`), courses complètes (`test/runsim2.js`), parcours navigateur (`test/v2_browser.py`), moteur audio (`test/audio_v2.py`), aperçus (`test/preview.py`, `test/boss_preview.py`).
 
 Tests dans WebKit, le moteur de Safari (`test/wk.py`) : fluidité effet par effet (`test/perf_wk.py`), chaîne d'affichage (`test/pipeline_v201.py`), clignotements image par image (`test/flicker.py`), captures des tables, des effets et des boss (`test/wk_tables.py`, `test/fx_wk.py`). Reprise des courses d'une version à l'autre : `test/upgrade_v2.py`. Mise à jour automatique, 22 contrôles (réseau lent, coupure, serveur en panne, entre deux manches) : `test/update_auto.py`. Manches longues (étoiles, boss, bouton Terminer, reprise) : `test/manches.py` ; durée et difficulté mesurées par simulation : `test/duree.js` ; billes prises au piège : `test/pieges.js` ; bille coincée entre un bumper et le haut : `test/coince.js`. Secousse de la tablette (capteur et accord de l'iPad simulés) : `test/secousse.py`. Boss : `test/boss_v3.js` (victoires, billes perdues après un coup), `test/boss_poches.js` (billes coincées derrière une figurine), `test/milieu.js` (danger du milieu). Multibilles et extra balls : `test/multibilles.js` (fréquence par table), `test/multi_robuste.js` (reliques, boss, reprise, TILT).
