@@ -1,10 +1,12 @@
-# Comète — Flipper roguelike · v5.0
+# Comète — Flipper roguelike · v5.1
 
 Flipper roguelike jouable au doigt, en plein écran, sur iPad (portrait ou paysage). Chaque course traverse 3 mondes (actes) de 3 manches ; chaque monde a trois ou quatre machines, et la route choisie décide de la table. Chaque manche impose un score à atteindre ; l'objectif passé, toutes les billes se jouent et le score monte d'étoile en étoile. La troisième manche de chaque acte est un boss. Entre les manches, la boutique propose des reliques, des améliorations de la table et des charmes. Et sous chaque machine, il y en a une autre.
 
+En **partie libre**, on choisit un plateau et on joue trois billes pour le **top score**, à égalité avec les copains.
+
 ## Installer sur iPad comme une application (PWA)
 
-Le jeu est en ligne : ouvre **https://sando33650-sudo.github.io/comete/** dans **Safari**, puis **Partager** → **Sur l'écran d'accueil** → **Ajouter**. L'icône ouvre le jeu en plein écran, il fonctionne **hors ligne** après la première ouverture et se met à jour tout seul.
+Le jeu est en ligne : ouvre **https://sando33650-sudo.github.io/comete/** dans **Safari**, puis **Partager** → **Sur l'écran d'accueil** → **Ajouter**. L'icône ouvre le jeu en plein écran, il fonctionne **hors ligne** après la première ouverture et se met à jour tout seul. Selon la version d'iOS, **Partager** se trouve derrière le bouton **•••**. Sur Android : ouvre le lien dans **Chrome**, puis **⋮** → **Ajouter à l'écran d'accueil**.
 
 ### Héberger sa propre copie (facultatif)
 
@@ -31,6 +33,28 @@ La course en cours et la progression sont conservées, quelle que soit la versio
 | Lanceur | Glisser vers le bas puis relâcher (la force dépend de la course) | Espace (maintenir) |
 | Secousse | Coup sec à la tablette, ou glissement rapide vers le haut (attention au TILT) | ↑ |
 | Pause | Bouton ❚❚ | Échap |
+
+## Nouveautés v5.1 — « Top scores » : la partie libre et un classement entre copains
+
+### Partie libre
+- Choisis un plateau et joue **trois billes**, sans boutique ni relique, à la même vitesse pour tous : tout le monde est **à égalité**.
+- Pas d'objectif : on remonte le tableau, adversaire par adversaire. Le bandeau montre le prochain à battre, chaque dépassement est annoncé en jeu.
+- Les onze machines sont ouvertes ; un dessous s'ouvre une fois visité pendant une course. Les éclats ✦ gagnés en jeu valent ici 500 points chacun.
+- La course en cours n'est jamais touchée.
+
+### Un tableau par plateau, comme sur un vrai flipper
+- On signe de **trois initiales**. Chacun garde son meilleur score sur chaque plateau ; les dix premiers s'affichent en points lumineux.
+- **Deux tableaux par plateau** : partie libre, et en course (avec ta machine améliorée). Tes anciens records de course y sont repris.
+- Cinq **scores d'usine** attendent sur chaque plateau en partie libre, à la mesure de ce que rapporte la machine.
+- Les meilleurs scores défilent à l'écran titre. Avant une manche, le top score du plateau est rappelé ; en jeu, le dépasser est annoncé.
+
+### Entre copains
+- Le classement est **partagé** : tous ceux qui ont le jeu voient les mêmes tableaux.
+- « MAX est passé devant toi » s'affiche à l'ouverture, avec un bouton **Revanche**. **Défier un copain** et **Inviter un copain** envoient le lien du jeu par la messagerie de ton choix.
+- Plusieurs joueurs sur le même appareil : **Joué par… changer**, à la fin de la partie, change la signature du score.
+- **Sans connexion**, tout marche : les scores attendent sur l'appareil et partent plus tard.
+- Le serveur ne reçoit que le plateau, les trois initiales, le score et sa date. Ni compte, ni nom, ni adresse électronique.
+- La copie du jeu publiée chez Claude (artefact) garde les scores sur l'appareil : elle n'a pas le droit de joindre le serveur.
 
 ## Nouveautés v5.0 — « Les dessous » : onze machines cachées, une boutique qui se comprend
 
@@ -304,13 +328,14 @@ Chaque route mène à l'une des deux tables du monde ; le boss se joue sur l'aut
 - Physique 2D maison : pas fixe de 1 ms (1 000 Hz), flippers dynamiques (inertie finie, cône arrondi), restitution dépendante de la vitesse d'impact, rampes sur des couches dédiées (tracé « tortue » générique), pente de la table calibrée à partir des valeurs réelles (inclinaison ~6,5°, bille 27 mm).
 - Rendu Canvas 2D (`src/07_render.js`) : une couche fixe par table, mise en cache et posée pixel pour pixel, puis uniquement ce qui bouge en sprites pré-rendus ; canevas limité à la table ; secousse et assombrissement en CSS ; qualité adaptative sans reconstruction (réglage Auto).
 - Audio : musiques et sons de boss rendus hors ligne (synthèse Python numpy/scipy, encodage MP3), bouclage sans couture, chargement à la demande ; effets synthétisés en direct (Web Audio) et accordés à la piste en cours.
-- Sauvegarde locale (localStorage) : progression, records par table, réglages et course en cours (reprise entre les manches, ou au début de la bille en cours).
+- Sauvegarde locale (localStorage) : progression, records par table, réglages, top scores et course en cours (reprise entre les manches, ou au début de la bille en cours).
+- Top scores : règles, tableaux et échanges dans `src/06c_tops.js`, écrans dans `src/08f_tops.js`, tableau en points lumineux `CM.Panneau` dans `src/08d_afficheurs.js`. Le classement partagé passe par un petit serveur Cloudflare Workers avec une base D1 (`serveur/scores.js`, `schema.sql`, réglages `wrangler.jsonc`), dont l'adresse est la constante `SCORES` de `build.py`. Vide, chaque appareil garde ses scores.
 - Mise à jour : `build.py` calcule l'empreinte de la version et l'écrit dans `version.json` et dans la page ; le jeu les compare à chaque ouverture (`checkUpdate` dans `src/10_main.js`). Service worker : `src/sw.template.js`.
 
 - Tables décrites par des données (`src/03_table.js` pour Comète et les briques communes, `src/03b_tables.js` pour Tourbillon et Singularité, `src/03c_tables_v2.js` pour Carrousel, Vaisseau-mère et Champ de force, `src/03d_tables_v4.js` pour Turbo et Manoir, `src/03e_tables_v4b.js` pour Donjon, `src/03f_tables_v4c.js` pour Far West et Station Zéro, `src/03g_table_secrete.js` pour Sous le plateau, `src/03h_dessous_w1.js`, `03i_dessous_w2.js` et `03j_dessous_w3.js` pour les dix autres dessous) : ajouter une table = une définition `build(c)` + son entrée dans `D.TABLES_BY_ACT`.
 - Univers graphiques : palette et matières dans `src/05c_skins.js`, couches fixes dans `src/07c_render_v2.js`, jouets animés dans `src/07d_univers.js`, `src/07f_univers_v4.js` et `src/07g_univers_dessous.js`. Passages secrets, trésors et boss secrets : `src/04f_secrets.js` (entrée de chaque machine dans `D.SECRETS`, dessous dans `D.DESSOUS`, trésors dans `D.TRESORS`). Boutique : calculs dans `src/06b_fiche.js`, écran dans `src/08e_boutique.js`. Boss : règles dans `src/04c_boss_v3.js`, dessin dans `src/07e_boss_v3.js`, emplacements des trappes dans `E.modPos.figs` de chaque table. Multibilles et extra balls : `src/04d_multibilles.js`, `src/04e_multi_v4.js` et `src/04g_multi_dessous.js` (une recette par table, textes affichés dans `D.REGLES`). Afficheurs de score : `src/08d_afficheurs.js`. Phénomènes : `src/07b_render_ext.js`. Musique : `src/01c_music_v2.js`.
 - Illustrations : dessinées en SVG par du code, dans le repère de la table (`tools/art/planches/*.mjs`), puis rendues par Chrome. `python3 tools/art/rendre.py toutes` (tables), `tools/art/jouets.py toutes|boss|commun` (sprites et `src/05d_jouets.js`), `tools/art/fonds.py` (motifs), `tools/art/vignettes.py boss|tables` (portraits et photos des tables, après `build.py`). Polices des titres : `tools/art/polices` (licence OFL). Les générateurs de la v2 (`playfields.py`, `bosses.py`) ne servent plus. Musique et sons : `tools/audio/music.py`, `tools/audio/boss_sfx.py`.
 
-Les sources (`comete-sources-v5.0.zip`) contiennent les modules (`src/`), le script d'assemblage (`build.py`), le générateur d'icônes et les tests headless : empreinte de la table Comète (`test/table_fingerprint.js`), recherche de poches (`test/pockets.js`), carte des tirs (`test/shotmap.js`), robustesse par table (`test/table_chaos.js`, `test/table_mods.js`), courses complètes (`test/runsim2.js`), parcours navigateur (`test/v2_browser.py`), moteur audio (`test/audio_v2.py`), aperçus (`test/preview.py`, `test/boss_preview.py`).
+Les sources (`comete-sources-v5.1.zip`) contiennent les modules (`src/`), le script d'assemblage (`build.py`), le générateur d'icônes et les tests headless : empreinte de la table Comète (`test/table_fingerprint.js`), recherche de poches (`test/pockets.js`), carte des tirs (`test/shotmap.js`), robustesse par table (`test/table_chaos.js`, `test/table_mods.js`), courses complètes (`test/runsim2.js`), parcours navigateur (`test/v2_browser.py`), moteur audio (`test/audio_v2.py`), aperçus (`test/preview.py`, `test/boss_preview.py`).
 
-Tests dans WebKit, le moteur de Safari (`test/wk.py`) : fluidité effet par effet (`test/perf_wk.py`), chaîne d'affichage (`test/pipeline_v201.py`), clignotements image par image (`test/flicker.py`), captures des tables, des effets et des boss (`test/wk_tables.py`, `test/fx_wk.py`). Reprise des courses d'une version à l'autre : `test/upgrade_v2.py`. Mise à jour automatique, 22 contrôles (réseau lent, coupure, serveur en panne, entre deux manches) : `test/update_auto.py`. Manches longues (étoiles, boss, bouton Terminer, reprise) : `test/manches.py` ; durée et difficulté mesurées par simulation : `test/duree.js` ; billes prises au piège : `test/pieges.js` ; bille coincée entre un bumper et le haut : `test/coince.js`. Secousse de la tablette (capteur et accord de l'iPad simulés) : `test/secousse.py`. Boss : `test/boss_v3.js` (victoires, billes perdues après un coup), `test/boss_poches.js` (billes coincées derrière une figurine), `test/milieu.js` (danger du milieu). Multibilles et extra balls : `test/multibilles.js` (fréquence par table), `test/multi_robuste.js` (reliques, boss, reprise, TILT). Boutique : `test/fiche.js` (les chiffres annoncés sont ceux du jeu), `test/boutique.py` (écrans, cinq appareils). Passages, trésors et fins secrètes : `test/secrets.js`.
+Tests dans WebKit, le moteur de Safari (`test/wk.py`) : fluidité effet par effet (`test/perf_wk.py`), chaîne d'affichage (`test/pipeline_v201.py`), clignotements image par image (`test/flicker.py`), captures des tables, des effets et des boss (`test/wk_tables.py`, `test/fx_wk.py`). Reprise des courses d'une version à l'autre : `test/upgrade_v2.py`. Mise à jour automatique, 22 contrôles (réseau lent, coupure, serveur en panne, entre deux manches) : `test/update_auto.py`. Manches longues (étoiles, boss, bouton Terminer, reprise) : `test/manches.py` ; durée et difficulté mesurées par simulation : `test/duree.js` ; billes prises au piège : `test/pieges.js` ; bille coincée entre un bumper et le haut : `test/coince.js`. Secousse de la tablette (capteur et accord de l'iPad simulés) : `test/secousse.py`. Boss : `test/boss_v3.js` (victoires, billes perdues après un coup), `test/boss_poches.js` (billes coincées derrière une figurine), `test/milieu.js` (danger du milieu). Multibilles et extra balls : `test/multibilles.js` (fréquence par table), `test/multi_robuste.js` (reliques, boss, reprise, TILT). Boutique : `test/fiche.js` (les chiffres annoncés sont ceux du jeu), `test/boutique.py` (écrans, cinq appareils). Passages, trésors et fins secrètes : `test/secrets.js`, `test/dessous.py`. Top scores : `test/tops.js` (règles), `test/serveur.mjs` (serveur, dans le moteur de Cloudflare), `test/tops.py` (plusieurs appareils, coupures de réseau, écrans), `test/libre.js` (ce que rapporte une partie libre).

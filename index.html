@@ -276,6 +276,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 /* installation d'une mise à jour */
 #updating{position:absolute;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:#05040d;animation:updIn .25s ease-out both}
 #updating .logo{font-size:clamp(44px,9vw,92px)}
+@media (max-width:350px){.logo{font-size:54px}.menu .btn.small{padding:9px 4px;font-size:13px}.stats.four{grid-template-columns:repeat(2,minmax(0,1fr))}.scr>.card{padding-left:12px!important;padding-right:12px!important}}
 #updating .t{font:700 18px var(--f-ui);letter-spacing:.04em}
 #updating>i{position:relative;width:180px;height:4px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}
 #updating>i>i{position:absolute;inset:0;width:40%;border-radius:3px;background:linear-gradient(90deg,var(--c),var(--a));animation:updBar 1.1s ease-in-out infinite alternate}
@@ -304,6 +305,38 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 .intro .regle{padding:9px 11px;gap:9px}
 .intro .regle .ds{font-size:13.5px}
 }
+
+/* ------------------------------------------------------------ top scores, partie libre, initiales */
+.panneau{position:static;display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 3px rgba(0,0,0,.7),0 0 0 4px color-mix(in srgb,var(--a) 40%,transparent),0 12px 30px rgba(0,0,0,.45);background:#0f0602;image-rendering:auto}
+.panneau.vit{width:min(380px,100%);margin:0 auto}
+.panneau.ini{width:min(420px,100%)}
+.seg{display:flex;align-self:center;gap:4px;padding:4px;border-radius:16px;background:rgba(0,0,0,.38);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);margin:0 auto}
+.seg button{min-height:44px;padding:9px 20px;border-radius:13px;font:800 15px var(--f-ui);opacity:.75}
+.seg button.on{opacity:1;color:#07131a;background:linear-gradient(180deg,#e9fdff,var(--a))}
+.joueur{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:14px;font:600 15px var(--f-ui);background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.joueur svg{width:18px;height:18px;color:var(--gold)}.joueur b{font:800 17px var(--f-ui);letter-spacing:.12em;color:var(--gold)}.joueur i{font-style:normal;font-size:13px;opacity:.6}
+.etat{display:flex;align-items:center;justify-content:center;gap:8px;font:600 13.5px var(--f-ui);opacity:.8}.etat>i{width:9px;height:9px;border-radius:50%;background:#8a93a8;flex:none}.etat.ok>i{background:#4be38a}.etat.hors>i{background:var(--gold)}.etat.cours>i{animation:clig 1s infinite}
+@keyframes clig{50%{opacity:.25}}
+.nouv{display:flex;align-items:center;gap:12px;width:min(620px,100%);margin:0 auto;padding:12px 14px;border-radius:18px;font:500 15px/1.35 var(--f-ui);border-color:color-mix(in srgb,var(--gold) 55%,transparent);box-sizing:border-box;text-align:left}
+.nouv>svg{width:26px;height:26px;color:var(--gold);flex:none}.nouv>div{flex:1}.nouv small{display:block;opacity:.75;font-size:13px}.nouv .btn{flex:none}.nouv .fermer{width:34px;height:44px;opacity:.6;flex:none;font-size:15px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.tcard{display:flex;align-items:center;gap:14px;padding:10px 14px 10px 10px;border-radius:18px;text-align:left;min-height:104px;box-sizing:border-box;transition:transform .15s}
+button.tcard:active{transform:scale(.98)}
+.tcard img{width:58px;height:84px;object-fit:cover;border-radius:8px;flex:none;box-shadow:0 0 0 1px color-mix(in srgb,var(--a) 40%,transparent)}
+.tcard .tx{flex:1;min-width:0}.tcard .nm{font:800 17px/1.2 var(--f-ui)}
+.tcard .un{display:flex;align-items:center;gap:7px;margin-top:6px;font:700 16px var(--f-ui);font-variant-numeric:tabular-nums;color:var(--gold)}.tcard .un svg{width:17px;height:17px;flex:none}.tcard .un b{letter-spacing:.1em}.tcard .un.vide{color:inherit;opacity:.5;font-weight:600;font-size:14px}
+.tcard .toi{margin-top:4px;font:600 13.5px var(--f-ui);opacity:.72}.tcard .toi.tete{opacity:1;color:#7ef0ab}
+.tcard.unk{opacity:.55}.tcard.unk .medal{margin:0 7px}
+.collee{position:sticky;bottom:calc(var(--sab,0px) + 10px);z-index:3;pointer-events:none}.collee .btn{pointer-events:auto}
+.row.tete{gap:10px}
+.ttop{gap:16px;padding:22px;align-items:stretch}
+.lien{font:700 14px var(--f-ui);text-decoration:underline;text-underline-offset:3px;opacity:.85;padding:10px 6px;color:var(--ink)}
+.clavier{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;width:min(470px,100%);margin:0 auto}
+.clavier button{height:clamp(44px,12.5vw,56px);min-width:0;padding:0;border-radius:12px;font:800 20px var(--f-ui);background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.clavier button:active{background:var(--a);color:#07131a}.clavier .fn{font-size:15px;background:rgba(0,0,0,.3)}
+.deja .btn{letter-spacing:.14em}
+#iniBas{width:100%}
+@media (max-width:480px){.tops .joueur{padding:8px 12px;font-size:14px}.tops .joueur i{display:none}.tgrid{grid-template-columns:1fr}.clavier{gap:6px}.seg button{padding:9px 14px}.ttop{padding:16px 14px}.h-target .av{display:none}.nouv{position:relative;flex-wrap:wrap;padding-right:46px}.nouv>div{flex:1 1 60%}.nouv .btn{margin-left:38px}.nouv .fermer{position:absolute;right:4px;top:2px;width:44px}}
 </style>
 <style>
 /* ===== v1.1 : icônes, cartes, fiches, HUD de synergies ===== */
@@ -931,7 +964,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
     bell(m, t, dur, peak, dest) {
       const ctx = this.ctx, f = mtof(m);
       const car = ctx.createOscillator(); car.type = 'sine'; car.frequency.value = f;
-      const mod = ctx.createOscillator(); mod.type = 'sine'; mod.frequency.value = f * 3.5;
+      const mod = ctx.createOscillator(); mod.type = 'sine'; mod.frequency.value = Math.min(f * 3.5, 20000);
       const mg = ctx.createGain(); mg.gain.setValueAtTime(f * 2.2, t); mg.gain.exponentialRampToValueAtTime(f * 0.05, t + dur);
       mod.connect(mg); mg.connect(car.frequency);
       const g = ctx.createGain();
@@ -941,7 +974,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
     }
     chordNotes() { return this.music ? this.music.chordNotes() : [57, 60, 64, 67]; }
     note(i, oct = 0) { i = Math.floor(i) || 0; const c = this.chordNotes(); // un multiplicateur de ×2,5 donne la même note que ×2
-      return c[((i % c.length) + c.length) % c.length] + 12 * (oct + Math.floor(i / c.length)); }
+      let m = c[((i % c.length) + c.length) % c.length] + 12 * (oct + Math.floor(i / c.length)); while (m > 107) m -= 12; return m; } // plus haut (multiplicateur ×15 et au-delà), le son devenait inaudible
     duckMusic(amount = 0.45, dur = 0.9) {
       const t = this.ctx.currentTime;
       this.duck.gain.cancelScheduledValues(t);
@@ -7774,8 +7807,8 @@ CM.BOSS_SFX = {
   };
   // anciennes reliques v1.0 → équivalents v1.1 (reprise des sauvegardes)
   D.RELIC_MIGRATE = { ressort: 'etincelle', lentille: 'lentilleg', chaine: 'maillon', echo: 'viseur', coeur: 'astrolabe' };
-  D.VERSION = '5.0.0';
-  D.QUOI = 'un monde sous chaque machine, une boutique plus claire';
+  D.VERSION = '5.1.0';
+  D.QUOI = 'parties libres et top scores par plateau, à disputer avec les copains';
 })();
 
 // ===== 05c_skins.js =====
@@ -11204,6 +11237,170 @@ CM.BOSS_SFX = {
   };
 })();
 
+// ===== 06c_tops.js =====
+/* COMÈTE — top scores : un tableau par plateau, signé de trois initiales, comme sur un vrai flipper.
+   Deux tableaux par plateau : « l » partie libre (3 billes, aucune amélioration : tout le monde à égalité), « c » en course.
+   Les scores restent sur l'appareil ; quand un serveur est indiqué, ceux des copains s'y ajoutent, et rien ne se perd hors ligne. */
+(() => {
+  const CM = globalThis.CM, D = CM.Data, U = CM.U, T = CM.Table, G = CM.Game.prototype;
+  const CLE = 'comete.tops.v1', INI = /^[A-Z0-9]{3}$/;
+
+  // ------------------------------------------------------------------ partie libre
+  D.LIBRE = { billes: 3, eclat: 500 }; // un éclat (✦) ne s'achète rien ici : il vaut des points
+  // scores d'usine : cinq adversaires inscrits d'avance sur chaque plateau, à la mesure de ce que rapporte sa machine nue
+  // (score médian d'un joueur occasionnel simulé, 24 parties par plateau : test/libre.js)
+  D.USINE = { comete: 49000, carrousel: 48000, turbo: 50000, manoir: 30000, tourbillon: 35000, vaisseau: 42000, donjon: 57000, western: 35000, singularite: 37000, champ: 68000, espace: 100000,
+    dessous: 40000, orgue: 35000, garage: 28000, crypte: 48000, fosse: 62000, labo: 51000, oubliettes: 61000, mine: 32000, lune: 47000, faceb: 45000, reacteur: 47000 };
+  D.RIVAUX = [['ZED', 4], ['LUZ', 2.2], ['REX', 1.3], ['MIA', 0.8], ['BOB', 0.4]];
+  D.REMPLACANTS = ['NOX', 'KAZ', 'VIK', 'OZO', 'QIN']; // si un vrai joueur signe comme un adversaire d'usine, celui-ci change de nom
+  D.usine = (id, noms = D.RIVAUX.map((q) => q[0])) => { const m = D.USINE[id] || 20000; return D.RIVAUX.map(([, k], i) => ({ j: noms[i], s: D.roundScore(m * k), usine: true })); };
+
+  // la course minimale dont le jeu a besoin pour une partie libre : ni boutique, ni relique, ni objectif
+  CM.Run.libre = function (table) {
+    const r = CM.Run.create('comete', 0), td = T.TABLES[table];
+    r.libre = true; r.round = (td.world || 0) * 3; r.relics = []; r.charms = []; r.charmSlots = 0; r.credits = 0; r.levels = {};
+    r.sector = { id: 'libre', name: 'Partie libre', table, contract: null, module: null }; r.phase = 'play';
+    return r;
+  };
+  const cfg0 = CM.Run.prototype.makeGameConfig;
+  CM.Run.prototype.makeGameConfig = function () {
+    if (!this.libre) return cfg0.call(this);
+    const td = T.TABLES[this.tableId];
+    return { libre: true, mods: D.baseMods(), levels: {}, balls: D.LIBRE.billes, target: Math.round(D.TARGETS[0] * (td.targetMul || 1)), rng: this.rngFor('libre' + (this.retry || 0)),
+      contract: null, relicCount: 0, theme: this.theme, boss: null, relics: [], relicState: {}, module: null, act: this.act, round: this.round, credits: 0, table: this.tableId, secret: false };
+  };
+
+  const but0 = G.nextGoal, verif0 = G.checkTarget, ecl0 = G.addCoins, msg0 = G.msg;
+  G.nextGoal = function () { return this.cfg.libre ? Infinity : but0.call(this); };
+  // en partie libre, l'objectif est le score du dessus : on remonte le tableau adversaire par adversaire
+  G.checkTarget = function () {
+    if (!this.cfg.libre) {
+      verif0.call(this); const un = this.topS; // en course : le meilleur score du plateau, toutes mains confondues
+      if (un && !this.topFait && this.score > un.s) { this.topFait = true; this.msg('TOP SCORE !', { color: 'gold', big: true, sub: 'Tu passes devant ' + un.j + ' : ' + U.fmt(un.s) }); this.sfx('knocker'); this.emit('lightshow', 'jackpot', 2); }
+      return;
+    }
+    const L = this.echelle; let q = null, n = 0;
+    while (L && L.length && this.score > L[0].s) { q = L.shift(); n++; }
+    if (!q) return;
+    const reste = L.length, top = !reste; this.palier = q.s;
+    this.emit('depasse', { q, n, rang: reste + 1, top });
+    if (top) { this.msg('NOUVEAU TOP SCORE !', { color: 'gold', big: true, sub: q.moi ? 'Ton record tombe : ' + U.fmt(q.s) : 'Devant ' + q.j + ' et ses ' + U.fmt(q.s) + ' points' }); this.sfx('knocker'); this.sfx('record'); this.emit('lightshow', 'jackpot', 2.4); this.emit('flash', 'gold', 0.5); }
+    else { this.msg(q.moi ? 'TON RECORD EST BATTU' : 'TU PASSES DEVANT ' + q.j, { color: q.usine ? 'a' : 'gold', small: true, sub: (reste + 1) + 'e · à battre : ' + L[0].j + ' ' + U.fmt(L[0].s) }); this.sfx('record'); }
+  };
+  G.addCoins = function (n, x, y) { if (!this.cfg.libre) return ecl0.call(this, n, x, y); this.award('bonus', x == null ? T.CX : x, y == null ? 560 : y, { pts: D.LIBRE.eclat * n, flux: 0 }); };
+  const sansEclat = (t) => (typeof t === 'string' ? t.replace(/\+(\d+) ✦/g, (_, n) => '+' + U.fmt(n * D.LIBRE.eclat)) : t);
+  G.msg = function (t, o) { if (this.cfg.libre) { t = sansEclat(t); if (o && o.sub) o = { ...o, sub: sansEclat(o.sub) }; } return msg0.call(this, t, o); };
+
+  // ------------------------------------------------------------------ tableaux
+  const vide = () => ({ v: 1, moi: null, joueurs: [], L: { l: {}, c: {} }, R: { l: {}, c: {} }, envoye: {}, notes: [], importe: false, at: 0 });
+  const Tops = (CM.Tops = {
+    URL: 'https://comete-scores.sando33650.workers.dev/', // adresse du classement partagé, posée à l'assemblage ; vide : cet appareil seulement
+    etat: 'local', data: vide(), store: null, INI, MODES: { l: 'Partie libre', c: 'En course' },
+    // dans un cadre (page publique de Claude), les requêtes vers l'extérieur sont interdites : on n'essaie pas ;
+    // sur un poste de développement, le vrai classement n'est jamais touché (les essais passent par un serveur local ou posent COMETE_ESSAI)
+    get enLigne() {
+      const w = globalThis.window, local = /^http:\/\/127\.0\.0\.1/.test(this.URL); if (!local && !/^https:\/\//.test(this.URL)) return false;
+      if (w && w.location) { if (w.top !== w.self) return false; if (!local && !w.COMETE_ESSAI && /^(localhost$|127\.)/.test(w.location.hostname)) return false; }
+      return true;
+    },
+
+    init(store) { this.store = store; const d = store.get(CLE, null); this.data = Object.assign(vide(), d && d.v === 1 ? d : {}); for (const k of ['L', 'R']) this.data[k] = Object.assign({ l: {}, c: {} }, this.data[k]); this._riv = null; this.etat = this.enLigne ? 'attente' : 'local'; return this; },
+    garde() { this._riv = null; if (this.store) this.store.set(CLE, this.data); },
+    get moi() { return this.data.moi; },
+
+    // les cinq noms d'usine, sans homonyme parmi les joueurs connus
+    rivaux() {
+      if (this._riv) return this._riv; const d = this.data, vrais = new Set(d.joueurs);
+      for (const src of [d.L, d.R]) for (const m of ['l', 'c']) for (const t in src[m]) for (const j in src[m][t]) vrais.add(j);
+      const libres = D.REMPLACANTS.filter((j) => !vrais.has(j)); return (this._riv = D.RIVAUX.map(([j]) => (vrais.has(j) && libres.shift()) || j));
+    },
+    // meilleur score de chaque joueur sur ce plateau, les scores d'usine en partie libre, du plus haut au plus bas
+    liste(mode, table, usine = mode === 'l') {
+      const best = {};
+      for (const src of [this.data.R, this.data.L]) { const q = src[mode][table] || {}; for (const j in q) if (!best[j] || q[j][0] > best[j][0]) best[j] = q[j]; }
+      const out = Object.keys(best).map((j) => ({ j, s: best[j][0], q: best[j][1], moi: j === this.data.moi }));
+      if (usine) out.push(...D.usine(table, this.rivaux()));
+      return out.sort((a, b) => b.s - a.s || (a.usine ? 1 : 0) - (b.usine ? 1 : 0) || (a.q || 0) - (b.q || 0));
+    },
+    mien(mode, table) { const j = this.data.moi, v = (o) => (o[mode][table] && o[mode][table][j] ? o[mode][table][j][0] : 0); return j ? Math.max(v(this.data.L), v(this.data.R)) : 0; },
+    premier(mode, table) { return this.liste(mode, table)[0] || null; },
+    rang(mode, table, s, j = this.data.moi) { let n = 1; for (const q of this.liste(mode, table)) if (q.j !== j && q.s >= s) n++; return n; },
+    // les scores à dépasser pendant la partie, du plus proche au plus haut
+    echelle(mode, table) { return this.liste(mode, table).slice().reverse(); },
+
+    // un score vient d'être fait : place obtenue, record personnel ou non, et qui est juste au-dessus
+    note(mode, table, s, j = this.data.moi) {
+      s = Math.round(s); const avant = j === this.data.moi ? this.mien(mode, table) : 0, premier = this.liste(mode, table)[0] || null, mieux = s > avant && s > 0;
+      if (j && mieux) { const t = this.data.L[mode], q = t[table] || (t[table] = {}); q[j] = [s, Math.round(Date.now() / 1000)]; this.garde(); }
+      const rang = this.rang(mode, table, s, j), dessus = this.liste(mode, table).filter((q) => q.j !== j && q.s >= s).pop() || null;
+      return { mode, table, s, avant, mieux, rang, dessus, top: rang === 1 && mieux, battu: premier && premier.j !== j && premier.s < s ? premier : null };
+    },
+    // les initiales de la personne qui joue ; les anciens records de cet appareil rejoignent ses scores de course
+    // (sauf : plateau de la manche qui vient de finir, avec son record d'avant ; son score est inscrit juste après)
+    adopte(j, meta, sauf) {
+      j = String(j || '').toUpperCase(); if (!INI.test(j)) return false;
+      const d = this.data; d.moi = j; d.joueurs = [j, ...d.joueurs.filter((x) => x !== j)].slice(0, 8);
+      if (!d.importe && meta && meta.tables) {
+        for (const id in meta.tables) { const b = Math.round((sauf && sauf.id === id ? sauf.prev : meta.tables[id].best) || 0); if (b > 0 && T.TABLES[id]) { const t = d.L.c[id] || (d.L.c[id] = {}); if (!t[j] || t[j][0] < b) t[j] = [b, Math.round(Date.now() / 1000)]; } }
+        d.importe = true;
+      }
+      this.garde(); return true;
+    },
+    pris(j) { for (const m of ['l', 'c']) for (const t in this.data.R[m]) if (this.data.R[m][t][j]) return !this.data.joueurs.includes(j); return false; }, // initiales déjà utilisées par quelqu'un d'autre
+    // la partie a été jouée par quelqu'un d'autre : le score est repris, l'ancien record revient
+    retire(mode, table, s, j, avant) {
+      const t = this.data.L[mode][table]; if (!t || !t[j] || t[j][0] !== Math.round(s)) return false;
+      if (avant) t[j] = [avant, t[j][1]]; else delete t[j]; this.garde(); return true;
+    },
+
+    // ---------------------------------------------------------------- partage entre joueurs
+    // tout ce qui n'est pas encore parti ; renvoyer deux fois le même score ne change rien côté serveur
+    aEnvoyer() {
+      const L = this.data.L, out = [];
+      for (const m of ['l', 'c']) for (const t in L[m]) for (const j in L[m][t]) { const [s, q] = L[m][t][j], r = (this.data.R[m][t] || {})[j]; if (s > (r ? r[0] : 0) && this.data.envoye[m + t + j] !== s) out.push([m, t, j, s, q]); }
+      return out;
+    },
+    absorbe(rep) {
+      if (!rep || rep.v !== 1 || !rep.s) return false;
+      const d = this.data, R = { l: {}, c: {} }, moi = d.moi;
+      for (const m of ['l', 'c']) for (const t in rep.s[m] || {}) { if (!T.TABLES[t]) continue; const o = (R[m][t] = {}); for (const [j, s, q] of rep.s[m][t]) if (INI.test(j) && s > 0) o[j] = [s, q]; }
+      // « MAX est passé devant toi » : ceux qui étaient derrière (ou absents) et qui ne le sont plus
+      if (moi && d.at) for (const m of ['l', 'c']) for (const t in R[m]) {
+        const mien = Math.max((d.L[m][t] || {})[moi] ? d.L[m][t][moi][0] : 0, R[m][t][moi] ? R[m][t][moi][0] : 0); if (!mien) continue;
+        for (const j in R[m][t]) { if (d.joueurs.includes(j)) continue; const s = R[m][t][j][0], a = (d.R[m][t] || {})[j]; if (s > mien && !(a && a[0] > mien)) { d.notes = d.notes.filter((n) => n.m !== m || n.t !== t); d.notes.unshift({ m, t, j, s }); } }
+      }
+      d.notes = d.notes.slice(0, 6); d.R = R; d.at = Math.round(Date.now() / 1000); this.garde(); return true;
+    },
+    // une revanche prise efface la nouvelle
+    nouvelles() { return this.data.notes.filter((n) => T.TABLES[n.t] && this.mien(n.m, n.t) < n.s); },
+    oublie(m, t) { this.data.notes = this.data.notes.filter((n) => !(m === undefined || (n.m === m && n.t === t))); this.garde(); },
+    async synchro() {
+      if (!this.enLigne) return false;
+      if (this.enCours) { this.encore = true; return this.enCours; }
+      const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null, tm = setTimeout(() => ctl && ctl.abort(), 9000), lot = this.aEnvoyer().slice(0, 80);
+      this.etat = 'cours'; this.signale();
+      return (this.enCours = (async () => {
+        let ok = false; await null;
+        try {
+          // « text/plain » : pas de question préalable du navigateur, un seul aller-retour
+          const r = await fetch(this.URL, { method: lot.length ? 'POST' : 'GET', cache: 'no-store', signal: ctl ? ctl.signal : undefined, ...(lot.length ? { headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify({ v: 1, e: lot }), keepalive: true } : {}) });
+          if (r.ok && this.absorbe(await r.json())) { for (const [m, t, j, s] of lot) this.data.envoye[m + t + j] = s; this.garde(); ok = true; }
+        } catch (e) { /* hors ligne : les scores attendent ici et repartiront */ }
+        clearTimeout(tm); this.enCours = null; this.etat = ok ? 'ok' : 'hors'; this.dernier = Date.now(); this.signale();
+        if (ok && (this.encore || this.aEnvoyer().length)) { this.encore = false; return this.synchro(); }
+        this.encore = false; return ok;
+      })());
+    },
+    // après une partie, on laisse le temps de corriger la signature avant l'envoi
+    plusTard(ms = 12000) { clearTimeout(this.tm); if (this.enLigne) this.tm = setTimeout(() => { this.tm = 0; this.synchro(); }, ms); },
+    attends() { clearTimeout(this.tm); this.tm = 0; },
+    maintenant() { if (this.tm || this.aEnvoyer().length || Date.now() - (this.dernier || 0) > 60000) { this.attends(); this.synchro(); } },
+    // l'app passe à l'arrière-plan : ce qui attend part tout de suite (elle peut ne pas être rouverte avant des jours)
+    depart() { if (this.enLigne && this.aEnvoyer().length) { this.attends(); this.synchro(); } },
+    signale() { CM.bus.emit('tops', this.etat); },
+  });
+})();
+
 // ===== 07_render.js =====
 /* COMÈTE — rendu Canvas 2D : chaîne d'affichage (v2.0.1).
    - la table est une image fixe, construite une fois par 07c et posée pixel pour pixel ;
@@ -13925,7 +14122,7 @@ CM.BOSS_SFX = {
         case 'nextRound': this.sfx('uiOpen'); app.nextRound(); break;
         case 'pause': app.pause(); break;
         case 'resume': this.sfx('uiTap'); app.resume(); break;
-        case 'abandon': this.sfx('uiTap'); this.confirm('Abandonner la course ?', 'La course en cours sera perdue.', 'doAbandon', this.cur); break;
+        case 'abandon': this.sfx('uiTap'); if (run && run.libre) this.confirm('Arrêter la partie ?', 'Ton score ira au tableau, sans les billes qui te restent.', 'doAbandon', this.cur); else this.confirm('Abandonner la course ?', 'La course en cours sera perdue.', 'doAbandon', this.cur); break;
         case 'doAbandon': app.abandon(); break;
         case 'confirmNo': this.sfx('uiTap'); this.show(this.confirmBack || 'title'); break;
         case 'charm': app.useCharm(parseInt(arg, 10)); break;
@@ -13935,7 +14132,7 @@ CM.BOSS_SFX = {
           break;
         case 'toggle': app.setSetting(arg, !app.settings[arg]); this.sfx('uiTap'); this.show('settings'); break;
         case 'quality': app.setSetting('quality', arg); this.sfx('uiTap'); this.show('settings'); break;
-        case 'reset': this.sfx('uiTap'); this.confirm('Réinitialiser la progression ?', 'Records, déblocages et course en cours seront effacés.', 'doReset', 'settings'); break;
+        case 'reset': this.sfx('uiTap'); this.confirm('Réinitialiser la progression ?', 'Records, déblocages et course en cours seront effacés. Tes top scores restent au tableau.', 'doReset', 'settings'); break;
         case 'doReset': app.resetProgress(); break;
         case 'retry': this.sfx('uiTap'); app.toTitle(); this.show('newrun'); break;
       }
@@ -13991,11 +14188,16 @@ CM.BOSS_SFX = {
           ${hasRun ? `<button class="btn primary" data-act="continue">Continuer la course</button>` : ''}
           <button class="btn ${hasRun ? '' : 'primary'}" data-act="new">Nouvelle course</button>
           <div class="row" style="gap:12px;flex-wrap:nowrap">
+            <button class="btn" style="flex:1" data-act="tops" data-arg="l">Partie libre</button>
+            <button class="btn" style="flex:1" data-act="tops" data-arg="c">Top scores</button>
+          </div>
+          <div class="row" style="gap:12px;flex-wrap:nowrap">
             <button class="btn small" style="flex:1" data-act="help">Comment jouer</button>
             <button class="btn small" style="flex:1" data-act="codex">Codex</button>
             <button class="btn small" style="flex:1" data-act="settings">Réglages</button>
           </div>
         </div>
+        ${this.titreTops ? this.titreTops() : ''}
         <div class="foot">Record : ${U.fmt(m.best || 0)} · Courses gagnées : ${m.wins || 0} / ${m.runs || 0} · <span id="ver">${this.versionText()}</span></div>
       </div>`;
     },
@@ -14202,7 +14404,7 @@ CM.BOSS_SFX = {
         <h1>Réglages</h1>
         <div class="glass set"><label>Musique</label><input type="range" min="0" max="1" step="0.05" value="${s.music}" data-set="music"></div>
         <div class="glass set"><label>Effets sonores</label><input type="range" min="0" max="1" step="0.05" value="${s.sfx}" data-set="sfx"></div>
-        ${tog('relaxed', 'Vitesse détendue', 'Le jeu tourne 15 % plus lentement (plus accessible).')}
+        ${tog('relaxed', 'Vitesse détendue', 'Le jeu tourne 15 % plus lentement (plus accessible). La partie libre garde la même vitesse pour tous.')}
         ${tog('hints', 'Aides tactiles', 'Rappelle les zones de contrôle aux premières manches.')}
         ${tog('shake', 'Tremblements d’écran', 'Secousses lors des gros impacts.')}
         ${CM.Input.motionOK() ? `<div class="glass set opts"><div><label>Secouer la tablette</label><div class="ds" id="motionSub" style="opacity:.65;font-size:13px">Force du coup sec qui bouscule la table. Essaie ici.</div></div><div class="row" style="gap:8px">${mo}</div></div>` : ''}
@@ -14874,7 +15076,7 @@ CM.BOSS_SFX = {
         </div>
         ${s.secret && run.round >= 8 ? this.finLine() : s.secret && !(run.tresors || []).includes(run.tableId) ? this.tresorLine(run.tableId, 'Trésor à gagner') : ''}
         ${this.regles(run.tableId)}
-        <div class="starhint"><b>★★★</b> à ${U.fmt(D.starGoal(tgt, D.STAR.ballAt))} : une extra ball de plus${best ? `<span>Record sur ${esc(run.tableDef.name)} : <b>${U.fmt(best)}</b></span>` : ''}</div>
+        <div class="starhint"><b>★★★</b> à ${U.fmt(D.starGoal(tgt, D.STAR.ballAt))} : une extra ball de plus${this.introTop(run, best)}</div>
         ${mid ? `<div class="syn on" style="--fc:var(--a)">${ic('ball')}<span>Manche interrompue : tu reprends à la <b>bille ${mid.ballIndex}</b>, avec <b>${U.fmt(mid.score)}</b> points.</span></div>` : ''}
         <button class="btn primary" data-act="play" style="min-width:240px">${mid ? 'Reprendre la manche' : 'C’est parti'}</button>
       </div></div>`;
@@ -14885,7 +15087,7 @@ CM.BOSS_SFX = {
     const app = this.app, run = app.run, g = app.game;
     const inGame = !!(g && g.state !== 'over');
     let build = '';
-    if (run) {
+    if (run && !run.libre) {
       const fam = D.familyCounts(run.relics);
       const fams = D.FAMILIES.filter((f) => fam[f.id]).map((f) => {
         const n = fam[f.id];
@@ -14908,7 +15110,7 @@ CM.BOSS_SFX = {
           <button class="btn small" style="flex:1" data-act="settings">Réglages</button>
           <button class="btn small" style="flex:1" data-act="help">Aide</button>
         </div>
-        ${run ? '<button class="btn danger small" data-act="abandon">Abandonner la course</button>' : ''}
+        ${run ? `<button class="btn danger small" data-act="abandon">${run.libre ? 'Arrêter la partie' : 'Abandonner la course'}</button>` : ''}
       </div>
       ${run ? `<h2>${esc(run.tableDef.name)}</h2><div class="glass owncol">${this.regles(run.tableId)}</div>` : ''}
       ${build}
@@ -14959,6 +15161,7 @@ CM.BOSS_SFX = {
   const help0 = UI.s_help;
   UI.s_help = function () {
     const extra = `
+      <div class="card glass"><h4>${ic('crown', 'pi')} Partie libre et top scores</h4><p>Choisis un plateau et joue <b>3 billes</b>, sans boutique ni relique : tout le monde est à égalité. Signe ton score de <b>trois initiales</b>. Chaque plateau garde son tableau, un pour la partie libre et un pour les courses${CM.Tops.enLigne ? ', <b>partagé avec tous ceux qui ont le jeu</b>. Sans connexion, tes scores attendent et partent plus tard' : ''}.</p></div>
       <div class="card glass"><h4>${ic('table', 'pi')} Onze machines</h4><p>Chaque route mène à une machine différente, et une course montre d’abord celles que tu n’as pas encore vues. Monde 1 : <b>Comète</b>, <b>Carrousel</b>, <b>Turbo</b>, <b>Manoir</b>. Monde 2 : <b>Tourbillon</b>, <b>Vaisseau-mère</b>, <b>Donjon</b>, <b>Far West</b>. Monde 3 : <b>Singularité</b>, <b>Champ de force</b>, <b>Station Zéro</b>. Tous les flippers d’un côté bougent ensemble. Les règles de chaque machine sont rappelées avant la manche.</p></div>
       <div class="card glass"><h4>${ic('key', 'pi')} Passages secrets</h4><p>Chaque machine cache une <b>entrée</b>, à un endroit bien à elle. Passe la bille dessus plusieurs fois : elle s’ouvre et aspire la bille. Une <b>voie secrète</b> apparaît alors au prochain choix de route, ou un <b>boss secret</b> si un boss t’attend. Elle descend sous la machine : gagne la manche là-dessous et tu gardes son <b>trésor</b> toute la course.</p></div>
       <div class="card glass"><h4>${ic('star', 'pi')} Familles de reliques</h4><p>Chaque relique appartient à une <b>famille</b> (couleur). Réunis-en <b>2</b> puis <b>4</b> de la même famille pour débloquer des <b>effets de famille</b>. Les reliques s’<b>illuminent</b> en jeu quand elles se déclenchent.</p></div>
@@ -14984,7 +15187,7 @@ CM.BOSS_SFX = {
     if (md) chips.push(`<div class="glass h-chip" style="--mc:${MOD_COLOR[md.id]}">${ic(md.icon, 'ci mc')}<div>${esc(md.name)}<small>${esc(md.desc)}</small></div></div>`);
     if (an && an.id !== 'calme') chips.push(`<div class="glass h-chip">${ic(an.svg, 'ci')}<div>${esc(an.name)}<small>${esc(an.desc)}</small></div></div>`);
     const contract = g.contract ? `<div class="glass h-chip h-contract" id="hContract">${ic('scroll', 'ci')}<div>${esc(g.contract.name)}<small>Défi · +${g.contract.reward} ✦ · <span class="pg" id="hCt">0/${g.contract.goal}</span></small></div></div>` : '';
-    const name = isBoss ? esc(B.name) : 'Manche ' + (run.round + 1) + ' / 9', goal = `<span class="h-target" id="hTarget">${isBoss ? 'PV ' + U.fmt(g.target) : 'Objectif ' + U.fmt(g.target)}</span>`;
+    const name = isBoss ? esc(B.name) : run.libre ? 'Partie libre' : 'Manche ' + (run.round + 1) + ' / 9', goal = `<span class="h-target" id="hTarget">${isBoss ? 'PV ' + U.fmt(g.target) : 'Objectif ' + U.fmt(g.target)}</span>`;
     const bar = `<div class="h-bar ${isBoss ? 'hp' : ''}" id="hBarW"><i id="hBar"></i></div>`, sk = D.SKINS[g.E.id], score = `<div class="h-score ${sk ? 'aff' : ''}" id="hScore">0</div>${sk ? '<canvas class="h-aff" id="hAff"></canvas>' : ''}`, balls0 = '<div class="h-balls" id="hBalls"></div>';
     const main = port
       ? `<div class="glass h-card ${isBoss ? 'bosscard' : ''}" id="hCard" style="flex:1;min-width:0"><div class="h-row"><div class="h-label" id="hName">${name}</div>${goal}</div><div class="h-row">${score}${balls0}</div>${bar}</div>`
@@ -14997,13 +15200,13 @@ CM.BOSS_SFX = {
     const BON = `<div class="h-bonus">${ic('st_bonus')}<span id="hFlux">0</span> <b>×<span id="hMult">1</span></b></div><div class="h-verse">= <span id="hVerse">0</span></div>`;
     if (!port) {
       this.hudL.innerHTML = main + `<div class="glass h-card"><div class="h-label">Bonus de la bille</div>${BON}</div>` + chips.join('') + contract;
-      this.hudR.innerHTML = `<div style="display:flex;gap:10px;align-items:center;justify-content:flex-end"><div class="glass h-cred" id="hCred">✦ ${run.credits}</div><button class="glass h-btn" data-act="pause" aria-label="Pause">❚❚</button></div>
+      this.hudR.innerHTML = `<div style="display:flex;gap:10px;align-items:center;justify-content:flex-end"><div class="glass h-cred ${run.libre ? 'hidden' : ''}" id="hCred">✦ ${run.credits}</div><button class="glass h-btn" data-act="pause" aria-label="Pause">❚❚</button></div>
         <div style="display:flex;gap:10px;justify-content:flex-end" id="hCharms">${charms}</div>
         <button id="hCash" class="hidden" data-act="cash">Terminer</button>`;
       this.hudRel.innerHTML = `<div class="h-relics">${relics}</div>`;
     } else {
       this.hudL.innerHTML = `<div class="portbar">${main}<div class="glass h-card h-bon"><div class="h-label">Bonus</div>${BON}</div><button class="glass h-btn" data-act="pause" aria-label="Pause">❚❚</button></div>`;
-      this.hudR.innerHTML = `<div class="glass h-cred" id="hCred" style="font-size:18px;padding:8px">✦ ${run.credits}</div><div style="display:flex;flex-direction:column;gap:10px;align-items:center" id="hCharms">${charms}</div><button id="hCash" class="hidden" data-act="cash">Terminer</button>`;
+      this.hudR.innerHTML = `<div class="glass h-cred ${run.libre ? 'hidden' : ''}" id="hCred" style="font-size:18px;padding:8px">✦ ${run.credits}</div><div style="display:flex;flex-direction:column;gap:10px;align-items:center" id="hCharms">${charms}</div><button id="hCash" class="hidden" data-act="cash">Terminer</button>`;
       const pchips = [isBoss ? ic(B.icon, 'ci') : '', md ? ic(md.icon, 'ci mc') : '', an && an.id !== 'calme' ? ic(an.svg, 'ci') : ''].filter(Boolean);
       this.hudRel.innerHTML = `<div class="h-relics" style="flex-direction:column;align-items:center">${relics}</div>${pchips.map((c) => `<div class="glass h-chip mini" style="--mc:${md ? MOD_COLOR[md.id] : 'var(--a)'}">${c}</div>`).join('')}`;
     }
@@ -15220,7 +15423,7 @@ CM.BOSS_SFX = {
         <h1>${sm.wasBoss ? 'Boss vaincu !' : 'Manche réussie'}</h1>
         ${starRow(r.stars)}
         <div class="bigscore" id="endScore">${U.fmt(r.score)}</div>
-        ${recordLine(d.record, td ? td.name : '')}
+        ${this.topLigne(d.top, run.tableId) || recordLine(d.record, td ? td.name : '')}
         <div class="stats four">
           ${tile('Objectif', U.fmt(r.target))}${tile('Meilleure bille', U.fmt(Math.max(0, ...st.ballScores)))}
           ${tile('Multi max', '×' + U.fmtMult(st.maxMult))}${st.missions ? tile('Missions', st.missions) : tile('Jackpots', st.jackpots)}
@@ -15248,7 +15451,7 @@ CM.BOSS_SFX = {
   };
   const over0 = UI.s_gameover;
   UI.s_gameover = function (d) {
-    const td = this.app.run.tableDef, line = d.record && d.record.isNew ? recordLine(d.record, td ? td.name : '') : '';
+    const td = this.app.run.tableDef, line = this.topLigne(d.top, this.app.run.tableId) || (d.record && d.record.isNew ? recordLine(d.record, td ? td.name : '') : '');
     return over0.call(this, d).replace('<div class="mini-relics">', line + '<div class="mini-relics">');
   };
 })();
@@ -15258,7 +15461,7 @@ CM.BOSS_SFX = {
    rouleaux (années 60) · segments orange (années 70) · alphanumérique (années 80) · matrice de points (années 90).
    Un seul petit canevas dans le bandeau, redessiné seulement quand son contenu change. */
 (() => {
-  const CM = globalThis.CM, TAU = Math.PI * 2;
+  const CM = globalThis.CM, TAU = Math.PI * 2, U_clamp = CM.U.clamp;
   const mk = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
 
   // ------------------------------------------------------------------ caractères
@@ -15391,6 +15594,38 @@ CM.BOSS_SFX = {
     }
   }
   CM.Afficheur = Afficheur;
+
+  // ------------------------------------------------------------------ panneau de points : top scores, initiales
+  // 128 points de large, autant de lignes de texte qu'on veut ; couleur de l'époque du plateau
+  const TEINTE = { points: ['#ffa226', '#3a1d09', '#0f0602'], alpha: ['#5dfcff', '#0a2831', '#02090f'], segments: ['#ff6a30', '#361208', '#120503'], rouleaux: ['#ffe9b0', '#2e2110', '#120b05'] };
+  class Panneau {
+    constructor(cv, haut, style) {
+      this.cv = cv; this.h = haut; const D = globalThis.devicePixelRatio || 1, k = (this.k = U_clamp(Math.round(((cv.clientWidth || 512) * D) / 128), 2, 10)); this.col = TEINTE[style] || TEINTE.points;
+      cv.width = 128 * k; cv.height = haut * k; this.off = mk(128, haut); this.o = this.off.getContext('2d'); this.lit = mk(cv.width, cv.height);
+      const tr = (col, r) => { const c = mk(cv.width, cv.height), g = c.getContext('2d'); g.fillStyle = col; g.beginPath(); for (let y = 0; y < haut; y++) for (let x = 0; x < 128; x++) { g.moveTo((x + 0.5 + r) * k, (y + 0.5) * k); g.arc((x + 0.5) * k, (y + 0.5) * k, r * k, 0, TAU); } g.fill(); return c; };
+      this.eteint = tr(this.col[1], 0.36); this.allume = tr(this.col[0], 0.47); this.o.fillStyle = '#fff';
+    }
+    efface() { this.o.globalCompositeOperation = 'source-over'; this.o.clearRect(0, 0, 128, this.h); return this; }
+    large(txt, grand) { let w = 0; for (const ch of NET(txt)) w += ch === ' ' ? (grand ? 6 : 4) : grand ? 12 : 6; return w - (grand ? 2 : 1); }
+    // aligne : 0 à gauche de x, 1 centré sur x, 2 à droite de x
+    texte(txt, x, y, grand, aligne = 0) {
+      txt = NET(txt); const g = this.o; if (aligne) x -= aligne === 1 ? this.large(txt, grand) >> 1 : this.large(txt, grand);
+      for (const ch of txt) {
+        if (ch === ' ') { x += grand ? 6 : 4; continue; }
+        if (grand) { const o = gros(ch); if (o) for (const [a, b] of o) g.fillRect(x + a, y + b, 1, 1); } else { const l = lignes(ch); if (l) l.forEach((v, j) => { for (let i = 0; i < 5; i++) if ((v >> (4 - i)) & 1) g.fillRect(x + i, y + j, 1, 1); }); }
+        x += grand ? 12 : 6;
+      }
+      return this;
+    }
+    bloc(x, y, w, h) { this.o.fillRect(x, y, w, h); return this; }
+    inverse(x, y, w, h) { const g = this.o; g.globalCompositeOperation = 'xor'; g.fillRect(x, y, w, h); g.globalCompositeOperation = 'source-over'; return this; }
+    rendu() {
+      const q = this.lit.getContext('2d'), g = this.cv.getContext('2d'); q.globalCompositeOperation = 'copy'; q.imageSmoothingEnabled = false; q.drawImage(this.off, 0, 0, this.lit.width, this.lit.height); q.globalCompositeOperation = 'source-in'; q.drawImage(this.allume, 0, 0);
+      g.globalCompositeOperation = 'source-over'; g.fillStyle = this.col[2]; g.fillRect(0, 0, this.cv.width, this.cv.height); g.drawImage(this.eteint, 0, 0);
+      g.globalAlpha = 0.35; g.filter = 'none'; g.drawImage(this.lit, -this.k * 0.18, 0); g.drawImage(this.lit, this.k * 0.18, 0); g.globalAlpha = 1; g.drawImage(this.lit, 0, 0); return this;
+    }
+  }
+  CM.Panneau = Panneau;
 })();
 
 // ===== 08e_boutique.js =====
@@ -15691,6 +15926,226 @@ CM.BOSS_SFX = {
   };
 })();
 
+// ===== 08f_tops.js =====
+/* COMÈTE — écrans des top scores : choix du plateau et partie libre, tableau en points lumineux, initiales,
+   fin de partie, place obtenue en course, défi envoyé à un copain. Les données sont dans 06c_tops.js. */
+(() => {
+  const CM = globalThis.CM, D = CM.Data, U = CM.U, UI = CM.UI, T = CM.Table.TABLES, Tops = CM.Tops, ic = CM.icon;
+  const { esc, medal } = UI.outils;
+  D.LIEN = 'https://sando33650-sudo.github.io/comete/';
+  const eme = (n) => (n === 1 ? '1er' : n + 'e');
+  const style = (id) => (D.SKINS[id] ? D.SKINS[id].afficheur : 'points');
+
+  // ------------------------------------------------------------------ tableau en points lumineux
+  // neuf : score qu'on vient de faire (sa ligne clignote, puis reste allumée)
+  UI.dessineTop = function (cv, mode, id, neuf) {
+    if (!cv || !CM.Panneau) return;
+    const L = Tops.liste(mode, id), n = Math.min(10, Math.max(5, L.length)), p = new CM.Panneau(cv, 13 + n * 10, style(id)), moi = Tops.moi;
+    let on = !!neuf, k = 0;
+    const page = () => {
+      p.efface().texte(T[id].name, 64, 2, false, 1).inverse(0, 0, 128, 11);
+      for (let i = 0; i < n; i++) {
+        const y = 14 + i * 10, q = L[i]; p.texte(String(i + 1), i < 9 ? 3 : 1, y);
+        if (!q) { p.texte('- - -', 18, y); continue; }
+        p.texte(q.j, 18, y).texte(U.fmt(q.s), 126, y, false, 2);
+        const mien = !q.usine && (neuf ? q.j === neuf.j : q.j === moi); if (mien && (!neuf || on)) p.inverse(0, y - 2, 128, 10);
+      }
+      p.rendu();
+    };
+    page(); clearInterval(this.topT);
+    if (neuf) this.topT = setInterval(() => { if (!cv.isConnected || ++k > 13) { clearInterval(this.topT); if (!cv.isConnected) return; on = true; } else on = !on; page(); }, 260);
+  };
+  const dit = (mode, id) => Tops.liste(mode, id).slice(0, 10).map((q, i) => `${eme(i + 1)} ${q.j}, ${U.fmt(q.s)}`).join(' ; ') || 'aucun score';
+  const panneau = (mode, id, neuf) => { setTimeout(() => UI.dessineTop(document.getElementById('topcv'), mode, id, neuf), 0); return `<canvas id="topcv" class="panneau" role="img" aria-label="Top scores de ${esc(T[id].name)} : ${esc(dit(mode, id))}"></canvas>`; };
+  const seg = (m) => `<div class="seg">${['l', 'c'].map((k) => `<button class="${m === k ? 'on' : ''}" data-act="topMode" data-arg="${k}">${Tops.MODES[k]}</button>`).join('')}</div>`;
+  const joueur = () => `<button class="joueur" data-act="joueur">${ic('st_pts')}<span>Joueur</span><b>${Tops.moi || '? ? ?'}</b><i>changer</i></button>`;
+  // où en est le partage avec les copains
+  UI.etatTops = () => ({ local: '', attente: 'Classement partagé…', cours: 'Classement partagé : mise à jour…', ok: 'Classement partagé : à jour', hors: navigator.onLine === false ? 'Hors ligne : tes scores partiront à la prochaine connexion' : 'Classement injoignable : tes scores partiront plus tard' }[Tops.etat] || '');
+  const etat = () => { const t = UI.etatTops(); return t ? `<div class="etat ${Tops.etat}" id="topEtat"><i></i><span>${t}</span></div>` : ''; };
+  // « MAX est passé devant toi »
+  const nouvelle = (q) => `<div class="glass nouv">${ic('crown')}<div><b>${esc(q.j)}</b> est passé devant toi sur <b>${esc(T[q.t].name)}</b><small>${U.fmt(q.s)} points${q.m === 'c' ? ', en course' : ''}</small></div><button class="btn small ${q.m === 'l' ? 'gold' : ''}" data-act="revanche" data-arg="${q.m}:${q.t}">${q.m === 'l' ? 'Revanche' : 'Voir'}</button><button class="fermer" data-act="oublie" data-arg="${q.m}:${q.t}" aria-label="Fermer">✕</button></div>`;
+
+  // ------------------------------------------------------------------ tous les plateaux
+  UI.s_tops = function () {
+    const app = this.app, m = (this.topMode = this.topMode || 'l'), moi = Tops.moi, news = Tops.nouvelles();
+    const carte = (id) => {
+      const td = T[id];
+      if (!app.connue(id)) return `<div class="glass tcard unk">${medal('key', 'var(--gold)', 'sm')}<div class="tx"><div class="nm">? ? ?</div><div class="toi">Trouve le passage : ${esc(T[D.ORIGINE[id]].name)}</div></div></div>`;
+      const L = Tops.liste(m, id), un = L[0], r = L.findIndex((q) => q.j === moi && !q.usine);
+      return `<button class="glass tcard" data-act="topTable" data-arg="${id}"><img src="${this.tableThumb(id)}" alt="" loading="lazy"><div class="tx"><div class="nm">${esc(td.name)}</div>
+        ${un ? `<div class="un">${ic('crown')}<b>${un.j}</b><span>${U.fmt(un.s)}</span></div>` : '<div class="un vide">Aucun score</div>'}
+        <div class="toi ${r === 0 ? 'tete' : ''}">${r === 0 ? 'Tu es en tête' : r > 0 ? `Toi : ${eme(r + 1)}, ${U.fmt(L[r].s)}` : m === 'l' ? 'À toi de jouer' : un ? 'Pas encore de score à toi' : 'Le premier score est à prendre'}</div></div></button>`;
+    };
+    return `<div class="scr tops">
+      <h1>${m === 'l' ? 'Partie libre' : 'Top scores'}</h1>
+      <div class="sub">${m === 'l' ? 'Choisis un plateau. Trois billes, sans boutique ni relique : tout le monde joue à égalité.' : 'Le meilleur score fait sur chaque plateau pendant une course, avec ta machine améliorée.'}</div>
+      ${seg(m)}
+      <div class="row tete">${joueur()}<button class="joueur" data-act="inviter">${ic('links2')}<span>Inviter un copain</span></button></div>
+      ${etat()}
+      ${news.map(nouvelle).join('')}
+      <h2>Machines</h2><div class="tgrid">${D.ALL_TABLES.map(carte).join('')}</div>
+      <h2>Dessous</h2><div class="tgrid">${D.ALL_TABLES.map((id) => carte(D.DESSOUS[id])).join('')}</div>
+      <div class="row collee"><button class="btn primary" data-act="menu">Retour</button></div>
+    </div>`;
+  };
+
+  // ------------------------------------------------------------------ un plateau
+  UI.s_toptable = function (id) {
+    id = this.topId = id || this.topId; const m = (this.topMode = this.topMode || 'l'), td = T[id], L = Tops.liste(m, id), mien = Tops.mien(m, id), r = Tops.moi ? L.findIndex((q) => q.j === Tops.moi && !q.usine) : -1;
+    const dessus = r > 0 ? L[r - 1] : r < 0 ? L[L.length - 1] : null;
+    return `<div class="scr" style="max-width:640px"><div class="glass card ttop">
+      ${this.tableChip(id, true)}
+      ${seg(m)}
+      ${panneau(m, id)}
+      <div class="recline">${r === 0 ? `${ic('crown', 'pi')} Tu es en tête. À garder !` : dessus ? `<span>Prochain à battre : <b>${dessus.j}</b>, ${U.fmt(dessus.s)}${mien ? `<br>Ton record : ${U.fmt(mien)}` : ''}</span>` : m === 'c' ? 'Ce tableau se remplit pendant tes courses.' : ''}</div>
+      ${m === 'l' && L.some((q) => q.usine) ? `<div class="foot">${Tops.rivaux().join(', ')} : scores d’usine, à battre comme sur un vrai flipper.</div>` : ''}
+      ${etat()}
+      <div class="row">${m === 'l' ? `<button class="btn primary" data-act="libre" data-arg="${id}" style="min-width:220px">Jouer</button>` : ''}${mien ? `<button class="btn" data-act="defi" data-arg="${m}:${id}">Défier un copain</button>` : ''}</div>
+      <div class="row">${m === 'l' ? joueur() : ''}<button class="btn small" data-act="topListe">Tous les plateaux</button></div>
+    </div></div>`;
+  };
+
+  // ------------------------------------------------------------------ initiales
+  UI.s_initiales = function (d) {
+    const I = (this.ini = Object.assign({ txt: '', num: false }, d || {})), autres = Tops.data.joueurs.filter((j) => j !== I.pas);
+    setTimeout(() => this.dessineIni(), 0);
+    return `<div class="scr" style="max-width:560px"><div class="glass card" style="align-items:center;text-align:center;gap:14px;padding:24px 20px">
+      <h1 style="font-size:clamp(26px,4.4vw,40px)">${I.titre || 'Tes initiales'}</h1>
+      <div class="ds">${I.dit || 'Trois lettres pour signer tes top scores, comme sur un vrai flipper.'}${Tops.enLigne ? ' Elles seront visibles par tous ceux qui ont le jeu.' : ''}</div>
+      <canvas id="inicv" class="panneau ini" role="img" aria-label="Initiales"></canvas>
+      <div id="iniBas">${this.iniBas()}</div>
+      ${autres.length ? `<div class="row deja">${autres.map((j) => `<button class="btn small" data-act="iniChoix" data-arg="${j}">${j}</button>`).join('')}</div>` : ''}
+    </div></div>`;
+  };
+  UI.iniBas = function () {
+    const I = this.ini;
+    if (I.doute) return `<div class="ds"><b>${I.doute}</b> est déjà au classement. C’est toi, sur un autre appareil ?</div><div class="row" style="margin-top:14px"><button class="btn" data-act="iniNon">Non, je change</button><button class="btn primary" data-act="iniOui">Oui, c’est moi</button></div>`;
+    const t = (k, l = k, c = '') => `<button class="${c}" data-act="iniK" data-arg="${k}">${l}</button>`;
+    return `<div class="clavier">${(I.num ? [...'0123456789'] : [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ']).map((k) => t(k)).join('')}${t('num', I.num ? 'ABC' : '0-9', 'fn')}${t('eff', '⌫', 'fn')}</div>
+      <div class="row" style="margin-top:16px"><button class="btn" data-act="iniTard">${I.retour ? 'Retour' : 'Plus tard'}</button><button class="btn primary" id="iniOK" data-act="iniOK" ${I.txt.length === 3 ? '' : 'disabled'} style="min-width:130px">Valider</button></div>`;
+  };
+  UI.dessineIni = function () {
+    const cv = document.getElementById('inicv'), I = this.ini; if (!cv || !I) return;
+    const p = (this.iniP = this.iniP && this.iniP.cv === cv ? this.iniP : new CM.Panneau(cv, 24, 'points')); p.efface();
+    for (let i = 0; i < 3; i++) { const x = 36 + i * 21; if (I.txt[i]) p.texte(I.txt[i], x, 3, true); p.bloc(x - 1, 20, 13, i === I.txt.length ? 3 : 1); }
+    p.rendu(); cv.setAttribute('aria-label', 'Initiales : ' + (I.txt || 'à remplir'));
+  };
+  const valide = (ui, j) => { const I = ui.ini; ui.sfx('uiBuy'); Tops.adopte(j, ui.app.meta, I.sauf); if (I.suite) I.suite(j); else { ui.show(I.retour || 'tops'); Tops.plusTard(1500); } };
+
+  // ------------------------------------------------------------------ fin d'une partie libre
+  UI.s_librefin = function (d) {
+    const { res, n, id } = d, st = res.stats, td = T[id], tile = (k, v) => `<div class="stat"><span>${k}</span><b>${v}</b></div>`;
+    this.topId = id; this.topMode = 'l'; this.fin = d; setTimeout(() => this.countScore(res.score, 0), 60);
+    const place = !Tops.moi ? 'Partie non signée' : n.top ? `Tu prends la tête${n.battu ? `, devant ${n.battu.j}` : ''}` : n.mieux ? `${eme(n.rang)} sur ${esc(td.name)}` : `Ton record tient toujours : ${U.fmt(n.avant)}`;
+    return `<div class="scr" style="max-width:620px"><div class="glass card" style="gap:14px;padding:24px;align-items:stretch">
+      <h1>${n.top ? 'Nouveau top score !' : 'Partie terminée'}</h1>
+      <div class="bigscore" id="endScore">${U.fmt(res.score)}</div>
+      <div class="recline ${n.mieux ? 'new' : ''}">${n.mieux ? ic('crown', 'pi') : ''} ${place}</div>
+      ${panneau('l', id, Tops.moi && n.mieux ? { j: Tops.moi } : null)}
+      ${!n.mieux && n.avant ? `<div class="recline"><span>Il te manquait <b>${U.fmt(n.avant - n.s + 1)}</b> points pour battre ton record.</span></div>` : n.dessus ? `<div class="recline"><span>Il te manque <b>${U.fmt(n.dessus.s - n.s + 1)}</b> points pour passer devant <b>${n.dessus.j}</b>.</span></div>` : ''}
+      <div class="stats four">${tile('Meilleure bille', U.fmt(Math.max(0, ...st.ballScores)))}${tile('Multi max', '×' + U.fmtMult(st.maxMult))}${tile('Jackpots', st.jackpots)}${tile('Multibilles', st.multiballs)}</div>
+      <div class="row">${Tops.moi ? '' : '<button class="btn primary" data-act="resigne">Signer ce score</button>'}<button class="btn ${Tops.moi ? 'primary' : ''}" data-act="libre" data-arg="${id}" ${Tops.moi ? 'style="min-width:190px"' : ''}>Rejouer</button>${Tops.moi ? `<button class="btn" data-act="defi" data-arg="l:${id}:${res.score}">Défier un copain</button>` : ''}</div>
+      <div class="row">${Tops.moi ? `<button class="joueur" data-act="resigne">${ic('st_pts')}<span>Joué par</span><b>${Tops.moi}</b><i>changer</i></button>` : ''}<button class="btn small" data-act="topListe">Autre plateau</button></div>
+    </div></div>`;
+  };
+
+  // ------------------------------------------------------------------ en course : la place obtenue sur ce plateau
+  UI.topLigne = function (n, id) {
+    if (!n || !Tops.moi) return '';
+    const nom = esc(T[id].name), voir = `<button class="lien" data-act="topVoir" data-arg="${id}">Voir le tableau</button>`;
+    if (n.top) return `<div class="recline new">${ic('crown', 'pi')} Top score sur ${nom} !<small>${n.battu ? `Devant ${n.battu.j} : ${U.fmt(n.battu.s)}` : n.avant ? 'Ancien : ' + U.fmt(n.avant) : 'Le premier du tableau'}</small>${voir}</div>`;
+    const un = Tops.premier('c', id);
+    return `<div class="recline ${n.mieux ? 'new' : ''}">${ic('crown', 'pi')} ${n.mieux ? `Ton record sur ${nom}, ${eme(n.rang)} place` : `Top score de ${nom}`}${un ? `<small>${un.j} : ${U.fmt(un.s)}</small>` : ''}${voir}</div>`;
+  };
+
+  // avant la manche : le score à battre sur ce plateau
+  UI.introTop = function (run, best) {
+    this.introBest = best; return `<span id="introTop">${this.introTxt(run, best)}</span>`;
+  };
+  UI.introTxt = function (run, best) {
+    const un = Tops.premier('c', run.tableId); if (!un && !best) return '';
+    if (!un || un.moi) return `Record sur ${esc(run.tableDef.name)} : <b>${U.fmt(Math.max(best, un ? un.s : 0))}</b>`;
+    return `Top score : <b>${un.j}</b>, <b>${U.fmt(un.s)}</b>${best ? ` · toi : <b>${U.fmt(best)}</b>` : ''}`;
+  };
+
+  // ------------------------------------------------------------------ écran titre
+  UI.titreTops = function () {
+    const news = Tops.nouvelles().slice(0, 1).map(nouvelle).join('');
+    setTimeout(() => this.vitrineTops(), 0);
+    return `${news}<canvas id="vitcv" class="panneau vit" aria-hidden="true"></canvas>`;
+  };
+  // comme une machine en attente de joueur : les meilleurs scores défilent, plateau par plateau
+  UI.vitrineTops = function () {
+    const cv = document.getElementById('vitcv'); clearInterval(this.vitT); if (!cv || !CM.Panneau) return;
+    const L = []; for (const id of [...D.ALL_TABLES, ...D.SECRETES]) { const q = Tops.liste('l', id, false)[0] || Tops.liste('c', id)[0]; if (q) L.push({ id, q }); }
+    if (!L.length) { cv.remove(); return; }
+    const p = new CM.Panneau(cv, 19, 'points'); let i = Math.floor(Math.random() * L.length), pas = 0;
+    const page = () => { const { id, q } = L[i % L.length]; p.efface(); if (pas % 2) p.texte(q.j, 2, 3, true).texte(U.fmt(q.s), 126, 7, false, 2); else p.texte('TOP SCORE', 64, 1, false, 1).texte(T[id].name, 64, 11, false, 1); p.rendu(); };
+    page(); this.vitT = setInterval(() => { if (!cv.isConnected) { clearInterval(this.vitT); return; } pas++; if (pas % 2 === 0) i++; page(); }, 1900);
+  };
+
+  // ------------------------------------------------------------------ défi et invitation : la feuille de partage de l'appareil, ou le presse-papiers
+  UI.partage = async function (text) {
+    try { if (navigator.share) { await navigator.share({ title: 'Comète', text, url: D.LIEN }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(text + '\n' + D.LIEN); this.toast('Message copié : colle-le dans ta conversation', null, 3200); } catch (e) { this.toast(D.LIEN, null, 7000); }
+  };
+
+  // ------------------------------------------------------------------ jauge de la partie libre : le prochain score à dépasser
+  const goal0 = UI.goalBar;
+  UI.goalBar = function (sc, force) {
+    const g = this.app.game; if (!g.cfg.libre) return goal0.call(this, sc, force);
+    const R = this.refs, lst = this.last, q = (g.echelle || [])[0], bas = g.palier || 0;
+    this.setBar(R.bar, q ? (sc - bas) / Math.max(1, q.s - bas) : 1);
+    const key = q ? q.j + q.s : 'top'; if (lst.gk === key && !force) return; lst.gk = key;
+    R.barW.classList.toggle('done', !q);
+    R.target.innerHTML = q ? `<span class="av">À battre </span>${esc(q.j)} ${U.fmt(q.s)}` : '<b class="stars">TOP SCORE</b>';
+  };
+
+  // ------------------------------------------------------------------ actions
+  const h0 = UI.handle;
+  UI.handle = function (act, arg, el) {
+    const app = this.app;
+    switch (act) {
+      case 'tops': this.sfx('uiOpen'); this.topMode = arg || 'l'; app.toTops(); return;
+      case 'topListe': this.sfx('uiTap'); app.toTops(); return;
+      case 'topMode': this.sfx('uiTap'); this.topMode = arg; { const y = this.scr.scrollTop; this.show(this.cur); this.scr.scrollTop = y; } return;
+      case 'topTable': this.sfx('uiOpen'); app.voirTable(arg); return;
+      case 'topVoir': { // depuis la fin d'une manche : une feuille, sans quitter l'écran
+        this.sfx('uiOpen'); this.openSheet(`<h2 style="opacity:1">Top scores en course</h2>${panneau('c', arg)}`); return;
+      }
+      case 'libre': this.sfx('uiBuy'); app.startLibre(arg); return;
+      case 'revanche': { const [m, t] = arg.split(':'); this.sfx('uiBuy'); this.topMode = m; Tops.oublie(m, t); if (m === 'l') app.startLibre(t); else app.voirTable(t); return; }
+      case 'oublie': { const [m, t] = arg.split(':'); this.sfx('uiTap'); Tops.oublie(m, t); const c = el.closest('.nouv'); if (c) c.remove(); return; }
+      case 'joueur': this.sfx('uiOpen'); this.show('initiales', { retour: this.cur, titre: 'Qui joue ?' }); return;
+      case 'resigne': { // la partie a été jouée par quelqu'un d'autre : le score change de signature
+        const f = this.fin, de = Tops.moi; this.sfx('uiOpen'); Tops.attends();
+        this.show('initiales', { retour: 'librefin', titre: 'Qui a joué ?', suite: (j) => { if (j && j !== de) { if (de && f.n.mieux) Tops.retire('l', f.id, f.n.s, de, f.n.avant); f.n = Tops.note('l', f.id, f.n.s, j); } Tops.plusTard(); this.show('librefin', f); } }); return;
+      }
+      case 'iniK': {
+        const I = this.ini; if (!I || I.doute) return; this.sfx('uiTap');
+        if (arg === 'num') { I.num = !I.num; document.getElementById('iniBas').innerHTML = this.iniBas(); return; }
+        if (arg === 'eff') I.txt = I.txt.slice(0, -1); else if (I.txt.length < 3) I.txt += arg;
+        const b = document.getElementById('iniOK'); if (b) b.disabled = I.txt.length < 3; this.dessineIni(); return;
+      }
+      case 'iniChoix': valide(this, arg); return;
+      case 'iniOK': { const I = this.ini; if (I.txt.length < 3) return; if (Tops.pris(I.txt)) { I.doute = I.txt; this.sfx('uiOpen'); document.getElementById('iniBas').innerHTML = this.iniBas(); return; } valide(this, I.txt); return; }
+      case 'iniOui': valide(this, this.ini.doute); return;
+      case 'iniNon': this.ini.doute = null; this.ini.txt = ''; this.sfx('uiTap'); document.getElementById('iniBas').innerHTML = this.iniBas(); this.dessineIni(); return;
+      case 'iniTard': { const I = this.ini; this.sfx('uiTap'); if (I.suite) { if (!Tops.moi) app.sansIni = true; I.suite(null); } else this.show(I.retour || 'title', I.retour === 'librefin' ? this.fin : undefined); return; }
+      case 'defi': { const [m, t, s] = arg.split(':'), v = +s || Tops.mien(m, t); this.sfx('uiTap'); this.partage(`${Tops.moi ? Tops.moi + ' : ' : ''}${U.fmt(v)} points sur ${T[t].name}${m === 'l' ? ' en partie libre' : ''}, dans Comète. Fais mieux !`); return; }
+      case 'inviter': this.sfx('uiTap'); this.partage('Viens battre mes scores sur Comète, mon flipper. Pour l’installer : ouvre le lien dans Safari, touche Partager, puis « Sur l’écran d’accueil » (sur Android : Chrome, menu ⋮, « Ajouter à l’écran d’accueil »).'); return;
+      default: return h0.call(this, act, arg, el);
+    }
+  };
+  // le classement vient d'être mis à jour : l'écran ouvert suit, sans perdre sa position
+  UI.majTops = function (e) {
+    if (e === 'ok' && (this.cur === 'tops' || this.cur === 'toptable') && !this.sheetEl) { const y = this.scr.scrollTop; this.show(this.cur); this.scr.scrollTop = y; return; }
+    if (e === 'ok' && this.cur === 'title' && Tops.nouvelles().length && !this.scr.querySelector('.nouv')) { this.show('title'); return; }
+    const it = document.getElementById('introTop'); if (it && this.app.run) it.innerHTML = this.introTxt(this.app.run, this.introBest || 0);
+    const el = document.getElementById('topEtat'); if (el) { el.className = 'etat ' + e; el.lastElementChild.textContent = this.etatTops(); }
+  };
+})();
+
 // ===== 09_input.js =====
 /* COMÈTE — entrées : multi-touch (flippers, lanceur par glissé, secousse), mouvement de la tablette, clavier */
 (() => {
@@ -15890,7 +16345,7 @@ CM.BOSS_SFX = {
   const CM = globalThis.CM;
   const U = CM.U, D = CM.Data, T = CM.Table, UI = CM.UI, Input = CM.Input, bus = CM.bus;
   const LS = { meta: 'comete.meta.v1', settings: 'comete.settings.v1', run: 'comete.run.v1', build: 'comete.build.v1', upd: 'comete.update.v1' };
-  CM.BUILD = '1153dd8e62'; // empreinte de cette version, posée à l'assemblage
+  CM.BUILD = '424f5c2166'; // empreinte de cette version, posée à l'assemblage
   const store = {
     get(k, def) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* stockage indisponible */ } },
@@ -15912,6 +16367,7 @@ CM.BOSS_SFX = {
       this.meta = Object.assign({ best: 0, runs: 0, wins: 0, maxAsc: 0, unlocked: {}, seen: [], reached: 0 }, store.get(LS.meta, {}));
       this.settings = Object.assign({ music: 0.6, sfx: 0.85, relaxed: false, hints: true, shake: true, quality: 'auto', motion: null }, store.get(LS.settings, {}));
       this.audio.vol.music = this.settings.music; this.audio.vol.sfx = this.settings.sfx;
+      CM.Tops.init(store);
       UI.init(this); Input.init(this);
       this.bindBus();
       this.resize();
@@ -15928,10 +16384,12 @@ CM.BOSS_SFX = {
       this.registerSW();
       this.afterUpdate();
       setTimeout(() => this.checkUpdate(), 900);
+      setTimeout(() => CM.Tops.synchro(), 1600);
+      window.addEventListener('online', () => CM.Tops.synchro());
     },
 
     // ---------------------------------------------------------------- sauvegardes
-    save() { if (this.run && this.run.phase !== 'over' && this.run.phase !== 'victory') store.set(LS.run, this.run.toJSON()); },
+    save() { if (this.run && !this.run.libre && this.run.phase !== 'over' && this.run.phase !== 'victory') store.set(LS.run, this.run.toJSON()); },
     savedRun() { const r = store.get(LS.run, null); return r && r.phase && r.phase !== 'over' && r.phase !== 'victory' ? r : null; },
     saveMeta() { store.set(LS.meta, this.meta); },
     markSeen() {
@@ -15950,7 +16408,7 @@ CM.BOSS_SFX = {
       if (k === 'music' || k === 'sfx') { this.audio.vol[k] = v; this.audio.applyVolumes(); if (k === 'sfx') this.audio.play('uiTap'); }
       if (k === 'quality') { this.qLock = false; this.setLevel(0, true); this.resize(); }
       if (k === 'hints' && v) { this.meta.hintN = 0; this.saveMeta(); }
-      if (k === 'relaxed' && this.game) this.game.timeScale = v ? 0.85 : 1;
+      if (k === 'relaxed' && this.game && !this.game.cfg.libre) this.game.timeScale = v ? 0.85 : 1;
       if (k === 'motion') return v === 'off' ? Input.stopMotion() : this.askMotion();
     },
     // secousse de la tablette : l'accord de l'iPad ne peut se demander que sur une touche, et vaut jusqu'à la fermeture de l'app
@@ -16009,6 +16467,8 @@ CM.BOSS_SFX = {
       bus.on('extraBall', () => { if (this.mode === 'play') UI.ballPop(); });
       bus.on('relic', (id, text) => { if (this.mode === 'play') UI.relicFire(id, text); });
       bus.on('meteor', (grp) => R.meteor(grp));
+      bus.on('tops', (e) => UI.majTops(e));
+      bus.on('depasse', () => { if (this.mode === 'play') UI.starPop(); });
       bus.on('secret', (id) => { // passage trouvé : la voie secrète s'ouvrira au prochain écran
         if (this.mode !== 'play' || !this.run) return;
         this.run.secret = id; this.save();
@@ -16176,15 +16636,39 @@ CM.BOSS_SFX = {
       this.setMusic('menu');
       this.tryUpdate();
     },
-    menuBackdrop() {
+    menuBackdrop(id) {
       // table vivante derrière les écrans de course : celle du monde en cours
-      const want = this.run ? this.run.tableId : null;
+      const want = id || (this.run ? this.run.tableId : null);
       if (!this.demo || (want && this.demo.E.id !== want)) this.makeDemo(want);
       this.game = null;
       this.renderer.attach(this.demo);
       this.renderer.ballColor = null;
       this.renderer.dim = 0.5;
       UI.showHud(false);
+    },
+
+    // ---------------------------------------------------------------- top scores et partie libre
+    // les machines sont toutes ouvertes ; un dessous s'ouvre une fois visité en course
+    connue(id) { return D.ALL_TABLES.includes(id) || !!(this.meta.tables || {})[id]; },
+    toTops() {
+      this.endWakeLock(); this.mode = 'menu'; this.run = null; this.menuBackdrop();
+      UI.show('tops'); this.setMusic('menu'); CM.Tops.maintenant();
+    },
+    voirTable(id) { this.mode = 'menu'; this.run = null; this.setTheme(D.themeOf(id)); this.menuBackdrop(id); UI.show('toptable', id); CM.Tops.maintenant(); },
+    startLibre(id) {
+      CM.Tops.maintenant();
+      this.run = CM.Run.libre(id); this.mode = 'menu'; this.meta.libres = (this.meta.libres || 0) + 1; this.saveMeta();
+      this.setTheme(this.run.theme); this.playRound();
+    },
+    finLibre(run, res) {
+      const id = run.tableId, S = CM.Tops, fin = () => { const n = S.note('l', id, res.score); S.plusTard(); UI.show('librefin', { res, n, id }); };
+      this.endWakeLock(); this.mode = 'menu'; this.run = null; this.menuBackdrop(id); this.setMusic('menu');
+      if (S.moi || this.sansIni || !res.score) fin(); else UI.show('initiales', { suite: fin });
+    },
+    // fin d'une manche de course : le score rejoint le tableau du plateau (la première fois, on demande de le signer)
+    noteTop(id, res, record, suite) {
+      const S = CM.Tops, fin = () => { const n = S.moi ? S.note('c', id, res.score) : null; if (n && n.mieux) S.plusTard(4000); suite(n); };
+      if (S.moi || this.sansIni || !res.score) fin(); else UI.show('initiales', { suite: fin, sauf: { id, prev: record.prev } });
     },
 
     // ---------------------------------------------------------------- course
@@ -16231,7 +16715,9 @@ CM.BOSS_SFX = {
       this.save();
       this.game = new CM.Game(cfg);
       if (mid) this.game.restore(mid);
-      this.game.timeScale = this.settings.relaxed ? 0.85 : 1;
+      const S = CM.Tops, un = run.libre ? null : S.premier('c', run.tableId);
+      if (run.libre) this.game.echelle = S.echelle('l', run.tableId); else if (un && !un.moi) this.game.topS = un;
+      this.game.timeScale = this.settings.relaxed && !run.libre ? 0.85 : 1; // partie libre : même vitesse pour tout le monde
       if (this.audio.setBoss) this.audio.setBoss(cfg.boss || null);
       this.setTheme(run.theme);
       this.renderer.attach(this.game);
@@ -16245,7 +16731,8 @@ CM.BOSS_SFX = {
       UI.buildHud();
       UI.placeBanner();
       const isBoss = run.sector.id === 'boss', md = !isBoss && run.sector.module ? D.MODULE[run.sector.module] : null;
-      if (mid) UI.msg('BILLE ' + this.game.ballIndex, { color: 'a', sub: 'Reprise à ' + U.fmt(this.game.score) + ' points' });
+      if (run.libre) UI.msg('PARTIE LIBRE', { color: 'a', sub: this.game.echelle.length ? 'À battre : ' + this.game.echelle[0].j + ' ' + U.fmt(this.game.echelle[0].s) : '3 billes' });
+      else if (mid) UI.msg('BILLE ' + this.game.ballIndex, { color: 'a', sub: 'Reprise à ' + U.fmt(this.game.score) + ' points' });
       else UI.msg(isBoss ? D.BOSS[run.sector.boss].name : md ? md.name : run.sector.name, { color: isBoss ? 'danger' : 'a', sub: (isBoss ? 'Points de vie ' : 'Objectif ') + U.fmt(cfg.target) });
       this.setMusic(this.playMusicMode());
       if (isBoss && !this.bossFree()) setTimeout(() => { if (this.mode === 'play') this.audio.play('bossIntro'); }, 350);
@@ -16285,6 +16772,7 @@ CM.BOSS_SFX = {
       setTimeout(() => {
         if (this.run !== run) return; // retour au titre pendant le délai : la manche est abandonnée
         UI.showHud(false);
+        if (run.libre) return this.finLibre(run, res);
         const record = this.noteTable(run.tableId, res);
         if (won) {
           const summary = run.endRound(res, game.mods);
@@ -16295,7 +16783,7 @@ CM.BOSS_SFX = {
           this.save();
           this.mode = 'menu';
           this.menuBackdrop();
-          UI.show('roundend', { res, summary, record });
+          this.noteTop(run.tableId, res, record, (top) => UI.show('roundend', { res, summary, record, top }));
           if (this.pendingUnlock) { UI.toast('🔓 ' + this.pendingUnlock); this.pendingUnlock = null; }
           this.setMusic('shop');
         } else {
@@ -16306,7 +16794,7 @@ CM.BOSS_SFX = {
           this.audio.play('gameover');
           this.mode = 'menu';
           this.menuBackdrop();
-          UI.show('gameover', { res, record });
+          this.noteTop(run.tableId, res, record, (top) => UI.show('gameover', { res, record, top }));
           this.setMusic('menu');
           this.endWakeLock();
         }
@@ -16346,6 +16834,10 @@ CM.BOSS_SFX = {
       this.endWakeLock();
     },
     abandon() {
+      if (this.run && this.run.libre) { // partie libre arrêtée en route : le score fait jusque-là compte
+        const run = this.run, g = this.game; if (!g || !g.score) { this.game = null; return this.voirTable(run.tableId); }
+        g.stats.ballScores.push(Math.max(0, g.score - g.ballStartScore)); return this.finLibre(run, { won: false, score: g.score, stats: g.stats });
+      }
       if (this.run) { this.meta.best = Math.max(this.meta.best || 0, this.run.stats.totalScore); this.saveMeta(); }
       store.del(LS.run);
       this.toTitle();
@@ -16386,11 +16878,13 @@ CM.BOSS_SFX = {
       if (document.hidden) {
         if (this.mode === 'play') this.pause();
         this.audio.suspend();
+        CM.Tops.depart();
       } else {
         this.audio.resume();
         this.last = performance.now();
         this.checkCanvases();
         this.checkUpdate();
+        CM.Tops.maintenant();
         if (this.mode === 'play' || this.mode === 'paused') this.requestWakeLock();
       }
     },
@@ -16446,7 +16940,7 @@ CM.BOSS_SFX = {
     },
     tryUpdate() {
       const v = this.update;
-      if (!v || this.updating) return false;
+      if (!v || this.updating || UI.cur === 'initiales') return false; // une signature en cours de saisie n'est pas coupée
       const last = store.get(LS.upd, null);
       if (last && last.build === v.build && Date.now() - last.t < 600000) return false; // garde-fou : jamais deux rechargements de suite pour la même version
       const between = this.mode === 'menu' && !!this.run && ['sector', 'intro', 'reward', 'shop'].includes(this.run.phase) && !!this.savedRun();
