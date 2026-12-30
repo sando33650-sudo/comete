@@ -1,8 +1,12 @@
-# Comète — Flipper roguelike · v5.2.1
+# Comète — Flipper roguelike · bêta 5.3
+
+> Le jeu est une **bêta** : il ne s'appellera « version » que lorsque tout aura été essayé, une course complète comprise (`D.BETA` dans `src/05b_content.js`).
 
 Flipper roguelike jouable au doigt, en plein écran, sur iPad (portrait ou paysage). Chaque course traverse 3 mondes (actes) de 3 manches ; chaque monde a trois ou quatre machines, et la route choisie décide de la table. Chaque manche impose un score à atteindre ; l'objectif passé, toutes les billes se jouent et le score monte d'étoile en étoile. La troisième manche de chaque acte est un boss. Entre les manches, la boutique propose des reliques, des améliorations de la table et des charmes. Et sous chaque machine, il y en a une autre, à découvrir.
 
-En **partie libre**, on choisit un plateau et on joue trois billes pour le **top score**, à égalité avec les copains.
+Au départ d'une course, on choisit son **héros** : chacun a un pouvoir qui part tout seul, un plateau rien qu'à lui, et certains se débloquent au fil du jeu.
+
+En **partie libre**, on choisit un plateau et on joue trois billes pour le **top score**, à égalité avec les copains : personne n'y a de pouvoir.
 
 ## Installer sur iPad comme une application (PWA)
 
@@ -41,7 +45,80 @@ La course en cours et la progression sont conservées, quelle que soit la versio
 | Flippers droits | Toucher la moitié droite | M, →, Maj droite |
 | Lanceur | Glisser vers le bas puis relâcher (la force dépend de la course) | Espace (maintenir) |
 | Secousse | Coup sec à la tablette, ou glissement rapide vers le haut (attention au TILT) | ↑ |
+| Pouvoir du héros | Rien à toucher : il part tout seul | — |
 | Pause | Bouton ❚❚ | Échap |
+
+## Nouveautés de la bêta 5.3 — « Qui joue ? »
+
+Au départ d'une course, on choisit son héros. **Rien à toucher pendant la partie** : chacun a quelque chose à réussir sur le plateau, qui brille à sa couleur. Assez de réussites, et son pouvoir part tout seul. Continuer à réussir le fait durer. La toute première bille l'offre, pour le découvrir.
+
+| Héros | Ce qui remplit sa jauge | Son pouvoir | Pour l'avoir |
+|---|---|---|---|
+| L'Astronaute | Les grands tirs : rampes, orbites, trous | **Apesanteur** : la bille flotte 8 secondes, ne peut pas se perdre, et les points comptent triple. Chaque grand tir ajoute 2 secondes | Au départ |
+| Le Bandit | Les cibles | **Plein midi** : quand la bille revient sur un flipper, le temps ralentit et une ligne montre où elle va partir. Dans le mille, points ×3, puis ×4, ×5… Trois tirs, et ceux qui réussissent ne sont pas décomptés (six au plus) | Au départ |
+| La Faucheuse | Les âmes qui flottent : passer dedans | **Sursis** : une vie d'avance. La dernière bille tombe, elle la repose sur un flipper. Dans une même manche, chaque vie demande deux âmes de plus que la précédente | Au départ |
+| Le Clown | Les rebonds sur les bumpers et les slings | **Jonglage** : deux billes de plus pendant 8 secondes, aucune ne se perd. Chaque rebond fait durer le numéro | Lancer le multibille du Carrousel |
+| Le Fantôme | Les lettres du plateau | **Possession** : on pilote la bille 6 secondes (gauche, droite, les deux pour monter). Elle passe au travers des bumpers et des cibles, et tout compte triple | Lancer le multibille du Donjon |
+| Le DJ | Des éléments différents : chacun ajoute un son | **Basses à fond** : pendant 8 secondes, chaque battement de la musique envoie une onde qui tape tout autour de la bille | Trouver un plateau caché |
+
+### Combiner avec les reliques
+
+Chaque héros a sa famille. La boutique en propose plus souvent, et montre sur la carte ce que l'achat lui apporte.
+
+| Héros | Famille | Chaque relique | À trois, le pouvoir devient SUPER |
+|---|---|---|---|
+| L'Astronaute | Gravité | +1,5 s de vol | points ×5 |
+| Le Bandit | Fortune | +1 tir | tirs réussis ×5 |
+| La Faucheuse | Gardien | 1 âme de moins à trouver | deux vies d'avance |
+| Le Clown | Fournaise | +1,5 s de jonglage | trois billes de plus |
+| Le Fantôme | Constellation | +1,5 s de pilotage | points ×5 |
+| Le DJ | Trajectoire | +1,5 s de basses | ondes bien plus larges |
+
+### Chez lui
+
+Chaque héros a son plateau. Là, la jauge pleine lance **son événement** : le pouvoir reste à fond, aucune bille ne se perd, et il y a quelque chose à attraper avant la fin du temps. Raté : remplir de nouveau la jauge pour réessayer. Réussi : un quart de l'objectif en points, et un **trophée** gardé jusqu'à la fin de la course.
+
+| Héros | Plateau | Événement | Trophée |
+|---|---|---|---|
+| L'Astronaute | Station Zéro | *Sortie dans l'espace* : 5 satellites à récupérer | Casque d'or : chaque bille commence en apesanteur |
+| Le Bandit | Far West | *Le duel de midi* : toucher 6 fois le hors-la-loi, qui tire s'il en a le temps | Étoile de shérif : midi sonne au début de chaque bille |
+| La Faucheuse | Manoir | *La ronde de minuit* : 8 âmes à attraper | Faux d'or : une vie d'avance au début de chaque manche |
+| Le Clown | Carrousel | *Lâcher de ballons* : 30 ballons à crever | Nez d'or : un numéro au début de chaque manche |
+| Le Fantôme | Donjon | *Les clés du donjon* : 10 clés à ramasser | Clé d'or : on pilote au début de chaque bille |
+| Le DJ | Champ de force | *Le grand concert* : 8 projecteurs à allumer | Disque d'or : les basses partent au début de chaque manche |
+
+- La route passe une fois par chez lui, même si c'est le plateau d'un monde plus lointain : à la première, à la deuxième ou à la quatrième manche, au sort. La toute première fois avec un héros, c'est dès la première route. On peut toujours prendre l'autre.
+- Un trophée gagné dore pour de bon le portrait du héros, dans l'écran de choix et le codex.
+
+### À savoir
+
+- Un héros à débloquer n'est qu'une silhouette, avec un indice. Quand il arrive, il s'annonce en pleine partie, puis sur l'écran de fin de manche.
+- La jauge se garde d'une manche à l'autre, et elle est dans la sauvegarde. Bille au lanceur ou dans un trou : le pouvoir attend qu'elle ressorte.
+- Les héros remplacent les trois « noyaux » de départ (Comète, Pulsar, Quasar), qui n'étaient que des bonus. Une course commencée avant la 5.3 se termine comme avant, sans pouvoir.
+- Pas de pouvoir en partie libre : les top scores entre copains restent comparables.
+- **Aperçu privé** : assemblé avec `ESSAI = True` dans `build.py`, il ajoute trois réglages d'essai sous le choix du héros (*Ouvrir les 6 héros*, *Commencer sur son plateau*, *Jauge rapide*) et garde les scores sur l'appareil. `ESSAI = False` pour la mise en ligne.
+
+### Top scores : les trois premiers
+
+- La liste des plateaux montre les **trois premiers joueurs** de chacun, et ta place si tu es plus bas. L'afficheur de l'accueil les fait défiler aussi.
+- Un tableau garde ses cinq meilleurs scores, comme sur un vrai flipper : une seule personne peut les tenir tous. Les joueurs suivants sont alors nommés juste dessous, pour en voir toujours au moins trois.
+- Le classement partagé renvoie dix lignes par plateau ; quand elles sont pleines, le jeu demande en plus le meilleur score de chacun (`synchroJoueurs` dans `src/06c_tops.js`), et personne ne reste caché.
+
+### Équilibre, mesuré par simulation
+
+Un robot joue des courses complètes avec chaque héros (seize pour un joueur moyen, vingt-quatre pour un occasionnel), en passant chez lui dès que la route le propose (`test/pouvoirs_courses.js`). Manches gagnées, sur neuf, et part des courses finies :
+
+| | Joueur moyen | Joueur occasionnel |
+|---|---|---|
+| Sans héros | 5,1 · 25 % | 1,8 · 0 % |
+| Astronaute | 7,1 · 56 % | 4,5 · 13 % |
+| Bandit | 7,3 · 50 % | 5,5 · 25 % |
+| Faucheuse | 7,5 · 63 % | 4,2 · 4 % |
+| Clown | 8,2 · 81 % | 3,9 · 4 % |
+| Fantôme | 7,6 · 63 % | 5,1 · 21 % |
+| DJ | 7,3 · 63 % | 4,2 · 13 % |
+
+Pour garder du défi, les objectifs montent avec un héros : ×1,1 dans le premier monde, ×1,3 dans le deuxième, ×1,5 dans le troisième, un peu plus pour l'Astronaute, la Faucheuse et le Clown. Ils montent moins que les pouvoirs : un héros aide à voir le bout d'une course. Un événement se réussit, selon le héros et l'adresse, dans la moitié à la totalité des essais (`test/fetes.js`), et on peut réessayer tant que la manche dure. Les réglages sont dans `src/05e_joueurs.js` : longueur des jauges (`D.SEUILS`), objectifs (`D.CIBLE_HEROS`, `cible`), durées et multiplicateurs dans chaque fiche.
 
 ## Nouveautés v5.2.1 — « Des flippers qui répondent à chaque appui »
 
@@ -385,7 +462,7 @@ Chaque route mène à l'une des deux tables du monde ; le boss se joue sur l'aut
 - **Économie** : éclats ✦ gagnés en fin de manche (étoiles, défi, intérêts).
 - **Scores** : cinq par plateau, en partie libre et en course ; on signe chaque score qui entre dans les cinq.
 - **Passage secret** : l'endroit qui sonne creux, puis les flèches violettes, puis tirer dedans.
-- **Contenu** : 46 reliques en 6 familles, 16 traits d'éléments, 6 phénomènes, 6 missions, 22 tables dont 11 secrètes, 11 passages secrets et 11 trésors, 10 boss en figurines dont 3 secrets, 11 anomalies, 7 charmes, 13 défis, 3 noyaux de départ, 6 niveaux d'ascension.
+- **Contenu** : 46 reliques en 6 familles, 16 traits d'éléments, 6 phénomènes, 6 missions, 22 tables dont 11 secrètes, 11 passages secrets et 11 trésors, 10 boss en figurines dont 3 secrets, 11 anomalies, 7 charmes, 13 défis, 6 héros à pouvoirs dont 3 à débloquer, avec chacun un événement et un trophée, 6 niveaux d'ascension.
 
 ## Technique
 
@@ -398,11 +475,12 @@ Chaque route mène à l'une des deux tables du monde ; le boss se joue sur l'aut
 - Mise à jour : `build.py` calcule l'empreinte de la version et l'écrit dans `version.json` et dans la page ; le jeu les compare à chaque ouverture (`checkUpdate` dans `src/10_main.js`). Service worker : `src/sw.template.js`.
 
 - Tables décrites par des données (`src/03_table.js` pour Comète et les briques communes, `src/03b_tables.js` pour Tourbillon et Singularité, `src/03c_tables_v2.js` pour Carrousel, Vaisseau-mère et Champ de force, `src/03d_tables_v4.js` pour Turbo et Manoir, `src/03e_tables_v4b.js` pour Donjon, `src/03f_tables_v4c.js` pour Far West et Station Zéro, `src/03g_table_secrete.js` pour Sous le plateau, `src/03h_dessous_w1.js`, `03i_dessous_w2.js` et `03j_dessous_w3.js` pour les dix autres dessous) : ajouter une table = une définition `build(c)` + son entrée dans `D.TABLES_BY_ACT`.
+- Héros : fiches, réglages et longueur des jauges plateau par plateau dans `src/05e_joueurs.js` (`D.JOUEURS`, `D.SEUILS`, `D.CIBLE_HEROS`), règles, jauge et pouvoirs dans `src/06d_pouvoirs.js`, événements dans `src/06e_domicile.js`, effets dans `src/07h_pouvoirs.js`, sons dans `src/01h_sfx_joueurs.js`, écran de choix, médaillon, trophées et déblocages dans `src/12_joueurs.js`. Portraits et objets des événements : `tools/art/planches/joueurs.mjs`, rendus par `tools/art/joueurs.py` (`fete` pour les objets seuls). La ligne du Bandit est calculée avec la vraie physique, dans un monde à part (`G.predire`) ; les ondes du DJ tombent sur l'horloge de la musique (`CM.battement`). Ajouter un héros = une fiche dans `D.JOUEURS`, son pouvoir dans `CM.Pouvoirs`, son événement dans `06e_domicile.js`, un portrait `jo_<id>.webp`, deux cases sur la planche des objets et un son `pv_<id>`.
 - Plein écran, guide d'installation et progression à emporter : `src/11_ecran.js`. Icône : `tools/art/icone` (dessin 3D fait avec Blender, puis `compose.py`), déclinée par `make_icons.py`.
 - Page d'accueil : `src/08h_accueil.js`, illustrations `tools/art/planches/accueil.mjs` rendues par `tools/art/accueil.py`. Descente sous la machine : `src/08g_descente.js`.
 - Univers graphiques : palette et matières dans `src/05c_skins.js`, couches fixes dans `src/07c_render_v2.js`, jouets animés dans `src/07d_univers.js`, `src/07f_univers_v4.js` et `src/07g_univers_dessous.js`. Passages secrets, trésors et boss secrets : `src/04f_secrets.js` (entrée de chaque machine dans `D.SECRETS`, dessous dans `D.DESSOUS`, trésors dans `D.TRESORS`). Boutique : calculs dans `src/06b_fiche.js`, écran dans `src/08e_boutique.js`. Boss : règles dans `src/04c_boss_v3.js`, dessin dans `src/07e_boss_v3.js`, emplacements des trappes dans `E.modPos.figs` de chaque table. Multibilles et extra balls : `src/04d_multibilles.js`, `src/04e_multi_v4.js` et `src/04g_multi_dessous.js` (une recette par table, textes affichés dans `D.REGLES`). Afficheurs de score : `src/08d_afficheurs.js`. Phénomènes : `src/07b_render_ext.js`. Musique : `src/01c_music_v2.js`.
-- Illustrations : dessinées en SVG par du code, dans le repère de la table (`tools/art/planches/*.mjs`), puis rendues par Chrome. `python3 tools/art/rendre.py toutes` (tables), `tools/art/jouets.py toutes|boss|commun` (sprites et `src/05d_jouets.js`), `tools/art/fonds.py` (motifs), `tools/art/vignettes.py boss|tables` (portraits et photos des tables, après `build.py`). Polices des titres : `tools/art/polices` (licence OFL). Les générateurs de la v2 (`playfields.py`, `bosses.py`) ne servent plus. Musique et sons : `tools/audio/music.py`, `tools/audio/boss_sfx.py` ; sept musiques enrichies : `tools/audio/variations.py` ; musique d'accueil : `tools/audio/accueil.py`, avec les synthétiseurs du projet (celle de la 5.2, disco, est dans `tools/audio/titre.py`).
+- Illustrations : dessinées en SVG par du code, dans le repère de la table (`tools/art/planches/*.mjs`), puis rendues par Chrome. `python3 tools/art/rendre.py toutes` (tables), `tools/art/jouets.py toutes|boss|commun` (sprites et `src/05d_jouets.js`), `tools/art/fonds.py` (motifs), `tools/art/vignettes.py boss|tables` (portraits et photos des tables, après `build.py`). Polices des titres : `tools/art/polices` (licence OFL). Les générateurs de la v2 (`playfields.py`, `bosses.py`) ne servent plus. Musique et sons : `tools/audio/music.py`, `tools/audio/boss_sfx.py` ; sept musiques enrichies : `tools/audio/variations.py` ; musique d'accueil : `tools/audio/titre.py` (instruments échantillonnés des banques libres MuseScore General et Fluid R3, licence MIT, rendus par FluidSynth, avec les synthétiseurs du projet) pour la 5.2, et `tools/audio/accueil.py` depuis la 5.2.1, avec les synthétiseurs des plateaux.
 
-Les sources (`comete-sources-v5.2.zip`) contiennent les modules (`src/`), le script d'assemblage (`build.py`), le générateur d'icônes et les tests headless : empreinte de la table Comète (`test/table_fingerprint.js`), recherche de poches (`test/pockets.js`), carte des tirs (`test/shotmap.js`), robustesse par table (`test/table_chaos.js`, `test/table_mods.js`), courses complètes (`test/runsim2.js`), parcours navigateur (`test/v2_browser.py`), moteur audio (`test/audio_v2.py`), aperçus (`test/preview.py`, `test/boss_preview.py`).
+Les sources (`comete-sources-v5.3.zip`) contiennent les modules (`src/`), le script d'assemblage (`build.py`), le générateur d'icônes et les tests headless : empreinte de la table Comète (`test/table_fingerprint.js`), recherche de poches (`test/pockets.js`), carte des tirs (`test/shotmap.js`), robustesse par table (`test/table_chaos.js`, `test/table_mods.js`), courses complètes (`test/runsim2.js`), parcours navigateur (`test/v2_browser.py`), moteur audio (`test/audio_v2.py`), aperçus (`test/preview.py`, `test/boss_preview.py`).
 
-Tests dans WebKit, le moteur de Safari (`test/wk.py`) : fluidité effet par effet (`test/perf_wk.py`), chaîne d'affichage (`test/pipeline_v201.py`), clignotements image par image (`test/flicker.py`), captures des tables, des effets et des boss (`test/wk_tables.py`, `test/fx_wk.py`). Reprise des courses d'une version à l'autre : `test/upgrade_v2.py`. Mise à jour automatique, 22 contrôles (réseau lent, coupure, serveur en panne, entre deux manches) : `test/update_auto.py`. Manches longues (étoiles, boss, bouton Terminer, reprise) : `test/manches.py` ; durée et difficulté mesurées par simulation : `test/duree.js` ; billes prises au piège : `test/pieges.js` ; bille coincée entre un bumper et le haut : `test/coince.js`. Secousse de la tablette (capteur et accord de l'iPad simulés) : `test/secousse.py`. Plein écran, guide et progression : `test/ecran.py`. Flipper du grenier : `test/grenier.js`. Pouces : `test/doigts.py` (cas d'école), `test/doigts_ios.py` (touchers fondus par l'iPhone et l'iPad). Boss : `test/boss_v3.js` (victoires, billes perdues après un coup), `test/boss_poches.js` (billes coincées derrière une figurine), `test/milieu.js` (danger du milieu). Multibilles et extra balls : `test/multibilles.js` (fréquence par table), `test/multi_robuste.js` (reliques, boss, reprise, TILT). Boutique : `test/fiche.js` (les chiffres annoncés sont ceux du jeu), `test/boutique.py` (écrans, cinq appareils). Passages, trésors et fins secrètes : `test/secrets.js`, `test/dessous.py`. Top scores : `test/tops.js` (règles), `test/serveur.mjs` (serveur, dans le moteur de Cloudflare), `test/tops.py` (plusieurs appareils, coupures de réseau, écrans), `test/libre.js` (ce que rapporte une partie libre).
+Tests dans WebKit, le moteur de Safari (`test/wk.py`) : fluidité effet par effet (`test/perf_wk.py`), chaîne d'affichage (`test/pipeline_v201.py`), clignotements image par image (`test/flicker.py`), captures des tables, des effets et des boss (`test/wk_tables.py`, `test/fx_wk.py`). Reprise des courses d'une version à l'autre : `test/upgrade_v2.py`. Mise à jour automatique, 22 contrôles (réseau lent, coupure, serveur en panne, entre deux manches) : `test/update_auto.py`. Manches longues (étoiles, boss, bouton Terminer, reprise) : `test/manches.py` ; durée et difficulté mesurées par simulation : `test/duree.js` ; billes prises au piège : `test/pieges.js` ; bille coincée entre un bumper et le haut : `test/coince.js`. Secousse de la tablette (capteur et accord de l'iPad simulés) : `test/secousse.py`. Plein écran, guide et progression : `test/ecran.py`. Flipper du grenier : `test/grenier.js`. Pouces : `test/doigts.py` (cas d'école), `test/doigts_ios.py` (touchers fondus par l'iPhone et l'iPad). Course complète, du choix du héros à la victoire : `test/course_complete.py`. Héros : `test/joueurs.py` (choix, jauges, six pouvoirs, six événements, trophées, déblocages, onze formats), `test/pouvoirs_robuste.js` (rien ne reste derrière un pouvoir, 22 plateaux), `test/pouvoirs.js` et `test/pouvoirs_courses.js` (équilibre), `test/jauges.js` (rythme des jauges, plateau par plateau), `test/fetes.js` (réussite des événements), `test/chaleur.js` (où passe la bille), `test/perf_pouvoirs.py` (fluidité). Boss : `test/boss_v3.js` (victoires, billes perdues après un coup), `test/boss_poches.js` (billes coincées derrière une figurine), `test/milieu.js` (danger du milieu). Multibilles et extra balls : `test/multibilles.js` (fréquence par table), `test/multi_robuste.js` (reliques, boss, reprise, TILT). Boutique : `test/fiche.js` (les chiffres annoncés sont ceux du jeu), `test/boutique.py` (écrans, cinq appareils). Passages, trésors et fins secrètes : `test/secrets.js`, `test/dessous.py`. Top scores : `test/tops.js` (règles), `test/serveur.mjs` (serveur, dans le moteur de Cloudflare), `test/tops.py` (plusieurs appareils, coupures de réseau, écrans), `test/libre.js` (ce que rapporte une partie libre).

@@ -269,6 +269,117 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 @keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(14px)}to{opacity:1;transform:translateX(-50%)}}
 .ascsel{display:flex;align-items:center;gap:14px;justify-content:center}
 .ascsel b{font:800 22px var(--f-ui);min-width:150px;text-align:center}
+/* ---------- héros : têtes, écran de choix, médaillon ---------- */
+.jt{display:block;flex:none;border-radius:50%;background:var(--im) 50% 14%/152% auto no-repeat,radial-gradient(circle at 50% 38%,var(--j1),var(--j2) 78%)}
+.jt.pt{width:44px;height:44px;box-shadow:0 0 0 2px var(--jc)}
+.ferme .jt{background:radial-gradient(circle at 50% 38%,#3a3458,#14102a 78%);position:relative}
+.ferme .jt::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--im) 50% 14%/152% auto no-repeat;filter:brightness(0);opacity:.8}
+.jt.mini{width:22px;height:22px;box-shadow:0 0 0 1.5px var(--jc)}
+/* une case de la planche des événements (quinze cases de large) : trophées, satellite, clé… */
+.jp{display:block;flex:none;width:58px;height:58px;background-size:1500% 100%;background-repeat:no-repeat}
+.jp.ombre{filter:brightness(0) invert(1) opacity(.3)}
+.codex .jp{width:44px;height:44px}
+.topbar.avecj{justify-content:flex-start}.topbar.avecj>.mini-relics{flex:1}
+.scr.joueurs{max-width:860px;gap:16px}
+#joBloc{display:flex;flex-direction:column;gap:10px}
+.jo-dit .jo-q{font-weight:800;color:var(--jc)}
+.jo-plus{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.jo-plus:empty{display:none}
+.jo-l{display:flex;align-items:center;gap:11px;padding:9px 13px 9px 10px;border-radius:18px;text-align:left;background:linear-gradient(100deg,color-mix(in srgb,var(--j1) 55%,#0c0820),color-mix(in srgb,var(--j2) 80%,#0c0820));box-shadow:0 0 0 1px color-mix(in srgb,var(--jc) 40%,transparent)}
+.jo-l b{display:block;font:800 15.5px/1.2 var(--f-ui);color:#fff}.jo-l span{display:block;margin-top:2px;font:500 13.5px/1.32 var(--f-ui);color:#fff;opacity:.88}
+.jo-l .jp{width:46px;height:46px}.jo-l .jp.ombre{filter:brightness(0) invert(1) opacity(.42)}
+.jo-ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--fc);background:rgba(8,5,22,.6);box-shadow:0 0 0 2px var(--fc)}.jo-ic .svgi{width:26px;height:26px}
+.jo-scene.dore,.jo-neuf.dore{box-shadow:0 0 0 3px #ffd34a,0 20px 50px rgba(0,0,0,.45)}.jo-c.dore .jt{box-shadow:0 0 0 3px #ffd34a}
+.jo-scene{position:relative;display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);align-items:end;min-height:min(46vh,430px);border-radius:28px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(circle at 24% 46%,var(--j1),var(--j2) 72%);box-shadow:0 0 0 2px color-mix(in srgb,var(--jc) 75%,transparent),0 20px 50px rgba(0,0,0,.45)}
+.jo-ray{position:absolute;z-index:-1;left:22%;top:52%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;background:repeating-conic-gradient(rgba(255,255,255,.1) 0 9deg,transparent 9deg 22.5deg);animation:joRay 90s linear infinite}
+@keyframes joRay{to{transform:rotate(360deg)}}
+.jo-grand{display:block;width:100%;max-height:min(46vh,430px);object-fit:contain;object-position:50% 100%;animation:joIn .42s cubic-bezier(.2,1.25,.4,1) both;-webkit-user-drag:none}
+@keyframes joIn{from{opacity:0;transform:translateY(34px) scale(.93)}to{opacity:1;transform:none}}
+.jo-dit{align-self:center;padding:22px 24px 22px 8px;display:flex;flex-direction:column;gap:10px;text-align:left;animation:joDit .36s ease-out both;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+@keyframes joDit{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.jo-nom{font:800 clamp(26px,4.6vw,46px)/1.02 var(--f-title);letter-spacing:.02em;color:#fff}
+.jo-pv{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;padding:7px 14px 7px 10px;border-radius:999px;background:var(--jc);color:#160a2c;font:800 clamp(15px,2vw,19px)/1.1 var(--f-ui);text-shadow:none}
+.jo-pv .svgi{width:24px;height:24px;flex:none}
+.jo-dit p{font:600 clamp(15px,2vw,19px)/1.4 var(--f-ui);color:#fff}
+.jo-dit .jo-cons{font-weight:500;font-size:clamp(13.5px,1.7vw,16px);opacity:.82}
+.jo-scene.ferme{background:radial-gradient(circle at 24% 46%,#3a3458,#120e26 72%);box-shadow:0 0 0 2px rgba(255,255,255,.14)}
+.jo-scene.ferme .jo-grand{filter:brightness(0);opacity:.72}
+.jo-scene.ferme .jo-pv{background:rgba(255,255,255,.14);color:#fff}
+.jo-liste{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,1.6vw,16px);max-width:640px;width:100%;margin:0 auto}
+.jo-c{position:relative;display:block;padding:0;border-radius:50%;transition:transform .16s cubic-bezier(.2,1.5,.4,1)}
+.jo-c .jt{width:100%;aspect-ratio:1;box-shadow:0 0 0 2px rgba(255,255,255,.22)}
+.jo-c.sel{transform:scale(1.12)}.jo-c.sel .jt{box-shadow:0 0 0 4px var(--jc),0 6px 18px rgba(0,0,0,.45)}
+.jo-c:active{transform:scale(.95)}
+.jo-c .jo-cad{position:absolute;left:auto;top:auto;right:-3px;bottom:-3px;width:40%;height:40%;margin:0;padding:4px;box-sizing:border-box;border-radius:50%;background:#1c1733;color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.jo-essai{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:20px;border:1px dashed rgba(255,255,255,.3);width:100%;max-width:560px;margin:0 auto;box-sizing:border-box}
+.jo-essai .set{padding:10px 14px}
+/* carte « nouveau héros » (fin de manche), rappel en pause et avant la manche */
+.jo-neuf{display:flex;align-items:center;gap:14px;text-align:left;padding:12px 16px 12px 12px;border-radius:20px;background:linear-gradient(100deg,var(--j1),var(--j2));box-shadow:0 0 0 2px var(--jc);animation:bnIn .5s both}
+.jo-neuf .jt{width:72px;height:72px;box-shadow:0 0 0 3px var(--jc)}
+.jo-neuf small{display:block;font:800 11px/1.2 var(--f-title);letter-spacing:.16em;text-transform:uppercase;color:var(--jc)}
+.jo-neuf b{display:block;font:800 21px/1.15 var(--f-ui);color:#fff;margin:2px 0}
+.jo-neuf span{font:500 14px/1.35 var(--f-ui);color:#fff;opacity:.9}
+.jo-neuf.calme{max-width:620px;width:100%;margin:0 auto;box-sizing:border-box;animation:none}
+.jo-neuf>div{flex:1;min-width:0}
+.jo-neuf.mince{padding:7px 12px 7px 8px;gap:10px}.jo-neuf.mince .jt{width:44px;height:44px;box-shadow:0 0 0 2px var(--jc)}.jo-neuf.mince b{font-size:16px;margin:0}.jo-neuf.mince span{font-size:13px}.jo-neuf.mince .jp{width:40px;height:40px}
+.jo-neuf.chez small{letter-spacing:.02em;text-transform:none;font:700 13px/1.25 var(--f-ui);color:#ffe9a8}
+/* la route qui mène chez lui */
+.sector.chez{box-shadow:0 0 0 3px #ffd34a,0 0 34px rgba(255,211,74,.35)}
+.jo-vic{position:relative;width:min(190px,34vh);height:min(190px,34vh);margin:26px auto 14px}.jo-vic .jt{position:absolute;inset:0;width:100%;height:100%;box-shadow:0 0 0 6px #ffd34a,0 0 0 11px rgba(24,10,50,.9),0 20px 60px rgba(0,0,0,.6)}.jo-vic .jp{position:absolute;right:-30px;bottom:-16px;width:92px;height:92px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55))}
+.jo-vic .rayons{position:absolute;inset:-62%;border-radius:50%;background:repeating-conic-gradient(rgba(255,211,74,.34) 0 9deg,transparent 9deg 22.5deg);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);animation:joTourne 26s linear infinite}@keyframes joTourne{to{transform:rotate(360deg)}}
+.jo-chez{display:flex;align-items:center;gap:10px;margin:-4px -4px 2px;padding:7px 10px 7px 8px;border-radius:16px;text-align:left;background:linear-gradient(100deg,var(--j1),var(--j2))}
+.jo-chez .jt{width:46px;height:46px;box-shadow:0 0 0 2px #ffd34a}.jo-chez>div{flex:1;min-width:0}.jo-chez b{display:block;font:800 16px/1.2 var(--f-ui);color:#ffe9a8}.jo-chez span{display:block;font:600 12.5px/1.3 var(--f-ui);color:#fff}.jo-chez .jp{width:46px;height:46px}
+/* boutique : ce que la relique apporte au héros ; « Ta machine » : où il en est */
+.jo-syn{align-items:center}.jo-mach{display:flex;align-items:center;gap:10px;padding:7px 12px 7px 8px;border-radius:16px;background:linear-gradient(100deg,color-mix(in srgb,var(--j1) 70%,#0c0820),color-mix(in srgb,var(--j2) 85%,#0c0820))}
+.jo-mach .jt{width:42px;height:42px;box-shadow:0 0 0 2px var(--jc)}.jo-mach>div{flex:1;min-width:0}.jo-mach b{display:block;font:800 15px/1.2 var(--f-ui);color:#fff}.jo-mach em{font-style:normal;color:#ffd34a}.jo-mach span{display:block;font:500 12.5px/1.3 var(--f-ui);color:#fff;opacity:.88}.jo-mach .pips i{width:11px;height:11px}.jo-mach .jp{width:38px;height:38px}
+/* bandeau d'événement, et le trophée qui surgit */
+.sline.fete{color:#fff;border-color:var(--jc);background:linear-gradient(100deg,var(--j1),var(--j2))}.sline.fete .tb i{background:#ffd34a}.sline.fete.vite .tb i{background:#ff4d5e}
+.jo-tro{position:absolute;z-index:4;pointer-events:none;width:0;height:0}.jo-tro .jp{position:absolute;left:-95px;top:-95px;width:190px;height:190px;animation:troIn .7s cubic-bezier(.2,1.6,.4,1) both}
+.jo-tro .rayons{position:absolute;left:-190px;top:-190px;width:380px;height:380px;border-radius:50%;background:repeating-conic-gradient(rgba(255,224,122,.55) 0 10deg,transparent 10deg 24deg);-webkit-mask:radial-gradient(circle,#000 20%,transparent 68%);mask:radial-gradient(circle,#000 20%,transparent 68%);animation:joRay 14s linear infinite}
+.jo-tro.out{opacity:0;transform:translateY(-60px);transition:opacity .5s,transform .5s}
+@keyframes troIn{from{opacity:0;transform:scale(.2) rotate(-40deg)}to{opacity:1;transform:none}}
+.jo-arrive{position:absolute;z-index:5;pointer-events:none;display:flex;align-items:center;gap:14px;padding:10px 24px 10px 10px;border-radius:999px;transform:translateX(-50%);background:linear-gradient(100deg,var(--j1),var(--j2));box-shadow:0 0 0 3px var(--jc),0 14px 40px rgba(0,0,0,.55);animation:arrive .6s cubic-bezier(.2,1.4,.4,1) both;white-space:nowrap}
+.jo-arrive .jt{width:84px;height:84px}.jo-arrive small{display:block;font:800 11px/1.2 var(--f-title);letter-spacing:.18em;text-transform:uppercase;color:var(--jc)}.jo-arrive b{font:800 24px/1.1 var(--f-title);color:#fff}
+.jo-arrive.out{animation:arriveOut .45s ease-in both}
+@keyframes arrive{from{opacity:0;transform:translate(-50%,-70px) scale(.8)}to{opacity:1;transform:translateX(-50%)}}
+@keyframes arriveOut{to{opacity:0;transform:translate(-50%,-50px)}}
+/* le médaillon : tête du héros, un trait par réussite ; rien à toucher, il ne gêne donc jamais un pouce */
+#pouvoir{position:absolute;border-radius:50%;pointer-events:none;transition:opacity .25s}
+#pouvoir>i,#pouvoir>svg{position:absolute;inset:0;border-radius:50%}
+#pouvoir .pv-fond{background:rgba(8,5,22,.82);inset:-3px}
+#pouvoir .jt{inset:9%;transition:opacity .25s}
+#pouvoir>svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+#pouvoir circle{fill:none;stroke-width:9}
+#pouvoir .f{stroke:rgba(255,255,255,.2)}
+#pouvoir .j{stroke:var(--jc);stroke-dasharray:0 200}
+#pouvoir .pv-halo{inset:-24%;opacity:0;background:radial-gradient(circle,var(--jc) 42%,transparent 71%)}
+#pouvoir .pv-txt{position:absolute;left:50%;top:100%;transform:translate(-50%,3px);display:flex;align-items:center;gap:4px;font:800 14px/1 var(--f-ui);font-variant-numeric:tabular-nums;white-space:nowrap;color:#fff;text-shadow:0 1px 4px #000,0 0 10px #000}
+#pouvoir .pv-txt .svgi{width:21px;height:21px;color:var(--jc)}
+#pouvoir .pv-vie{position:absolute;right:-7%;top:-7%;display:none;align-items:center;justify-content:center;min-width:34%;height:34%;border-radius:99px;background:#fff;color:#3a1c7a;font:800 13px/1 var(--f-ui);box-shadow:0 0 0 2px #150a2e}
+#pouvoir .pv-vie.on{display:flex}#pouvoir .pv-vie .svgi{width:72%;height:72%}
+#pouvoir.vide .jt{opacity:.82}
+#pouvoir.pret .pv-halo{animation:pvHalo 1.1s ease-in-out infinite}
+#pouvoir.pret .j,#pouvoir.actif .j{stroke:#fff}#pouvoir.actif .pv-halo{opacity:.55}
+#pouvoir.super .pv-fond{box-shadow:0 0 0 2px #ffd34a,0 0 14px #ffd34a}
+#pouvoir.coin .pv-txt{top:auto;bottom:-1px;transform:translateX(-50%);padding:2px 6px;border-radius:99px;background:rgba(8,5,22,.85);font-size:11.5px;text-shadow:none}#pouvoir.coin .pv-txt .svgi{display:none}
+#pouvoir.coin.dort{opacity:.34}
+.pv-et{position:absolute;left:-13px;top:-13px;width:26px;height:26px;z-index:3;pointer-events:none;border-radius:50%}
+@keyframes pvHalo{0%,100%{opacity:.18}50%{opacity:.8}}
+.pv-bulle{position:absolute;z-index:4;pointer-events:none;transform:translateY(-50%);padding:9px 14px;border-radius:14px;background:#fff;color:#1a1030;font:700 14.5px/1.25 var(--f-ui);max-width:46vw;animation:pvB .25s ease-out both;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.pv-bulle::after{content:"";position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;background:#fff;transform:rotate(45deg);border-radius:3px}
+.pv-bulle.out{opacity:0;transition:opacity .28s}
+@keyframes pvB{from{opacity:0;transform:translate(10px,-50%)}to{opacity:1;transform:translateY(-50%)}}
+@media (max-width:560px){.jo-plus{grid-template-columns:1fr;gap:7px}.jo-l{padding:7px 11px 7px 8px}.jo-l b{font-size:14.5px}.jo-l span{font-size:12.8px}.jo-l .jp,.jo-ic{width:38px;height:38px}.jo-scene{grid-template-columns:minmax(0,38%) minmax(0,1fr);min-height:236px;border-radius:22px}.jo-dit{padding:16px 14px 16px 4px;gap:8px}.scr.joueurs{gap:14px}.jo-arrive .jt{width:58px;height:58px}.jo-arrive b{font-size:18px}.jo-arrive{padding-right:18px;gap:10px}.jo-c.sel .jt{box-shadow:0 0 0 3px var(--jc),0 4px 12px rgba(0,0,0,.45)}}
+/* petits téléphones : la rangée des têtes reste au-dessus des boutons */
+@media (orientation:portrait) and (max-height:700px){.jo-dit .jo-cons{display:none}.jo-scene{min-height:200px}.scr.joueurs{gap:11px}}
+@media (orientation:portrait) and (max-height:600px){.jo-plus{display:none}}
+@media (max-width:350px){.jo-dit .jo-cons{display:none}.jo-pv{padding:6px 10px 6px 7px;gap:6px;font-size:13px}.jo-pv .svgi{width:18px;height:18px}.scr.joueurs>.row.suite{flex-wrap:nowrap;gap:8px}.scr.joueurs>.row.suite .btn{padding-left:16px;padding-right:16px;white-space:nowrap}}
+/* téléphone tenu couché : la scène à gauche, les têtes et le départ à droite, tout visible sans défiler */
+@media (orientation:landscape) and (max-height:520px){.scr.joueurs{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:9px 18px;align-items:center}.scr.joueurs>h1{grid-column:1/-1;font-size:22px}
+  #joBloc{grid-column:1;grid-row:2/span 3;align-self:stretch;min-height:0}.jo-scene{flex:1;min-height:0}.jo-plus{gap:7px}.jo-l{padding:5px 9px 5px 6px;gap:7px}.jo-l .jp,.jo-ic{width:32px;height:32px}.jo-l b{font-size:12.5px}.jo-l span{font-size:11px;line-height:1.25}.jo-grand{max-height:46vh}.jo-dit{gap:5px;padding:10px 16px 10px 4px}.jo-nom{font-size:clamp(22px,3.6vw,34px)}.jo-dit p{font-size:clamp(13px,1.75vw,16px)}.jo-dit .jo-cons{font-size:clamp(12px,1.5vw,14px)}
+  .jo-liste{grid-column:2;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 14px;max-width:min(232px,34vw)}.scr.joueurs>.ascsel,.scr.joueurs>.row.suite{grid-column:2}.scr.joueurs>.ascsel{gap:6px}.scr.joueurs>.ascsel b{font-size:17px;min-width:0}.scr.joueurs>.sub{display:none}
+  .scr.joueurs>.row.suite{position:static;flex-wrap:nowrap;gap:8px}.scr.joueurs>.row.suite .btn{padding-left:clamp(9px,1.7vw,18px);padding-right:clamp(9px,1.7vw,18px);font-size:clamp(13px,1.9vw,17px);white-space:nowrap;min-width:0}.scr.joueurs>.jo-essai{grid-column:1/-1}}
 /* installation d'une mise à jour */
 #updating{position:absolute;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:#05040d;animation:updIn .25s ease-out both}
 #updating img{width:min(74vw,520px);height:auto;aspect-ratio:1500/800}
@@ -305,6 +416,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 /* téléphone : le plateau, son tableau de scores, puis le reste */
 .intro .ga,.intro .dr{display:contents}
 .intro .tableline{order:-3}.intro .tableline .feats{display:none}.intro .top5{order:-2}
+.intro .jo-neuf.chez{order:-4;gap:10px;padding:10px 11px 10px 9px}.jo-neuf.chez .jt{width:54px;height:54px}.jo-neuf.chez .jp{width:44px;height:44px}.jo-neuf.chez b{font-size:18px}.jo-neuf.chez span{font-size:13.2px}
 .intro .ga>.medal{display:none}
 .intro .stats{grid-template-columns:repeat(3,1fr);gap:6px}
 .intro .stat{padding:8px 5px}
@@ -342,8 +454,13 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 button.tcard:active{transform:scale(.98)}
 .tcard img{width:58px;height:84px;object-fit:cover;border-radius:8px;flex:none;box-shadow:0 0 0 1px color-mix(in srgb,var(--a) 40%,transparent)}
 .tcard .tx{flex:1;min-width:0}.tcard .nm{font:800 17px/1.2 var(--f-ui)}
-.tcard .un{display:flex;align-items:center;gap:7px;margin-top:6px;font:700 16px var(--f-ui);font-variant-numeric:tabular-nums;color:var(--gold)}.tcard .un svg{width:17px;height:17px;flex:none}.tcard .un b{letter-spacing:.1em}.tcard .un.vide{color:inherit;opacity:.5;font-weight:600;font-size:14px}
-.tcard .toi{margin-top:4px;font:600 13.5px var(--f-ui);opacity:.72}.tcard .toi.tete{opacity:1;color:#7ef0ab}
+/* podium : les trois premiers joueurs, et ma ligne si je suis plus bas */
+.pod{list-style:none;margin:7px 0 0;padding:0;display:flex;flex-direction:column;gap:3px}
+.pod li{display:flex;align-items:center;gap:8px;padding:1px 7px 1px 2px;border-radius:9px;font:700 15px/1.3 var(--f-ui);font-variant-numeric:tabular-nums}
+.pod i{flex:none;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font:800 11.5px/1 var(--f-ui);color:#1a1030;background:color-mix(in srgb,var(--ink) 30%,transparent)}.pod .r1{background:#ffd34a}.pod .r2{background:#cdd6e8}.pod .r3{background:#e39a62}
+.pod b{letter-spacing:.1em}.pod span{margin-left:auto;white-space:nowrap}.pod li:first-child{color:var(--gold)}.pod li.moi{color:#7ef0ab;background:rgba(126,240,171,.13);box-shadow:0 0 0 1px rgba(126,240,171,.34)}
+.ensuite{font:600 14.5px/1.4 var(--f-ui);text-align:center;opacity:.92}.ensuite span{white-space:nowrap;font-variant-numeric:tabular-nums}.ensuite b{letter-spacing:.08em;color:var(--gold)}
+.tcard .toi{margin-top:4px;font:600 13.5px var(--f-ui);opacity:.72}
 .tcard.unk{opacity:.55}.tcard.unk .medal{margin:0 7px}
 .collee{position:sticky;bottom:calc(var(--sab,0px) + 10px);z-index:3;pointer-events:none}.collee .btn{pointer-events:auto}
 .row.tete{gap:10px}
@@ -5731,6 +5848,94 @@ CM.BOSS_SFX = {
   });
 })();
 
+// ===== 01h_sfx_joueurs.js =====
+/* COMÈTE v5.3 — sons des héros, de leurs pouvoirs et de leurs événements. Mêmes briques que 01f : A.tone, A.noise, A.bell, accordés sur la musique en cours. */
+(() => {
+  const CM = globalThis.CM, SFX = CM.Audio.SFX;
+  const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12), R = Math.random;
+  // voix qui glisse d'une note à l'autre en tremblant : le thérémine du Fantôme, le sifflet du Bandit
+  const glisse = (A, t, L, v, o, trem = 0.012, forme = 'sine') => { let d = 0; for (const [f0, f1, dur] of L) { const n = Math.max(2, Math.round(dur / 0.09)); for (let k = 0; k < n; k++) { const a = f0 + ((f1 - f0) * k) / n, b = f0 + ((f1 - f0) * (k + 1)) / n, s = 1 + (k % 2 ? trem : -trem); A.tone(forme, a * s, b * (2 - s), t + d + (k * dur) / n, dur / n + 0.05, v, o, 0.02); } d += dur; } };
+  Object.assign(SFX, {
+    // jauge pleine : trois notes qui montent, légères
+    pvPret(A, t) { const o = A.out(0.2, 0.45); [0, 2, 4].forEach((k, i) => A.bell(A.note(k, 1) + 12, t + i * 0.075, 0.8, 0.13, o)); A.noise(t + 0.1, 0.3, 'highpass', 6000, 9500, 0.8, 0.05, o); },
+    pvFin(A, t) { const o = A.out(0, 0.35); A.tone('sine', mtof(A.note(4, 1)), mtof(A.note(0, 1)), t, 0.32, 0.07, o, 0.01); A.noise(t, 0.28, 'lowpass', 2200, 400, 0.8, 0.06, o); },
+    // tir visé réussi : le plomb qui siffle sur la tôle
+    pvMille(A, t, n = 1) { const o = A.out(0.1, 0.5); A.noise(t, 0.04, 'highpass', 2600, 5200, 0.9, 0.26, o); A.tone('sine', 3300, 1500, t + 0.01, 0.5, 0.075, o, 0.002); A.tone('sine', 4950, 2300, t + 0.01, 0.34, 0.035, o, 0.002); A.bell(A.note(3 + Math.min(6, n), 1) + 12, t + 0.02, 0.9, 0.12, o); },
+    // l'Astronaute : tout se soulève, nappe qui s'ouvre, petites étoiles
+    pv_astro(A, t) {
+      const o = A.out(0, 0.85); A.tone('sine', 62, 260, t, 0.9, 0.24, o, 0.05); A.noise(t, 1.1, 'bandpass', 260, 3200, 1.1, 0.12, o);
+      A.chordNotes().forEach((m, k) => { A.tone('triangle', mtof(m), mtof(m) * 1.002, t + 0.12, 2.6, 0.045, o, 0.5); A.tone('sine', mtof(m + 12) * (1 + k * 0.001), mtof(m + 12), t + 0.3, 2.8, 0.035, o, 0.7); });
+      for (let k = 0; k < 9; k++) A.bell(A.note(k % 6, 2) + (k > 5 ? 12 : 0), t + 0.35 + k * 0.17, 0.9, 0.04, k % 2 ? A.out(0.5, 0.8) : A.out(-0.5, 0.8)); A.duckMusic(0.6, 1.6);
+    },
+    // le Bandit : l'armement, une cloche au loin, et un sifflement qui traîne
+    pv_bandit(A, t) {
+      const o = A.out(0, 0.55), s = A.out(-0.25, 0.8); [0, 0.11].forEach((d, i) => { A.noise(t + d, 0.02, 'bandpass', 2400 + i * 900, 1500, 3, 0.36, o); A.tone('square', 420 + i * 160, 260, t + d, 0.03, 0.09, o, 0.002); });
+      A.bell(A.note(0, 0), t + 0.24, 2.4, 0.18, s); A.tone('sine', mtof(A.note(0, -1)), mtof(A.note(0, -1)) * 0.995, t + 0.24, 1.8, 0.2, o, 0.004); const f = (k, q) => mtof(A.note(k, q));
+      glisse(A, t + 0.42, [[f(0, 2), f(3, 2), 0.2], [f(3, 2), f(2, 2), 0.3], [f(2, 2), f(4, 1), 0.62]], 0.075, s, 0.008); A.duckMusic(0.5, 1.5);
+    },
+    // la Faucheuse : la lame qui siffle, les os, un glas
+    pv_faucheuse(A, t) {
+      const o = A.out(0, 0.7); A.noise(t, 0.34, 'highpass', 1500, 7600, 1, 0.24, o); [[1960, 0.1], [2930, 0.07], [4410, 0.04]].forEach(([f, g]) => A.tone('sine', f, f * 0.995, t + 0.16, 1.1, g, o, 0.004));
+      [0.34, 0.41, 0.5, 0.57].forEach((d, i) => { A.tone('triangle', 720 + i * 130, 610 + i * 120, t + d, 0.05, 0.16, A.out(i % 2 ? 0.3 : -0.3, 0.3), 0.002); }); A.bell(A.note(0, 0), t + 0.3, 2.2, 0.17, o); A.tone('sine', mtof(A.note(0, -1)), 0, t + 0.3, 1.5, 0.2, o, 0.004);
+      const n = A.note(0, 0); [n, n + 3, n + 7].forEach((m, i) => A.tone('sawtooth', mtof(m), mtof(m) * 1.003, t + 0.4, 1.1, 0.02, A.out((i - 1) * 0.4, 0.9), 0.35)); A.duckMusic(0.5, 1.3);
+    },
+    // le Clown : flûte à coulisse, deux coups de poire, cymbale
+    pv_clown(A, t) {
+      const o = A.out(0, 0.3); A.tone('sine', 420, 1900, t, 0.36, 0.14, o, 0.02); A.tone('triangle', 420, 1900, t, 0.36, 0.05, o, 0.02);
+      [[0.44, 1], [0.62, 1.34]].forEach(([d, k]) => { for (const [f, g] of [[233, 0.13], [311, 0.09], [466, 0.05]]) { A.tone('sawtooth', f * k * 0.94, f * k, t + d, 0.13, g, o, 0.006); A.tone('square', f * k * 0.94, f * k, t + d, 0.13, g * 0.4, o, 0.006); } A.noise(t + d, 0.04, 'bandpass', 1500, 900, 1.6, 0.14, o); });
+      A.noise(t + 0.8, 0.9, 'highpass', 5200, 8200, 0.8, 0.13, A.out(0.2, 0.5)); [0, 2, 4, 7].forEach((k, i) => A.bell(A.note(k, 1) + 12, t + 0.8 + i * 0.05, 0.7, 0.08, o));
+    },
+    // le Fantôme : un thérémine qui se glisse dans la bille
+    pv_fantome(A, t) {
+      const o = A.out(0, 0.9), f = (k, q) => mtof(A.note(k, q)); glisse(A, t, [[f(0, 1) * 0.7, f(4, 1), 0.36], [f(4, 1), f(3, 1), 0.3], [f(3, 1), f(5, 1), 0.36], [f(5, 1), f(2, 1), 0.5]], 0.11, o, 0.016); glisse(A, t + 0.05, [[f(0, 2) * 0.7, f(4, 2), 0.36], [f(4, 2), f(3, 2), 0.3]], 0.03, o, 0.02);
+      A.noise(t, 1.1, 'bandpass', 400, 1500, 2.2, 0.09, o); A.tone('sine', 120, 70, t, 0.7, 0.18, o, 0.05); A.duckMusic(0.6, 1.2);
+    },
+    // le DJ : montée, silence d'un instant, et la basse tombe
+    pv_dj(A, t) {
+      const o = A.out(0, 0.25), n = A.note(0, -1); for (let k = 0; k < 8; k++) A.noise(t + k * 0.05 * (1 - k * 0.04), 0.035, 'highpass', 2400 + k * 500, 5200, 0.8, 0.1 + k * 0.02, o); A.tone('sawtooth', 220, 1300, t, 0.36, 0.05, o, 0.05);
+      A.tone('sine', 190, 38, t + 0.42, 0.75, 0.62, o, 0.002); A.tone('sawtooth', mtof(n), mtof(n) * 0.98, t + 0.42, 0.6, 0.1, o, 0.004); A.noise(t + 0.42, 0.14, 'bandpass', 1700, 1200, 0.9, 0.3, o); [[700, 2300], [2300, 500]].forEach(([a, b], k) => A.noise(t + 0.98 + k * 0.07, 0.065, 'bandpass', a, b, 2.4, 0.5, o)); A.duckMusic(0.35, 0.7);
+    },
+    // chaque battement : un coup de caisse, sourd et court
+    pvOnde(A, t) { const o = A.out(0, 0.12); A.tone('sine', 150, 44, t, 0.24, 0.46, o, 0.002); A.noise(t, 0.05, 'highpass', 5200, 7600, 0.8, 0.09, o); },
+    // une réussite de plus dans la jauge : une note qui monte avec elle
+    pvPlus(A, t, k = 0.5, quoi) { const o = A.out(0.25, 0.25), n = A.note(Math.round(k * 7), 1); if (quoi === 'cible') A.noise(t, 0.02, 'bandpass', 2800, 1700, 3, 0.26, o); A.tone('triangle', mtof(n), mtof(n), t, 0.12, 0.09, o, 0.004); A.bell(n + 12, t, 0.4, 0.05, o); },
+    // coup de feu du Bandit, et l'écho du canyon
+    pvTir(A, t) { const o = A.out(0, 0.25); A.noise(t, 0.05, 'highpass', 1500, 900, 0.7, 0.5, o); A.noise(t, 0.22, 'lowpass', 2600, 260, 0.8, 0.5, o); A.tone('sine', 170, 48, t, 0.18, 0.42, o, 0.002); A.noise(t + 0.16, 0.3, 'bandpass', 900, 380, 1.1, 0.09, A.out(-0.5, 0.9)); A.noise(t + 0.34, 0.3, 'bandpass', 700, 300, 1.1, 0.05, A.out(0.5, 0.9)); },
+    // une âme cueillie : souffle et verre, plus haut à chaque fois
+    ame(A, t, k = 1) { const o = A.out(R() * 0.6 - 0.3, 0.8), m = A.note(Math.min(9, k) - 1, 1); A.noise(t, 0.34, 'bandpass', 900, 3600, 2.4, 0.09, o); A.bell(m + 12, t, 1.2, 0.13, o); A.tone('sine', mtof(m) * 0.94, mtof(m) * 1.06, t, 0.42, 0.06, o, 0.08); },
+    // le hors-la-loi sort : charnière et chien du revolver
+    rival(A, t) { const o = A.out(0, 0.3); A.tone('sawtooth', 210, 330, t, 0.13, 0.05, o, 0.03); A.noise(t + 0.02, 0.1, 'bandpass', 700, 1300, 6, 0.2, o); [0.2, 0.28].forEach((d, i) => { A.noise(t + d, 0.018, 'bandpass', 2500 + i * 900, 1500, 3, 0.4, o); A.tone('square', 430 + i * 170, 270, t + d, 0.03, 0.09, o, 0.002); }); },
+    // on attrape quelque chose pendant un événement : chacun son bruit, et la même gamme qui monte
+    prise(A, t, quoi, n = 1) {
+      const o = A.out(0, 0.45), m = A.note(Math.min(9, n - 1), 1);
+      if (quoi === 'ballon') { A.noise(t, 0.035, 'highpass', 900, 3200, 0.7, 0.62, o); A.tone('sine', 520, 130, t, 0.06, 0.3, o, 0.001); A.noise(t + 0.03, 0.12, 'bandpass', 2600, 1300, 1.4, 0.14, o); }
+      else if (quoi === 'rival') { SFX.pvTir(A, t); A.tone('triangle', 760, 180, t + 0.12, 0.3, 0.12, o, 0.004); }
+      else if (quoi === 'cle') { [0, 0.045, 0.1].forEach((d, i) => A.tone('sine', 2600 + i * 740, 2550 + i * 740, t + d, 0.2, 0.06, o, 0.001)); A.noise(t, 0.05, 'highpass', 5000, 8000, 1, 0.14, o); }
+      else if (quoi === 'satellite') { A.tone('square', 880, 1760, t, 0.07, 0.07, o, 0.003); A.tone('square', 1318, 1318, t + 0.08, 0.09, 0.06, o, 0.003); }
+      else if (quoi === 'projecteur') { A.noise(t, 0.03, 'bandpass', 1500, 700, 2, 0.5, o); A.tone('sawtooth', 110, 116, t, 0.4, 0.06, o, 0.01); A.chordNotes().forEach((c) => A.tone('sawtooth', mtof(c + 12), mtof(c + 12), t + 0.02, 0.26, 0.026, o, 0.004)); }
+      else { A.tone('sine', mtof(m - 12), mtof(m - 12) * 0.995, t, 1.4, 0.2, o, 0.003); SFX.ame(A, t, n); return; }
+      A.bell(m + 12, t + 0.03, 0.9, 0.13, o);
+    },
+    // l'événement commence : trois coups, cuivres, cymbale
+    fete(A, t) {
+      const o = A.out(0, 0.6), n = A.note(0, 0); [0, 0.17, 0.34].forEach((d) => { A.tone('sine', 150, 52, t + d, 0.22, 0.5, o, 0.002); A.noise(t + d, 0.09, 'bandpass', 1500, 800, 0.9, 0.2, o); });
+      [[0.52, 0], [0.66, 4], [0.8, 7], [0.94, 12]].forEach(([d, k]) => { for (const q of [0, 12]) { A.tone('sawtooth', mtof(n + k + q) * 0.985, mtof(n + k + q), t + d, k === 12 ? 0.85 : 0.15, 0.05, o, 0.01); A.tone('triangle', mtof(n + k + q), mtof(n + k + q), t + d, k === 12 ? 1 : 0.16, 0.06, o, 0.006); } });
+      A.noise(t + 0.94, 1.3, 'highpass', 5200, 8600, 0.8, 0.15, A.out(0.2, 0.6)); A.duckMusic(0.35, 1.6);
+    },
+    // trophée : roulement, grand accord, pluie de cloches
+    trophee(A, t) {
+      const o = A.out(0, 0.75), n = A.note(0, 0); for (let k = 0; k < 11; k++) A.noise(t + k * 0.036, 0.045, 'highpass', 1600, 2500, 0.7, 0.07 + k * 0.013, o);
+      [[0.42, [0, 4, 7]], [0.62, [5, 9, 12]], [0.84, [7, 11, 14]], [1.08, [12, 16, 19, 24]]].forEach(([d, L], i) => { for (const k of L) { A.tone('sawtooth', mtof(n + k) * 0.985, mtof(n + k), t + d, i === 3 ? 1.7 : 0.2, 0.038, o, 0.012); A.tone('triangle', mtof(n + k), mtof(n + k), t + d, i === 3 ? 1.9 : 0.22, 0.05, o, 0.008); } A.tone('sine', mtof(n - 12), mtof(n - 12) * 0.99, t + d, 0.4, 0.26, o, 0.004); });
+      A.noise(t + 1.08, 1.8, 'highpass', 5200, 8800, 0.8, 0.17, o); for (let k = 0; k < 14; k++) A.bell(A.note((k * 3) % 10, 1) + 12, t + 1.15 + k * 0.085, 1.3, 0.09, k % 2 ? A.out(0.5, 0.8) : A.out(-0.5, 0.8)); A.duckMusic(0.25, 3);
+    },
+    // un joueur te rejoint : roulement, accord de cuivres, carillon
+    joueurNouveau(A, t) {
+      const o = A.out(0, 0.6); for (let k = 0; k < 9; k++) A.noise(t + k * 0.042, 0.05, 'highpass', 1700, 2600, 0.7, 0.09 + k * 0.014, o); const n = A.note(0, 0); [n, n + 7, n + 12, n + 16, n + 19].forEach((m) => { A.tone('sawtooth', mtof(m) * 0.985, mtof(m), t + 0.4, 0.95, 0.042, o, 0.02); A.tone('triangle', mtof(m), mtof(m), t + 0.4, 1.1, 0.06, o, 0.01); });
+      A.tone('sine', mtof(n - 12), mtof(n - 12) * 0.99, t + 0.4, 0.9, 0.3, o, 0.004); A.noise(t + 0.4, 1.2, 'highpass', 5600, 8800, 0.8, 0.14, o); [0, 2, 4, 7, 9].forEach((k, i) => A.bell(A.note(k, 1) + 12, t + 0.52 + i * 0.085, 1.2, 0.1, o)); A.duckMusic(0.4, 1.8);
+    },
+  });
+})();
+
 // ===== 02_physics.js =====
 /* COMÈTE — moteur physique 2D de flipper
    Unités : 1 u ≈ 1 mm sur une vraie table (bille Ø 26 u ≈ 27 mm).
@@ -5840,6 +6045,9 @@ CM.BOSS_SFX = {
   }
   P.Flipper = Flipper;
 
+  // la bille possédée par le Fantôme passe au travers de ce qui se touche (jamais des murs) : le jeu compte alors lui-même les touches (06d)
+  const TRAVERSE = { bumper: 1, sling: 1, drop: 1, standup: 1, pont: 1 };
+
   class World {
     constructor(w, h) {
       this.w = w; this.h = h;
@@ -5851,6 +6059,7 @@ CM.BOSS_SFX = {
       this.fields = [];    // champs de force
       this.balls = [];
       this.gravity = 1300;
+      this.gMul = 1;       // gravité passagère (pouvoirs des joueurs) ; 1 : rien ne change
       this.windX = 0;
       this.damping = 0.06;
       this.maxSpeed = 3600;
@@ -6146,7 +6355,7 @@ CM.BOSS_SFX = {
         const b = balls[i];
         if (!b.alive || b.captured) continue;
         b.px = b.x; b.py = b.y;
-        let ax = this.windX, ay = this.gravity;
+        let ax = this.windX, ay = this.gravity * this.gMul;
         const fs = this.fields;
         for (let k = 0; k < fs.length; k++) {
           const f = fs[k];
@@ -6186,7 +6395,7 @@ CM.BOSS_SFX = {
           for (let pass = 0; pass < 2; pass++) {
             for (let k = 0; k < list.length; k++) {
               const c = list[k];
-              if (c.active && (c.mask & b.mask)) this.hitCollider(b, c);
+              if (c.active && (c.mask & b.mask) && !(b.esprit && TRAVERSE[c.tag])) this.hitCollider(b, c);
             }
           }
         }
@@ -9627,8 +9836,11 @@ CM.BOSS_SFX = {
   };
   // anciennes reliques v1.0 → équivalents v1.1 (reprise des sauvegardes)
   D.RELIC_MIGRATE = { ressort: 'etincelle', lentille: 'lentilleg', chaine: 'maillon', echo: 'viseur', coeur: 'astrolabe' };
-  D.VERSION = '5.2.1';
-  D.QUOI = 'des flippers qui répondent à chaque appui, et une nouvelle musique d’accueil';
+  D.VERSION = '5.3.0';
+  // le jeu s'appelle une bêta tant que tout n'a pas été essayé, une course complète comprise (décision de Loïc du 30/12/2026) ; ensuite, passer à false
+  D.BETA = true;
+  D.ETIQUETTE = (D.BETA ? 'bêta ' : 'v') + D.VERSION.replace(/\.0$/, '');
+  D.QUOI = 'choisis ton héros, son pouvoir part tout seul';
 })();
 
 // ===== 05c_skins.js =====
@@ -9867,6 +10079,73 @@ CM.BOSS_SFX = {
   CM.JOUETS = {"comete":{"orbe":[428,484,320,130,128,52,102,26],"fusee":[0,0,365,480,146,192,73,162],"flamme":[937,0,260,260,104,104,52,3],"spirale":[369,0,335,335,134,134,67,67],"bump0":[0,484,210,210,84,84,42,42],"bump1":[214,484,210,210,84,84,42,42],"sling":[708,0,225,305,90,122,-84,-770]},"carrousel":{"bump0":[229,0,210,210,84,84,42,42],"bump1":[443,0,210,210,84,84,42,42],"sling":[0,0,225,305,90,122,-84,-770],"cheval0":[657,0,175,160,70,64,32,38],"cheval1":[836,0,175,160,70,64,32,38],"cheval2":[1015,0,175,160,70,64,32,38]},"tourbillon":{"disqueA":[1176,0,170,170,68,68,34,34],"disqueB":[0,309,170,170,68,68,34,34],"paupiere":[229,0,515,280,206,112,103,54],"bulle":[174,309,50,50,20,20,10,10],"bump0":[748,0,210,210,84,84,42,42],"bump1":[962,0,210,210,84,84,42,42],"sling":[0,0,225,305,90,122,-84,-770]},"vaisseau":{"meuh":[782,324,270,180,108,72,54,38],"parachute":[852,0,295,290,118,116,59,48],"vache":[0,324,350,290,140,116,80,54],"bump0":[354,324,210,210,84,84,42,42],"bump1":[568,324,210,210,84,84,42,42],"sling":[394,0,225,305,90,122,-84,-770],"slingR":[623,0,225,305,90,122,-438,-770],"hull":[0,0,390,320,156,128,-228,-252]},"singularite":{"bump0":[229,0,210,210,84,84,42,42],"bump1":[443,0,210,210,84,84,42,42],"sling":[0,0,225,305,90,122,-84,-770]},"champ":{"bump0":[229,0,210,210,84,84,42,42],"bump1":[443,0,210,210,84,84,42,42],"sling":[0,0,225,305,90,122,-84,-770]},"boss_commun":{"ferme":[284,0,260,110,104,44,52,22],"fond":[0,0,280,150,112,60,56,38],"bord":[548,0,280,85,112,34,56,6]},"boss_colosse":{"corps0":[0,0,340,380,136,152,68,104],"corps1":[344,0,340,380,136,152,68,104],"corps2":[688,0,340,380,136,152,68,104],"poing0":[1032,0,340,380,136,152,68,104],"poing1":[0,384,340,380,136,152,68,104]},"boss_pesanteur":{"corps0":[0,0,340,380,136,152,68,104],"corps1":[344,0,340,380,136,152,68,104],"corps2":[688,0,340,380,136,152,68,104]},"boss_avare":{"corps0":[0,0,340,380,136,152,68,104],"corps1":[344,0,340,380,136,152,68,104],"corps2":[688,0,340,380,136,152,68,104]},"boss_tempete":{"corps0":[0,0,340,380,136,152,68,104],"corps1":[344,0,340,380,136,152,68,104],"corps2":[688,0,340,380,136,152,68,104]},"boss_eclipse_b":{"corps0":[0,0,340,380,136,152,68,104],"corps1":[344,0,340,380,136,152,68,104],"corps2":[688,0,340,380,136,152,68,104]},"boss_devoreur":{"corps0":[0,0,340,380,136,152,68,104],"corps1":[344,0,340,380,136,152,68,104],"corps2":[688,0,340,380,136,152,68,104]},"boss_astre":{"corps0":[0,0,340,380,136,152,68,104],"corps1":[344,0,340,380,136,152,68,104],"corps2":[688,0,340,380,136,152,68,104],"poing0":[1032,0,340,380,136,152,68,104],"poing1":[0,384,340,380,136,152,68,104]},"commun":{"roche":[0,0,175,175,70,70,35,35],"sat0":[1204,0,180,120,72,48,36,30],"sat1":[0,179,180,120,72,48,36,30],"portail":[179,0,160,160,64,64,32,32],"sortie":[343,0,160,160,64,64,32,32],"amas0":[507,0,155,155,62,62,31,31],"amas1":[666,0,155,155,62,62,31,31],"comete":[825,0,375,155,150,62,114,31]},"turbo":{"bump0":[229,0,210,210,84,84,42,42],"bump1":[443,0,210,210,84,84,42,42],"sling":[0,0,225,305,90,122,-84,-770],"drop":[657,0,110,45,44,18,22,9]},"manoir":{"bump0":[508,0,210,210,84,84,42,42],"bump1":[722,0,210,210,84,84,42,42],"sling":[0,0,225,305,90,122,-84,-770],"drop":[0,309,85,60,34,24,17,14],"biblio":[1080,0,275,75,110,30,8,15],"cabine":[936,0,140,145,56,58,28,34],"fantome":[229,0,275,275,110,110,55,55]},"donjon":{"bump0":[244,394,210,210,84,84,42,42],"bump1":[458,394,210,210,84,84,42,42],"sling":[1021,0,225,305,90,122,-84,-770],"drop":[114,613,90,55,36,22,18,11],"tour0":[0,0,210,390,84,156,42,120],"tour1":[214,0,210,390,84,156,42,120],"tour2":[428,0,210,390,84,156,42,120],"tete":[642,0,375,340,150,136,75,80],"aile":[846,394,240,180,96,72,90,64],"porte":[1090,394,240,150,96,60,48,4],"pont":[0,394,240,215,96,86,48,4],"oeuf":[0,613,110,135,44,54,22,28],"cata":[672,394,170,185,68,74,34,14],"bras":[1250,0,110,225,44,90,22,70]},"western":{"bump0":[991,0,210,210,84,84,42,42],"bump1":[0,309,210,210,84,84,42,42],"sling":[0,0,225,305,90,122,-84,-770],"drop":[1168,309,95,40,38,16,19,8],"revolver":[214,309,350,180,140,72,62,32],"barillet":[568,309,120,120,48,48,24,24],"loco":[692,309,140,115,56,46,26,27],"wagon0":[836,309,100,115,40,46,20,27],"wagon1":[940,309,100,115,40,46,20,27],"wagonnet":[1044,309,120,110,48,44,24,22],"bandit0":[229,0,250,285,100,114,50,62],"bandit1":[483,0,250,285,100,114,50,62],"bandit2":[737,0,250,285,100,114,50,62]},"espace":{"bump0":[229,0,210,210,84,84,42,42],"bump1":[443,0,210,210,84,84,42,42],"sling":[0,0,225,305,90,122,-84,-770],"drop":[1073,0,80,40,32,16,16,8],"panneau0":[835,0,115,45,46,18,23,9],"panneau1":[954,0,115,45,46,18,23,9],"ecoutille":[657,0,100,100,40,40,20,20],"volet":[761,0,70,70,28,28,14,14]},"dessous":{"bump0":[448,0,210,210,84,84,42,42],"bump1":[662,0,210,210,84,84,42,42],"sling":[0,0,225,305,90,122,-84,-770],"drop":[89,309,75,45,30,18,15,9],"came":[229,0,215,215,86,86,43,43],"bielle":[876,0,165,100,66,40,20,20],"sym0":[1045,0,85,85,34,34,17,17],"sym1":[1134,0,85,85,34,34,17,17],"sym2":[1223,0,85,85,34,34,17,17],"sym3":[1312,0,85,85,34,34,17,17],"sym4":[0,309,85,85,34,34,17,17]},"boss_courtjus":{"corps0":[0,0,340,380,136,152,68,104],"corps1":[344,0,340,380,136,152,68,104],"corps2":[688,0,340,380,136,152,68,104],"leurre0":[1032,0,340,380,136,152,68,104]},"orgue":{"bump0":[229,0,210,210,84,84,42,42],"bump1":[443,0,210,210,84,84,42,42],"bumpA0":[657,0,210,210,84,84,42,42],"bumpA1":[871,0,210,210,84,84,42,42],"carton":[1085,0,165,90,66,36,33,18],"drop":[1254,0,70,45,28,18,14,9],"sling":[0,0,225,305,90,122,-84,-770]},"garage":{"bump0":[547,0,210,210,84,84,42,42],"bump1":[761,0,210,210,84,84,42,42],"drop":[975,0,70,45,28,18,14,9],"bielle":[229,0,70,240,28,96,14,4],"huile":[303,0,240,240,96,96,48,48],"sling":[0,0,225,305,90,122,-84,-770]},"crypte":{"bump0":[433,0,210,210,84,84,42,42],"bump1":[647,0,210,210,84,84,42,42],"drop":[1085,0,80,50,32,20,16,10],"couvercle":[0,0,200,335,80,134,40,66],"chauve":[861,0,220,80,88,32,44,17],"sling":[204,0,225,305,90,122,-84,-770]},"fosse":{"bump0":[548,0,210,210,84,84,42,42],"bump1":[762,0,210,210,84,84,42,42],"drop":[1070,0,75,50,30,20,15,10],"valve":[229,0,315,240,126,96,63,38],"perle":[976,0,90,90,36,36,18,18],"sling":[0,0,225,305,90,122,-84,-770]},"labo":{"bump0":[229,0,210,210,84,84,42,42],"bump1":[443,0,210,210,84,84,42,42],"bumpA0":[657,0,210,210,84,84,42,42],"bumpA1":[871,0,210,210,84,84,42,42],"bumpB0":[1085,0,210,210,84,84,42,42],"bumpB1":[0,309,210,210,84,84,42,42],"drop":[557,309,65,45,26,18,13,9],"brasA":[348,309,205,80,82,32,16,16],"pince":[214,309,130,115,52,46,20,23],"sling":[0,0,225,305,90,122,-84,-770]},"oubliettes":{"bump0":[543,0,210,210,84,84,42,42],"bump1":[757,0,210,210,84,84,42,42],"drop":[971,0,85,45,34,18,17,9],"lame":[229,0,310,215,124,86,62,44],"sling":[0,0,225,305,90,122,-84,-770]},"mine":{"bump0":[229,0,210,210,84,84,42,42],"bump1":[443,0,210,210,84,84,42,42],"drop":[1149,0,70,50,28,20,14,10],"rocher0":[871,0,135,135,54,54,27,27],"rocher1":[1010,0,135,135,54,54,27,27],"wagon":[657,0,210,165,84,66,42,38],"sling":[0,0,225,305,90,122,-84,-770]},"lune":{"bump0":[229,0,210,210,84,84,42,42],"bump1":[443,0,210,210,84,84,42,42],"bumpA0":[657,0,210,210,84,84,42,42],"bumpA1":[871,0,210,210,84,84,42,42],"drop":[1085,0,65,45,26,18,13,9],"sling":[0,0,225,305,90,122,-84,-770]},"faceb":{"bump0":[229,0,210,210,84,84,42,42],"bump1":[443,0,210,210,84,84,42,42],"bumpA0":[657,0,210,210,84,84,42,42],"bumpA1":[871,0,210,210,84,84,42,42],"drop":[1085,0,75,40,30,16,15,8],"sling":[0,0,225,305,90,122,-84,-770]},"reacteur":{"bump0":[229,0,210,210,84,84,42,42],"bump1":[443,0,210,210,84,84,42,42],"bumpA0":[657,0,210,210,84,84,42,42],"bumpA1":[871,0,210,210,84,84,42,42],"drop":[1199,0,70,40,28,16,14,8],"bloc":[1085,0,110,115,44,46,21,23],"sling":[0,0,225,305,90,122,-84,-770]},"boss_fileuse":{"corps0":[0,0,340,380,136,152,68,104],"corps1":[344,0,340,380,136,152,68,104],"corps2":[688,0,340,380,136,152,68,104]},"boss_tictac":{"corps0":[0,0,340,380,136,152,68,104],"corps1":[344,0,340,380,136,152,68,104],"corps2":[688,0,340,380,136,152,68,104]}};
   // points utiles aux animations (ampoules, étoiles…), tirés des planches
   CM.POINTS = {"comete":{"etoiles":[[232,420,22],[398,350,15],[122,560,13],[398,700,17],[232,752,15],[540,640,14],[88,820,10],[420,460,11],[196,356,9],[560,730,11],[246,860,9],[428,742,11],[40,700,9],[44,40,24],[604,40,24],[92,978,13],[520,978,13]]},"carrousel":{"ampoules":[[402,470,4],[398.6,494.9,4],[389,518.1,4],[373.6,538,4],[353.7,553.2,4],[330.4,562.7,4],[305.5,565.9,4],[280.6,562.5,4],[257.5,552.7,4],[237.6,537.4,4],[222.6,517.3,4],[213.1,494,4],[210.1,469.1,4],[213.6,444.2,4],[223.5,421.1,4],[239,401.3,4],[259.1,386.3,4],[282.5,377,4],[307.4,374.1,4],[332.2,377.8,4],[355.3,387.7,4],[374.9,403.4,4],[390,423.5,4],[399.1,446.9,4],[367.4,704,2.6],[363.6,725,2.6],[353,743.4,2.6],[336.7,757,2.6],[316.7,764.4,2.6],[295.4,764.4,2.6],[275.4,757.2,2.6],[259.1,743.5,2.6],[248.5,725.1,2.6],[244.7,704.2,2.6],[248.3,683.2,2.6],[258.9,664.7,2.6],[275.1,650.9,2.6],[295.1,643.6,2.6],[316.4,643.6,2.6],[336.4,650.8,2.6],[352.8,664.4,2.6],[363.5,682.7,2.6],[2,294.4,5],[6.1,267.8,5],[12.4,241.5,5],[20.8,215.9,5],[31.4,191,5],[44,167.2,5],[58.5,144.4,5],[74.8,122.9,5],[93,103,5],[112.7,84.5,5],[133.8,67.7,5],[156.3,52.8,5],[180,39.9,5],[204.6,28.9,5],[230.1,19.9,5],[256.2,13.2,5],[282.9,8.7,5],[309.7,6.3,5],[336.7,6.3,5],[363.6,8.5,5],[390.3,12.9,5],[416.4,19.5,5],[441.9,28.3,5],[466.6,39.2,5],[490.4,52,5],[512.9,66.9,5],[534.2,83.5,5],[554,101.9,5],[572.2,121.8,5],[588.6,143.2,5],[603.2,165.9,5],[616,189.6,5],[626.6,214.5,5],[635.2,240.1,5],[641.6,266.3,5],[645.8,292.9,5],[82,1050,3.6],[104.2,1045.9,3.6],[126.5,1041.8,3.6],[148.7,1038.1,3.6],[171.1,1034.9,3.6],[193.6,1032.7,3.6],[216.2,1031.2,3.6],[238.7,1030.1,3.6],[261.3,1029.5,3.6],[283.9,1029.1,3.6],[306.5,1029,3.6],[329.1,1029.1,3.6],[351.7,1029.5,3.6],[374.3,1030.2,3.6],[396.9,1031.2,3.6],[419.4,1032.8,3.6],[441.9,1035,3.6],[464.3,1038.2,3.6],[486.6,1042,3.6],[508.8,1046.1,3.6]]},"tourbillon":{},"vaisseau":{"feux":[[475,334.4,0],[465.3,340.8,1],[449.5,346.7,0],[428.2,351.9,1],[402,356.2,0],[210,356.2,0],[183.8,351.9,1],[162.5,346.7,0],[146.7,340.8,1],[137,334.4,0]]},"singularite":{},"champ":{}};
+})();
+
+// ===== 05e_joueurs.js =====
+/* COMÈTE v5.3 — les héros (demandes de Loïc des 29 et 30/12/2026) : on choisit qui joue la course.
+   Aucun bouton : chacun a son truc à faire sur le plateau, et son pouvoir part tout seul. Chacun a sa famille de reliques, qui le
+   renforce, et son plateau, où un événement rien qu'à lui se joue pour un trophée.
+   Trois héros sont là dès le départ, trois se gagnent au fil du jeu. En partie libre, personne n'a de pouvoir : les scores restent comparables. */
+(() => {
+  const D = globalThis.CM.Data;
+  // quoi : ce qui remplit sa jauge (06d) ; N : combien il en faut (réglé plateau par plateau : D.SEUILS) ; ic : icône du pouvoir ; icq : icône de ce qu'il faut toucher
+  // duree : secondes ; mul : points pendant le pouvoir ; fam : sa famille ; plus : ce qu'ajoute chaque relique de la famille ; sup : à partir de trois
+  // chez : son plateau, fete : ce qui s'y joue (06e_domicile.js), trophee : gardé jusqu'à la fin de la course
+  // cible : objectif de la course ajusté pour qu'aucun héros n'écrase les autres (test/pouvoirs_courses.js)
+  // cle : ce qui le débloque (exploit : nom envoyé par le jeu) ; indice : ce que l'écran en dit
+  D.JOUEURS = [
+    { id: 'astro', nom: 'L’Astronaute', pouvoir: 'Apesanteur', ic: 'float', icq: 'ramp', col: '#59d5ff', fond: ['#2f6fe0', '#141a5c'], duree: 8, mul: 3, supMul: 5, cible: 1.1,
+      quoi: 'grand', un: 'grand tir', des: 'grands tirs', annonce: 'Points ×3',
+      quand: 'Réussis des grands tirs : rampes, orbites et trous.', dit: 'La bille flotte pendant 8 secondes : elle ne peut pas se perdre, et tes points comptent triple.', suite: 'En vol, chaque grand tir ajoute 2 secondes.',
+      fam: 'grav', plus: '+1,5 s de vol', plusDuree: 1.5, sup: 'points ×5 en vol',
+      chez: 'espace', mot: 'Station Zéro : ici, c’est la maison.', trophee: { nom: 'Casque d’or', le: 'le casque d’or', ic: 'casque', dit: 'Chaque bille commence en apesanteur.' },
+      fete: { nom: 'Sortie dans l’espace', but: 'Récupère les 5 satellites', quoi: 'satellite', n: 5, T: 26 } },
+    { id: 'bandit', nom: 'Le Bandit', pouvoir: 'Plein midi', ic: 'crosshair', icq: 'target', col: '#ffb347', fond: ['#e8662c', '#5b1530'], coups: 3, max: 6, mul: 3, supMul: 5,
+      quoi: 'cible', un: 'cible', des: 'cibles', annonce: 'Tape quand la ligne est bonne',
+      quand: 'Touche des cibles, et midi sonne.', dit: 'La bille revient sur tes flippers ? Le temps ralentit et une ligne montre où elle va partir.', suite: 'Touche ce que la ligne montre : points ×3, et tu tires encore.',
+      fam: 'or', plus: '+1 tir au ralenti', plusCoups: 1, sup: 'tirs réussis ×5',
+      chez: 'western', mot: 'Far West : sa tête est mise à prix.', trophee: { nom: 'Étoile de shérif', le: 'l’étoile de shérif', ic: 'sherif', dit: 'Midi sonne au début de chaque bille.' },
+      fete: { nom: 'Le duel de midi', but: 'Touche le hors-la-loi 6 fois', quoi: 'rival', n: 6, T: 24 } },
+    { id: 'faucheuse', nom: 'La Faucheuse', pouvoir: 'Sursis', ic: 'scythe', icq: 'ame', col: '#c79bff', fond: ['#6a3fc4', '#1c0f3d'], duree: 1.1, vies: 1, ames: 2, ameT: 5, amePts: 120, encherit: 2, cible: 1.2,
+      quoi: 'ame', un: 'âme', des: 'âmes', annonce: 'La bille est à toi',
+      quand: 'Des âmes flottent sur le plateau : passe dedans.', dit: 'Assez d’âmes, et tu as une vie d’avance : ta dernière bille tombe, elle te la repose sur un flipper.', suite: 'Chaque âme rapporte plus que la précédente, tant que la bille vit.',
+      fam: 'garde', plus: '1 âme de moins à trouver', plusSeuil: -1, sup: 'deux vies d’avance au lieu d’une',
+      chez: 'manoir', mot: 'Le Manoir : elle connaît tout le monde ici.', trophee: { nom: 'Faux d’or', le: 'la faux d’or', ic: 'scythe', dit: 'Une vie d’avance au début de chaque manche.' },
+      fete: { nom: 'La ronde de minuit', but: 'Attrape les 8 âmes', quoi: 'ame', n: 8, T: 28 } },
+    { id: 'clown', nom: 'Le Clown', pouvoir: 'Jonglage', ic: 'juggle', icq: 'bumper', col: '#ff6f91', fond: ['#d4356b', '#48104a'], duree: 8, billes: 2, supBilles: 3, suiteS: 0.07, cible: 1.35,
+      quoi: 'rebond', un: 'rebond', des: 'rebonds', annonce: 'Aucune bille ne se perd',
+      quand: 'Fais rebondir la bille sur les bumpers et les slings.', dit: 'Il lance deux billes de plus pendant 8 secondes. Aucune ne peut se perdre.', suite: 'Pendant son numéro, chaque rebond le fait durer un peu plus.',
+      fam: 'feu', plus: '+1,5 s de jonglage', plusDuree: 1.5, sup: 'trois billes de plus au lieu de deux',
+      chez: 'carrousel', mot: 'Le Carrousel : son chapiteau, son public.', trophee: { nom: 'Nez d’or', le: 'le nez d’or', ic: 'nez', dit: 'Un numéro au début de chaque manche.', une: 1 },
+      fete: { nom: 'Lâcher de ballons', but: 'Crève 30 ballons', quoi: 'ballon', n: 30, T: 22 },
+      cle: 'mb:carrousel', indice: 'Il fait son numéro au Carrousel. Lance le multibille là-bas.' },
+    { id: 'fantome', nom: 'Le Fantôme', pouvoir: 'Possession', ic: 'ghost', icq: 'lane', col: '#8dffc4', fond: ['#1f9e7c', '#0a2f45'], duree: 6, mul: 3, supMul: 5,
+      quoi: 'lettre', un: 'lettre', des: 'lettres', annonce: 'Gauche, droite, les deux pour monter',
+      quand: 'Allume les lettres du plateau.', dit: 'Tu pilotes la bille pendant 6 secondes : gauche, droite, les deux pour monter. Elle passe au travers des bumpers et des cibles, et tout compte triple.', suite: 'Chaque chose traversée ajoute un peu de temps.',
+      fam: 'astre', plus: '+1,5 s de pilotage', plusDuree: 1.5, sup: 'points ×5',
+      chez: 'donjon', mot: 'Le Donjon : il y traîne son boulet depuis 600 ans.', trophee: { nom: 'Clé d’or', le: 'la clé d’or', ic: 'key', dit: 'Tu pilotes la bille au début de chaque bille.' },
+      fete: { nom: 'Les clés du donjon', but: 'Ramasse 10 clés', quoi: 'cle', n: 10, T: 22 },
+      cle: 'mb:donjon', indice: 'Il traîne son boulet au Donjon. Lance le multibille là-bas.' },
+    { id: 'dj', nom: 'Le DJ', pouvoir: 'Basses à fond', ic: 'onde', icq: 'note', col: '#ff5ad6', fond: ['#7a2be0', '#150b3f'], duree: 8, rayon: 130, supRayon: 210, echo: 0.2, lettres: 0,
+      quoi: 'son', un: 'son', des: 'sons', annonce: 'Chaque battement tape autour de la bille',
+      quand: 'Touche des éléments différents : chacun ajoute un son.', dit: 'Pendant 8 secondes, chaque battement de la musique envoie une onde qui tape tout autour de la bille.', suite: 'Chaque grand tir ajoute 1,5 seconde.',
+      fam: 'traj', plus: '+1,5 s de basses', plusDuree: 1.5, sup: 'des ondes bien plus larges',
+      chez: 'champ', mot: 'Le Champ de force : ce soir, c’est lui l’affiche.', trophee: { nom: 'Disque d’or', le: 'le disque d’or', ic: 'disque', dit: 'Les basses partent au début de chaque manche.', une: 1 },
+      fete: { nom: 'Le grand concert', but: 'Allume les 8 projecteurs avec tes ondes', quoi: 'projecteur', n: 8, T: 17 },
+      cle: 'secret', indice: 'On entend sa musique sous une machine. Trouve un plateau caché.', cache: true },
+  ];
+  D.JOUEUR = Object.fromEntries(D.JOUEURS.map((j) => [j.id, j]));
+  D.SUPER = 3; // reliques de sa famille pour un pouvoir « super »
+  D.CIBLE_HEROS = [1.1, 1.3, 1.5]; // les objectifs montent avec les pouvoirs, monde par monde, mais moins qu'eux : un héros aide à finir une course (Loïc n'en avait encore jamais fini une)
+  // combien il en faut, par sorte et par plateau : un pouvoir toutes les 35 à 45 secondes de jeu pour un joueur moyen (test/jauges.js)
+  D.SEUILS = {
+    grand: { _: 3, comete: 4, carrousel: 6, turbo: 5, vaisseau: 4, donjon: 7, champ: 5, espace: 8, dessous: 2, garage: 2, crypte: 5, fosse: 4, labo: 5, mine: 2, lune: 4, reacteur: 4 },
+    cible: { _: 10, comete: 6, carrousel: 4, turbo: 6, manoir: 6, tourbillon: 8, vaisseau: 4, donjon: 5, singularite: 5, champ: 8, espace: 8, dessous: 9, orgue: 7, crypte: 6, fosse: 7, labo: 9, lune: 8 },
+    rebond: { _: 18, comete: 27, carrousel: 29, turbo: 20, manoir: 16, tourbillon: 34, vaisseau: 21, western: 25, singularite: 30, champ: 33, dessous: 22, orgue: 24, garage: 19, crypte: 34, labo: 28, oubliettes: 33, mine: 14, lune: 19, faceb: 24, reacteur: 19 },
+    lettre: { _: 6, manoir: 5, tourbillon: 5, donjon: 10, espace: 10, dessous: 5, orgue: 5, garage: 3, crypte: 7, fosse: 9, labo: 9, oubliettes: 10, faceb: 10, reacteur: 9 },
+    ame: { _: 7, carrousel: 8, manoir: 5, tourbillon: 6, vaisseau: 6, singularite: 6, orgue: 6, garage: 5, fosse: 8, labo: 8, oubliettes: 8, mine: 6 },
+    son: { _: 7, garage: 6, mine: 6, reacteur: 6 },
+  };
 })();
 
 // ===== 04_game.js =====
@@ -10506,7 +10785,7 @@ CM.BOSS_SFX = {
         if (cb) cb(k);
         if (n > 1) {
           if (n > this.stats.bestCombo) this.stats.bestCombo = n;
-          const nc = this.jackpotMode ? Math.min(3, n) : n; // plusieurs billes enchaînent toutes seules : le combo ne s'emballe pas
+          const nc = this.jackpotMode || (this.pv && this.pv.id === 'clown') ? Math.min(3, n) : n; // plusieurs billes enchaînent toutes seules : le combo ne s'emballe pas
           pts += this.award('combo', x, y + 24, { pts: 1000 * nc, flux: 150 * nc });
           this.msg('COMBO ×' + n, { color: 'gold', small: true });
           this.sfx('combo', n);
@@ -10660,7 +10939,7 @@ CM.BOSS_SFX = {
       if (won && this.boss && this.boss.alive) this.bossDown(); // achevé par le tout dernier bonus
       this.state = 'over';
       for (const f of this.E.flippers) { f.pressed = false; f.enabled = false; }
-      this.result = { won, score: this.score, target: this.target, stars: this.stars, starCoins: this.starCoins, coins: this.coins, stats: this.stats, contract: this.contract };
+      this.result = { won, score: this.score, target: this.target, stars: this.stars, starCoins: this.starCoins, coins: this.coins, stats: this.stats, contract: this.contract, heros: this.joueur ? this.etatHeros() : null, trophee: !!this.trophee };
       this.emit('roundEnd', this.result);
     }
 
@@ -10686,7 +10965,7 @@ CM.BOSS_SFX = {
     update(dtReal) {
       dtReal = Math.min(dtReal, 0.05);
       if (this.slowmo > 0) { this.slowmo -= dtReal; if (this.slowmo <= 0) { this.slowmoScale = 1; this.emit('slowmo', false); } }
-      const dt = dtReal * this.timeScale * (this.tempo || 1) * (this.slowmo > 0 ? this.slowmoScale : 1);
+      const dt = dtReal * this.timeScale * (this.tempo || 1) * (this.lent || 1) * (this.slowmo > 0 ? this.slowmoScale : 1);
       this.time += dt;
       const m = this.mods, E = this.E, w = this.w;
 
@@ -12625,7 +12904,7 @@ CM.BOSS_SFX = {
       const actBoost = 1 + this.act * 0.6;
       // les familles déjà commencées reviennent plus souvent : les synergies se construisent
       const fam = D.familyCounts(this.relics);
-      const famW = (x) => 1 + 0.55 * Math.min(3, fam[x.fam] || 0);
+      const H = this.joueur && D.JOUEUR && D.JOUEUR[this.joueur], famW = (x) => (1 + 0.55 * Math.min(3, fam[x.fam] || 0)) * (H && H.fam === x.fam ? 1.6 : 1); // et celle du héros aussi
       for (let i = 0; i < n && pool.length; i++) {
         const it = U.weighted(pool, (x) => famW(x) * D.RARITY[x.rarity].weight * (x.rarity >= 3 ? actBoost * luck : x.rarity === 2 ? Math.sqrt(actBoost * luck) : 1), r);
         out.push(it.id);
@@ -13008,7 +13287,7 @@ CM.BOSS_SFX = {
     const S = this.secret; S.i++; S.reste = D.SECRET.fleche; eclat(this, S, 1 + S.i);
     if (S.i < S.suite.length) { const r = S.suite.length - S.i; this.sfx('compte', S.i); this.emit('shake', 5); this.msg(S.cede, { color: 'c', sub: r > 1 ? 'Encore ' + r + ' flèches violettes' : 'Encore une flèche violette' }); return; }
     S.ph = OUVERTE; S.reste = S.z.duree; this.sfx('passage'); this.emit('shake', 9); this.fx('burst', S.x, S.y, { color: 'c' }); this.emit('lightshow', 'sweep', 1.6); this.emit('passageOuvert', this.E.id);
-    this.msg(S.ouvre, { color: 'c', big: true, sub: this.jackpotMode ? 'Après le multibille, tire dedans' : 'Tire dedans avant que ça se referme' });
+    this.msg(S.ouvre, { color: 'c', big: true, sub: this.jackpotMode ? 'Après le multibille, tire dedans' : this.fete ? 'Tire dedans dès que l’événement finit' : 'Tire dedans avant que ça se referme' });
   };
   const major0 = G.majorShot;
   G.majorShot = function (kind, x, y, cb, times, shot) { const r = major0.apply(this, arguments), S = this.secret; if (S && S.ph === SUITE && (shot || kind) === S.suite[S.i]) this.passagePas(); return r; };
@@ -13038,12 +13317,12 @@ CM.BOSS_SFX = {
     upd0.call(this, dt);
     const S = this.secret; if (!S) return;
     if (S.flash > 0) S.flash = Math.max(0, S.flash - dt * 3);
-    // une seule bille peut descendre : pendant un multibille, l'entrée attend, fermée, et le temps d'ouverture ne court pas
-    S.attend = S.ph === OUVERTE && (this.jackpotMode || this.liveBalls() > 1);
+    // une seule bille peut descendre : pendant un multibille, l'entrée attend, fermée, et le temps d'ouverture ne court pas (de même pendant l'événement d'un héros)
+    S.attend = S.ph === OUVERTE && (this.jackpotMode || !!this.fete || this.liveBalls() > 1);
     S.k += (((S.ph === OUVERTE && !S.attend) || S.ph === PRISE ? 1 : 0) - S.k) * Math.min(1, dt * 7);
     if (this.state !== 'play' || this.tilted || S.ph === PRISE) { S.dedans = false; return; }
     if (S.type === 'trappe' && S.ph === DORT && !S.vu) { const la = this.w.balls.some((b) => libre(b) && passe(b, S.x, S.y, dt) < S.z.rayon); if (la && !S.dedans) this.passageEveil(); S.dedans = la; return; }
-    if (S.ph === SUITE) { if (!this.jackpotMode && (S.reste -= dt) <= 0) this.passageDort(); return; }
+    if (S.ph === SUITE) { if (!this.jackpotMode && !this.fete && (S.reste -= dt) <= 0) this.passageDort(); return; }
     if (S.ph !== OUVERTE || S.attend) return;
     if ((S.reste -= dt) <= 0) { S.i = S.suite.length; this.passageDort(); return; }
     if (S.k < 0.5) return;
@@ -13108,6 +13387,339 @@ CM.BOSS_SFX = {
   };
 })();
 
+// ===== 06d_pouvoirs.js =====
+/* COMÈTE v5.3 — les pouvoirs des héros (données : 05e_joueurs.js). Rien à toucher : chacun a son truc à faire sur le plateau.
+   Chaque réussite remplit sa jauge ; pleine, le pouvoir part tout seul, au premier bon moment. Pendant le pouvoir, continuer à réussir
+   le prolonge. Trois reliques de sa famille le rendent « super ». Sur son plateau, la jauge pleine lance son événement (06e_domicile.js).
+   Sans héros (partie libre, vitrine, courses commencées avant la 5.3), rien ici n'agit. */
+(() => {
+  const CM = globalThis.CM, D = CM.Data, U = CM.U, P = CM.Phys, T = CM.Table, G = CM.Game.prototype, SUB = P.SUBSTEP;
+  const libre = (b) => b.alive && !b.captured && !b.captive && !b.inShooter, libres = (g) => g.w.balls.filter(libre);
+  G.libres = function () { return libres(this); };
+
+  // ------------------------------------------------------------------ ce qui remplit la jauge : à chaque touche sa sorte
+  const SORTE = (D.SORTE = { bumper: 'rebond', sling: 'rebond', drop: 'cible', standup: 'cible', shield: 'cible', captive: 'cible', field: 'cible', lane: 'lettre', ramp: 'rampe', orbit: 'orbite', loop: 'orbite',
+    scoop: 'trou', saucer: 'trou', hangar: 'trou', fieldTop: 'trou', spinner: 'spinner', carousel: 'jouet', zipper: 'jouet', module: 'jouet' });
+  const GRAND = { ramp: 1, orbit: 1, scoop: 1, saucer: 1, hangar: 1, fieldTop: 1 };
+  const son = (k) => (k === 'bumper' || k === 'sling' ? k : SORTE[k]); // pour le DJ : bumpers et slings n'ont pas le même son
+  D.seuil = (J, table, nFam = 0, chez = false, vite = false) => { const S = D.SEUILS[J.quoi] || { _: 5 }; let n = (S[table] || S._) + (J.plusSeuil || 0) * nFam; if (chez) n *= 0.6; if (vite) n /= J.quoi === 'rebond' ? 2 : 3; return Math.max(J.quoi === 'son' && !vite ? 3 : 2, Math.round(n)); };
+  G.compter = function (x, y, s) {
+    const q = this.jauge; if (!q || this.arme || this.pv || this.fete || this.tilted || q.n >= q.N) return;
+    q.n++; this.emit('pouvoir', 'plus', this.joueur, { x, y, s }); if (q.n < q.N) { this.sfx('pvPlus', q.n / q.N, this.joueur.quoi); return; }
+    const F = X[this.joueur.id]; if (F.plein && !(this.chezLui && !this.jackpotMode)) { F.plein(this); return; }
+    this.arme = true; this.sfx('pvPret'); this.emit('pouvoir', 'pret', this.joueur);
+  };
+  G.heroTouche = function (kind, x, y, o) {
+    const J = this.joueur, v = this.pv, s = SORTE[kind]; if (!s || (kind === 'lane' && o && o.pts != null)) return; // lettre déjà allumée : rien de neuf
+    if (v) { const F = X[J.id]; if (F.suite) F.suite(this, v, kind, s, x, y); return; }
+    if (J.quoi === 'grand') { if (GRAND[kind]) this.compter(x, y); } else if (J.quoi === 'son') { const q = son(kind); if (!this.sons[q]) { this.sons[q] = 1; this.compter(x, y, q); } } else if (s === J.quoi) this.compter(x, y);
+  };
+  const award0 = G.award;
+  G.award = function (kind, x, y, o) {
+    const J = this.joueur; if (!J || this.state !== 'play') return award0.call(this, kind, x, y, o);
+    const echo = this.muet, v = this.pv; let m = 0; if (v && v.tir && !echo) m = this.dansLeMille(kind, x, y);
+    this.mille = m; const r = award0.call(this, kind, x, y, o); this.mille = 0; if (!echo && !this.tilted) this.heroTouche(kind, x, y, o); return r;
+  };
+  // points multipliés pendant certains pouvoirs, et pour un tir visé réussi
+  const mul0 = G.globalMul;
+  G.globalMul = function () { const v = this.pv, J = this.joueur; return mul0.call(this) * (v && J.mul && J.id !== 'bandit' ? (this.sup ? J.supMul : J.mul) : 1) * (this.mille || 1) * (this.echoOnde || 1); };
+
+  // ------------------------------------------------------------------ géométrie : où est la bille par rapport à un flipper
+  const place = (b, f) => {
+    const c = Math.cos(f.angle), s = Math.sin(f.angle), q = (c >= 0 ? 1 : -1) * (f.inv ? -1 : 1), dx = b.x - f.x, dy = b.y - f.y, u = dx * c + dy * s, v = U.clamp(u, 0, f.len);
+    return { u, h: (dx * s - dy * c) * q, vn: (b.vx * s - b.vy * c) * q, d: Math.hypot(dx - v * c, dy - v * s) - b.r - f.r1 };
+  };
+
+  // ------------------------------------------------------------------ mire du Bandit : si on tapait maintenant, où irait la bille ?
+  // Le vrai moteur, dans un monde à part : une bille, un flipper qui bat, les murs du plateau. Rien n'est touché dans la partie :
+  // une horloge très en retard y empêche bumpers et slings de se déclencher.
+  G.predire = function (b, f) {
+    const w = this.w, m = this.mire || (this.mire = new P.World(w.w, w.h)); let tir = false, fin = null; const pts = [], R = this.fete && this.fete.id === 'bandit' ? this.fete.L : null;
+    for (const k of ['colliders', 'grid', 'sensors', 'zones', 'fields', 'kins', 'gravity', 'gMul', 'windX', 'damping', 'maxSpeed']) m[k] = w[k];
+    m.drainY = 1e9; m.kickMul = 0; m.time = -1e9;
+    const q = new P.Ball(b.x, b.y, b.r); q.vx = b.vx; q.vy = b.vy; q.mask = b.mask; q.mass = b.mass; q.zin = Uint8Array.from(b.zin); m.balls = [q];
+    const f2 = Object.assign(Object.create(P.Flipper.prototype), f); f2.pressed = f2.enabled = true; m.flippers = [f2];
+    m.onFlipper = () => { tir = true; };
+    m.onHit = (c, z, imp) => { if (tir && imp > 90) fin = { quoi: c.tag, ref: c.ref, x: q.x, y: q.y }; };
+    m.onCross = (s, z, dir) => { if (tir && dir < 0 && (s.tag === 'rampEntry' || s.tag === 'orbit')) fin = { quoi: s.tag === 'orbit' ? 'orbit' : 'ramp', ref: s.ref, x: q.x, y: q.y }; };
+    m.onZone = (z, y, dedans) => { if (tir && dedans && z.tag !== 'kickback') fin = { quoi: 'zone', ref: z.tag, x: q.x, y: q.y }; };
+    for (let i = 0; i < 850 && !fin; i++) {
+      m.step(SUB); if (tir) { if (i % 14 === 0) pts.push(q.x, q.y); if (R) for (const r of R) if (!r.pris && (r.x - q.x) ** 2 + (r.y - q.y) ** 2 < (r.r + q.r) ** 2) fin = { quoi: 'rival', x: q.x, y: q.y }; } else if (i > 90) return null;
+      if (q.y > 1060) break;
+    }
+    if (!tir || pts.length < 4) return null; pts.push(q.x, q.y); return { pts, fin, f, b };
+  };
+  // un tir visé fait mouche dès qu'il touche une rampe, une orbite, un trou, une cible, le boss, ou le bumper que montrait la ligne
+  G.dansLeMille = function (kind, x, y) {
+    const v = this.pv, s = SORTE[kind], f = v.tir.fin; if (this.time - v.tir.t > 2.4) return 0;
+    if (!(s === 'rampe' || s === 'orbite' || s === 'trou' || s === 'cible' || kind === 'boss' || (kind === 'bumper' && f && f.quoi === 'bumper'))) return 0;
+    v.tir = null; v.serie++; const m = (this.sup ? this.joueur.supMul : this.joueur.mul) + v.serie - 1;
+    this.popup(x, y - 46, 'DANS LE MILLE ×' + m, 'gold'); this.sfx('pvMille', v.serie); if (v.serie === 3) { this.addCoins(1, x, y - 80); } this.emit('pouvoir', 'mille', this.joueur, { x, y, n: v.serie });
+    if (!v.fete && v.tirs >= this.joueur.max) v.fini = true; return m;
+  };
+
+  // ------------------------------------------------------------------ l'onde du DJ : tout ce qui est autour est touché, comme par une bille
+  const FAUSSE = { r: 13, vx: 0, vy: 0, id: -1, alive: false, mask: P.MASK_PF, loinT: 0 };
+  G.onde = function (x, y, R) {
+    const J = this.joueur, E = this.E, pres = (q, m = 0) => (q.x - x) ** 2 + (q.y - y) ** 2 < (R + m) ** 2, tape = (q) => { this.onHit(q.c, Object.assign({}, FAUSSE, { x: q.x, y: q.y }), 600, q.nx, q.ny, true); };
+    this.fx('onde', x, y, { r: R }); this.sfx('pvOnde'); this.echoOnde = J.echo;
+    try {
+      E.bumpers.forEach((q, i) => { if (!(q.dead > 0) && !(q.mobile && q.c && !q.c.active) && pres(q)) this.bumperHit(i, null, 0, 0, true); });
+      for (const s of E.slings) { const q = { x: (s.a[0] + s.c[0]) / 2, y: (s.a[1] + s.c[1]) / 2 }; if (pres(q)) { s.flash = 1; this.muet = true; this.award('sling', q.x, q.y - 20); this.muet = false; } }
+      for (const q of E.standups) if (!q.lit && q.c && q.c.active !== false && pres(q)) tape(q);
+      for (const q of E.drops) if (!q.down && q.c && q.c.active !== false && pres(q)) tape(q);
+      if (J.lettres) E.lanes.forEach((q, i) => { if (!this.lanes[i] && pres(q)) this.lightLane(i); });
+    } finally { this.echoOnde = 0; this.muet = false; }
+    if (this.fete && this.fete.id === 'dj') for (const q of this.fete.L) if (!q.pris && q.k > 0.5 && pres(q)) this.prendre(q);
+  };
+  // battement de la musique en cours (horloge du son, donnée par l'application) ; sans musique, deux par seconde de jeu
+  G.battement = function () { const q = CM.battement && !this.cfg.demo ? CM.battement() : null; return q != null ? q : this.time * 2; };
+
+  // ------------------------------------------------------------------ les six pouvoirs
+  // refus : raison d'attendre ; debut ; avant (avant la physique) ; pendant (après) ; suite (une réussite pendant le pouvoir) ; veille : même sans pouvoir en cours ; plein : jauge pleine ; fin
+  const X = (CM.Pouvoirs = {
+    astro: {
+      pendant(g, v, dt) { v.k += ((v.t < v.T - 0.6 ? 1 : 0) - v.k) * (1 - Math.exp(-dt * 6)); g.w.gMul = 1 - 0.7 * v.k; g.protege(dt); },
+      suite(g, v, kind, s, x, y) { if (GRAND[kind]) g.prolonge(2, 22, x, y); },
+    },
+    bandit: {
+      debut(g, v) { const J = g.joueur; v.coups = v.fete ? 99 : v.reste || J.coups + J.plusCoups * g.nFam; v.serie = v.tirs = v.n = v.lentT = 0; v.tir = null; },
+      avant(g, v, dtReal) {
+        let c = null; // la bille la plus proche d'un flipper qu'elle approche ; bercée sur un flipper tenu levé, on ne gâche pas le ralenti
+        for (const f of g.E.flippers) if (f.enabled) for (const b of g.w.balls) {
+          if (!libre(b) || !(b.mask & f.mask)) continue; const p = place(b, f); if (p.h < -14 || p.h > 185 || p.u < -55 || p.u > f.len + 60 || (p.vn > 40 && p.d > 22) || (f.pressed && p.d < 26 && b.speed < 140)) continue;
+          if (!c || p.d < c.p.d) c = { b, f, p };
+        }
+        if (v.tir && (g.time - v.tir.t > 2.4 || (c && g.time - v.tir.t > 0.4))) { v.tir = null; v.serie = 0; if (--v.coups <= 0 || (!v.fete && v.tirs >= g.joueur.max)) v.fini = true; g.emit('pouvoir', 'rate', g.joueur); }
+        if (v.fini) c = null; if (c && v.lentT > 3.2) c = null; else if (c) v.lentT += dtReal; else v.lentT = Math.max(0, v.lentT - dtReal * 3); // au plus trois secondes de ralenti par retour de bille
+        g.lent = (g.lent || 1) + ((c ? 0.27 : 1) - (g.lent || 1)) * (1 - Math.exp(-dtReal * (c ? 22 : 10)));
+        const pres = c && c.p.d < 40 && c.f.lift < 0.4; if (!pres) g.vise = null; else if (v.n++ % 2 === 0 || !g.vise) g.vise = g.predire(c.b, c.f);
+      },
+      fin(g, v) { g.lent = 1; g.vise = null; if (g.state === 'bonus' && !v.fete && v.coups > 0 && !v.fini) { g.arme = true; g.jauge.n = g.jauge.N; g.midiReste = v.coups; } }, // la bille est tombée avant : midi attend la suivante
+    },
+    faucheuse: {
+      plein(g) { const max = g.joueur.vies + (g.sup ? 1 : 0); g.jauge.n = 0; if (g.vies < max) { g.vies++; g.jauge.N += g.joueur.encherit; g.msg('UNE VIE D’AVANCE', { color: 'gold', small: true, sub: 'Ta dernière bille reviendra' }); g.sfx('pvPret'); g.emit('pouvoir', 'pret', g.joueur); } },
+      // des âmes flottent là où la bille est déjà passée : elles sont donc toutes à portée
+      veille(g, dt) {
+        const A = g.ames, V = g.visites; if (g.state !== 'play' || g.fete) { if (g.fete) A.length = 0; return; }
+        const L = libres(g).filter((b) => b.mask === P.MASK_PF && !b.haut && !b.sous); g.visT -= dt; if (g.visT <= 0) { g.visT = 0.2; for (const b of L) if (b.y > 130 && b.y < 850) { V.push(b.x, b.y); if (V.length > 240) V.splice(0, 2); } }
+        g.ameT -= dt; if (A.length < g.joueur.ames && g.ameT <= 0 && V.length > 12) { const i = 2 * Math.floor((g.rng() * V.length) / 2), x = V[i], y = V[i + 1]; if (L.every((b) => (b.x - x) ** 2 + (b.y - y) ** 2 > 19600) && A.every((a) => (a.x0 - x) ** 2 + (a.y0 - y) ** 2 > 8100)) { A.push({ x0: x, y0: y, x, y, t: 0, r: 21, k: 0 }); g.ameT = g.joueur.ameT; } else g.ameT = 0.15; }
+        for (let i = A.length - 1; i >= 0; i--) { const a = A[i]; a.t += dt; a.k = Math.min(1, a.t * 2, Math.max(0, (16 - a.t) * 1.5)); a.x = a.x0 + 15 * Math.sin(a.t * 1.3); a.y = a.y0 + 9 * Math.sin(a.t * 2.1 + 1); if (a.t > 16) { A.splice(i, 1); continue; } if (a.k > 0.5) for (const b of L) if ((b.x - a.x) ** 2 + (b.y - a.y) ** 2 < (a.r + b.r) ** 2) { A.splice(i, 1); g.cueillir(a); break; } }
+      },
+      // la main sort du trou avec la bille, passe entre les flippers et la dépose sur l'un d'eux
+      debut(g, v) {
+        const b = v.b, s = (g.sursisCote = g.sursisCote === 'L' ? 'R' : 'L'), f = g.mainFlipper(s), u = 0.4 * f.len, x = f.x + Math.cos(f.rest) * u, y = f.y + Math.sin(f.rest) * u - 44, x0 = b.x;
+        b.alive = true; b.vx = b.vy = 0; b.mask = P.MASK_PF; b.rampIdx = null; b.x = b.px = x0; b.y = b.py = 1066;
+        b.captured = { kind: 'sursis', garde: true, t: 0, hold: 9, x0, y0: 1066, pas: () => {
+          const k = U.clamp(v.t / v.T, 0, 1), a = U.clamp(k / 0.3, 0, 1), m = U.clamp((k - 0.3) / 0.35, 0, 1), z = U.clamp((k - 0.65) / 0.35, 0, 1), e = (q) => q * q * (3 - 2 * q);
+          b.px = b.x; b.py = b.y; b.x = x0 + (T.CX - x0) * e(a) + (x - T.CX) * e(z); b.y = 1066 + (892 - 1066) * e(m) + (y - 892) * e(z);
+        } };
+      },
+      fin(g, v) { const b = v.b; if (!b || !b.captured || b.captured.kind !== 'sursis') return; b.captured = null; b.vx = 0; b.vy = 30; b.flipped = true; b.shot = null; g.ballSave = Math.max(g.ballSave, 2.4); g.ballSaveRunning = true; },
+    },
+    clown: {
+      refus(g) { return g.liveBalls() >= D.MAX_BILLES - 1 ? 'plein' : ''; },
+      debut(g, v) { const n = (v.n = g.sup ? g.joueur.supBilles : g.joueur.billes); g.jongle = n; g.queueLaunch(n); g.launchTimer = Math.min(g.launchTimer, 0.1); },
+      pendant(g, v, dt) { g.protege(dt); },
+      suite(g, v, kind, s, x, y) { if (s === 'rebond') g.prolonge(g.joueur.suiteS, 14, x, y, true); },
+      // le numéro est fini : les billes en trop s'évaporent, il en reste une (en plein multibille du plateau, elles restent)
+      fin(g, v) {
+        g.jongle = 0; if (g.state !== 'play' || g.jackpotMode) return; g.mbSave = Math.max(g.mbSave, 1.5); let n = Math.min(v.n, g.liveBalls() - 1); const q = Math.min(n, g.launchQueue); g.launchQueue -= q; n -= q;
+        const L = g.w.balls.filter((b) => b.alive && !b.captive && !(b.captured && b.captured.kind === 'secret')).sort((a, b) => (b.jongle ? 1e4 : 0) - (a.jongle ? 1e4 : 0) + b.y - a.y); for (const b of L.slice(0, Math.max(0, n))) { b.alive = false; g.fx('vanish', b.x, b.y); }
+      },
+    },
+    fantome: {
+      refus(g) { return libres(g).some((b) => b.mask === P.MASK_PF && b.x < 575) ? '' : 'rampe'; }, // pas avant d'être sortie du couloir de lancement : on l'y ferait retomber
+      // le temps fini, une bille encore au milieu d'un bumper en sort avant de redevenir solide
+      veille(g) { if (!g.pv && g.esprits) { g.esprits = false; for (const b of g.w.balls) if (b.esprit) { if (b.alive && g.dedans(b)) g.esprits = true; else b.esprit = false; } } },
+      debut(g, v) { v.f = g.w.addField({ type: 'rect', x0: -99, y0: -99, x1: 594, y1: 9999, ax: 0, ay: 0, mask: 0xffff }); v.d0 = g.w.damping; },
+      pendant(g, v, dt) {
+        const p = g.presse || {}, L = !!p.L, R = !!p.R, on = v.t < v.T - 0.35; v.k += ((on ? 1 : 0) - v.k) * (1 - Math.exp(-dt * 9)); v.dir = L && R ? 2 : L ? -1 : R ? 1 : 0;
+        g.protege(dt); g.traverser(); g.lent = v.t < 0.55 ? 0.35 + 0.65 * (v.t / 0.55) : 1; g.w.gMul = 1 - 0.8 * v.k; g.w.damping = v.d0 + 4.2 * v.k; v.f.ax = (L && R ? 0 : L ? -2250 : R ? 2250 : 0) * v.k; v.f.ay = (L && R ? -2900 : L || R ? -240 : libres(g).some((b) => b.y > 830) ? 0 : 1000) * v.k; // rien de touché : elle redescend, sans plonger entre les flippers
+      },
+      suite(g, v, kind, s, x, y) { if (s !== 'spinner') g.prolonge(0.35, 14, x, y, true); },
+      fin(g, v) { const i = g.w.fields.indexOf(v.f); if (i >= 0) g.w.fields.splice(i, 1); g.w.damping = v.d0; },
+    },
+    dj: {
+      debut(g, v) { v.q = Math.floor(g.battement()); v.R = g.sup ? g.joueur.supRayon : g.joueur.rayon; v.batt = 0; },
+      pendant(g, v, dt) { v.k = Math.max(0, v.k - dt * 3.2); const q = Math.floor(g.battement()); if (q === v.q) return; v.q = q; const L = libres(g).slice(0, 3); if (!L.length) return; v.k = 1; v.batt++; for (const b of L) g.onde(b.x, b.y, v.R); },
+      suite(g, v, kind, s, x, y) { if (GRAND[kind]) g.prolonge(1.5, 18, x, y); },
+    },
+  });
+  // la bille possédée traverse bumpers, slings et cibles : chaque passage compte comme une touche
+  const seg = (b, ax, ay, bx, by) => { const dx = bx - ax, dy = by - ay, k = U.clamp(((b.x - ax) * dx + (b.y - ay) * dy) / (dx * dx + dy * dy || 1), 0, 1); return Math.hypot(b.x - ax - k * dx, b.y - ay - k * dy); };
+  const pont = (g, b, m) => { const c = g.E.pont && g.E.pont.c; return !!c && c.active !== false && seg(b, c.ax, c.ay, c.bx, c.by) < b.r + m; }; // au Donjon, elle passe aussi au travers du pont-levis
+  G.dedans = function (b) { const E = this.E; return pont(this, b, 6) || E.bumpers.some((q) => Math.hypot(b.x - q.x, b.y - q.y) < q.r + b.r) || E.slings.some((s) => seg(b, s.a[0], s.a[1], s.c[0], s.c[1]) < b.r + 6) || E.drops.some((d) => !d.down && seg(b, d.ax, d.ay, d.bx, d.by) < b.r + 5) || E.standups.some((s) => seg(b, s.x - s.ux * s.h, s.y - s.uy * s.h, s.x + s.ux * s.h, s.y + s.uy * s.h) < b.r + 5); };
+  G.traverser = function () {
+    const E = this.E, t = this.time, neuf = (q) => { if (t - (q.trav == null ? -9 : q.trav) < 0.45) { q.trav = Math.max(q.trav, t - 0.3); return false; } q.trav = t; return true; }; this.esprits = true;
+    for (const b of this.w.balls) {
+      if (!libre(b)) continue; b.esprit = true; if (b.mask !== P.MASK_PF) continue;
+      E.bumpers.forEach((q, i) => { if (!(q.dead > 0) && !(q.mobile && q.c && !q.c.active) && Math.hypot(b.x - q.x, b.y - q.y) < q.r + b.r && neuf(q)) this.bumperHit(i, null, 0, 0, false); });
+      for (const s of E.slings) if (seg(b, s.a[0], s.a[1], s.c[0], s.c[1]) < b.r + 5 && neuf(s)) { s.flash = 1; this.stats.slings++; this.award('sling', b.x, b.y - 20); this.sfx('sling', s.side); this.ev('sling', { side: s.side, x: b.x, y: b.y }); }
+      if (pont(this, b, 5) && neuf(E.pont)) this.onHit(E.pont.c, b, 600, 0, 1, true);
+      for (const d of E.drops) if (!d.down && d.c.active && seg(b, d.ax, d.ay, d.bx, d.by) < b.r + 4 && neuf(d)) this.onHit(d.c, b, 600, d.nx, d.ny, true);
+      for (const s of E.standups) if (s.c && s.c.active !== false && seg(b, s.x - s.ux * s.h, s.y - s.uy * s.h, s.x + s.ux * s.h, s.y + s.uy * s.h) < b.r + 4 && neuf(s)) this.onHit(s.c, b, 600, s.nx, s.ny, true);
+    }
+  };
+  // rien ne se perd pendant le pouvoir, et la sauvegarde de départ attend qu'il finisse
+  G.protege = function (dt) { this.mbSave = Math.max(this.mbSave, 0.5); if (this.ballSaveRunning && this.ballSave > 0) this.ballSave += dt; };
+  // une réussite pendant le pouvoir l'allonge (jamais au-delà de max secondes en tout)
+  G.prolonge = function (s, max, x, y, muet) { const v = this.pv; if (!v || v.fete || v.t >= v.T) return; const T1 = Math.min(Math.max(max, v.T), v.T + s); if (T1 <= v.T) return; v.T = T1; if (muet) return; this.popup(x, y - 60, '+' + String(s).replace('.', ',') + ' s', 'gold'); this.emit('pouvoir', 'suite', this.joueur); };
+
+  // une âme cueillie : elle rapporte de plus en plus, tant que la bille vit (et dans une même manche, chaque vie coûte deux âmes de plus)
+  G.cueillir = function (a) {
+    const k = (this.moisson = Math.min(10, (this.moisson || 0) + 1)); this.fx('ame', a.x, a.y); this.sfx('ame', k); this.award('bonus', a.x, a.y - 16, { pts: this.joueur.amePts * k * (1 + (this.cfg.act || 0)), flux: 15 * k }); this.compter(a.x, a.y);
+  };
+
+  // ------------------------------------------------------------------ dans la partie
+  const init0 = G.initEngine;
+  G.initEngine = function () {
+    const c = this.cfg, J = (this.joueur = (!c.demo && c.joueur && D.JOUEUR[c.joueur]) || null), e = c.etat || {}; this.pv = this.vise = this.fete = null; this.lent = 1; this.jongle = 0; this.arme = false;
+    this.nFam = c.nFam || 0; this.sup = this.nFam >= D.SUPER; this.trophee = !!c.trophee; this.chezLui = !!(J && c.chez && !c.trophee); this.vies = e.vies || 0; this.offert = !!e.offre; this.sons = { ...(e.sons || {}) }; this.midiReste = 0;
+    this.ames = []; this.visites = []; this.visT = 0; this.ameT = 1.5; this.moisson = 0;
+    if (J) { const N = D.seuil(J, this.E.id, this.nFam, this.chezLui, c.vite); this.jauge = { n: Math.min(N - 1, Math.round((e.j || 0) * N)), N }; if (J.quoi === 'son') this.jauge.n = Math.min(N - 1, Object.keys(this.sons).length); if (e.arme) { this.jauge.n = N; this.arme = true; } if (this.trophee && J.id === 'faucheuse' && !e.descente) this.vies = Math.max(1, this.vies); } else this.jauge = null;
+    return init0.call(this);
+  };
+  // ce qui se garde d'une bille, d'une manche ou d'un plateau à l'autre
+  G.etatHeros = function () { const q = this.jauge; return q ? { j: Math.round((q.n / q.N) * 1000) / 1000, arme: this.arme || undefined, vies: this.vies || undefined, sons: this.sons } : null; };
+  const hook0 = G.hook;
+  G.hook = function () { hook0.call(this); const f0 = this.w.onFlipper; this.w.onFlipper = (f, b, imp) => { const v = this.pv; if (this.vise && v && v.id === 'bandit' && f.omega * f.dir > 6 && imp > 380) { v.tir = { t: this.time, fin: this.vise.fin }; v.tirs++; v.lentT = 0; this.vise = null; this.sfx('pvTir'); this.emit('pouvoir', 'tir', this.joueur); } f0(f, b, imp); }; };
+  const ball0 = G.startBall;
+  G.startBall = function () { const r = ball0.call(this); this.moisson = 0; const J = this.joueur; if (J && this.trophee && J.id !== 'faucheuse' && (!J.trophee.une || this.ballIndex <= 1)) this.offert = true; return r; };
+  G.lancerPouvoir = function (o = {}) {
+    const J = this.joueur, F = X[J.id], v = (this.pv = { id: J.id, t: 0, T: o.fete ? 1e9 : (J.duree || 1e9) + (J.plusDuree || 0) * this.nFam, k: 0, ...o }); this.stats.pouvoirs = (this.stats.pouvoirs || 0) + 1; this.arme = false; this.jauge.n = J.id === 'faucheuse' ? this.jauge.n : 0; this.sons = {};
+    if (F.debut) F.debut(this, v);
+    // annonce discrète : un grand mot au milieu cacherait la bille
+    if (!o.fete) this.msg((this.sup && J.id !== 'faucheuse' ? 'SUPER ' : '') + J.pouvoir.toUpperCase(), { color: J.id === 'faucheuse' || J.id === 'clown' ? 'gold' : 'a', small: true, sub: J.mul && J.id !== 'bandit' && this.sup ? 'Points ×' + J.supMul : J.annonce });
+    this.sfx('pv_' + J.id); this.emit('pouvoir', 'debut', J, v);
+  };
+  G.finPouvoir = function () { const v = this.pv; if (!v) return; const F = X[v.id]; this.pv = null; if (F.fin) F.fin(this, v); this.w.gMul = 1; this.lent = 1; this.vise = null; this.emit('pouvoir', 'fin', this.joueur, v); };
+  const hors = (g) => g.state === 'bonus' || g.state === 'over' || g.tilted;
+  const upd0 = G.update;
+  G.update = function (dtReal) {
+    const J = this.joueur; if (!J) return upd0.call(this, dtReal);
+    dtReal = Math.min(dtReal, 0.05); const F = X[J.id], v = this.pv; if (v && F.avant) F.avant(this, v, dtReal);
+    const t0 = this.time; upd0.call(this, dtReal); const dt = this.time - t0, L = this.w.balls.some(libre);
+    if (F.veille && !this.tilted) F.veille(this, dt); if (this.fete) this.majFete(dt);
+    if (this.pv && this.pv === v) {
+      if (hors(this)) { this.finPouvoir(); return; }
+      v.t += v.id === 'faucheuse' ? dtReal : L || v.id === 'clown' ? dt : 0; // bille avalée par un trou ou au lanceur : le pouvoir attend
+      if (F.pendant) F.pendant(this, v, dt);
+      if (this.pv === v && (v.fini || v.t >= v.T)) this.finPouvoir();
+    } else if (!this.pv && !this.fete && L && this.state === 'play' && !this.tilted && (this.arme || this.offert) && !(F.refus && F.refus(this))) {
+      if (this.arme && this.chezLui && !this.jackpotMode) { if (!this.fetePrete()) return; this.arme = false; this.jauge.n = 0; this.sons = {}; this.offert = false; this.lancerFete(); return; }
+      const o = {}; if (!this.arme) o.offert = true; else if (this.midiReste) { o.reste = this.midiReste; this.midiReste = 0; } this.offert = false; if (J.id !== 'faucheuse') this.lancerPouvoir(o); else { this.arme = false; F.plein(this); }
+    }
+  };
+  // la Faucheuse veille : la dernière bille tombe, et elle a une vie d'avance
+  const drain0 = G.onDrain;
+  G.onDrain = function (b) {
+    const J = this.joueur, garde = (this.ballSaveRunning && this.ballSave > 0) || this.mbSave > 0;
+    if (J && J.id === 'faucheuse' && this.vies > 0 && !this.pv && !garde && !this.tilted && !this.cashingOut && !b.captive && this.state === 'play' && this.liveBalls() === 0) { this.fx('drain', b.x, 1060, {}); this.endMultiball(); this.vies--; this.lancerPouvoir({ b }); return; }
+    return drain0.call(this, b);
+  };
+  // billes du Clown : rouge et or
+  const spawn0 = G.spawnShooterBall;
+  G.spawnShooterBall = function () { const b = spawn0.call(this); if (this.jongle > 0) { b.teinte = this.jongle-- % 2 ? 'b' : 'gold'; b.jongle = true; } return b; };
+  const tilt0 = G.doTilt; G.doTilt = function () { if (this.fete) this.finFete(false); if (this.pv) this.finPouvoir(); return tilt0.call(this); };
+  // un pouvoir ne survit ni à la fin de la bille, ni à la chute sous la machine
+  const fin0 = G.endOfBall; G.endOfBall = function () { const r = fin0.call(this); if (this.fete) this.finFete(false); if (this.pv) this.finPouvoir(); this.lent = 1; this.offert = false; this.ames.length = 0; return r; };
+  const prise0 = G.passagePrise; if (prise0) G.passagePrise = function (b) { if (this.fete) this.finFete(false, true); if (this.pv) this.finPouvoir(); return prise0.call(this, b); };
+  const snap0 = G.snapshot, rest0 = G.restore;
+  G.snapshot = function () { const s = snap0.call(this); if (this.joueur) s.heros = { ...this.etatHeros(), n: this.jauge.n, N: this.jauge.N, trophee: this.trophee, midi: this.midiReste || undefined }; return s; };
+  G.restore = function (s) { const r = rest0.call(this, s), h = s.heros; if (this.joueur && h) { this.vies = h.vies || 0; this.sons = { ...(h.sons || {}) }; if (h.trophee) { this.trophee = true; this.chezLui = false; this.offert = this.joueur.id !== 'faucheuse' && !this.joueur.trophee.une; } if (h.N) this.jauge.N = h.N; this.jauge.n = Math.min(this.jauge.N, h.n || 0); this.arme = !!h.arme; this.midiReste = h.midi || 0; } return r; };
+  // ce qui débloque un héros : les multibilles, plateau par plateau (les plateaux cachés sont vus par l'application)
+  const mb0 = G.startMultiball; G.startMultiball = function () { const avant = this.jackpotMode, r = mb0.call(this); if (!avant && this.jackpotMode && !this.cfg.demo) this.emit('exploit', 'mb:' + this.E.id); return r; };
+
+  // ------------------------------------------------------------------ la course : son héros, ce qu'il garde d'une manche à l'autre, son plateau
+  const R = CM.Run && CM.Run.prototype; if (!R) return;
+  const create0 = CM.Run.create;
+  // la toute première bille offre le pouvoir : on le découvre tout de suite. maison : manche à partir de laquelle la route passe par chez lui,
+  // tirée au sort (la première, la deuxième ou la quatrième) ; la première fois avec un héros, l'application demande la première
+  CM.Run.create = function (core, asc, seed, joueur, maison) { const r = create0.call(CM.Run, core, asc, seed); if (joueur && D.JOUEUR[joueur]) { r.joueur = joueur; r.etat = joueur === 'faucheuse' ? { vies: 1 } : { offre: 1 }; r.maison = maison != null ? maison : U.pick([0, 1, 1, 3], r.rngFor('maison')); } return r; };
+  R.herosFamille = function () { const J = D.JOUEUR[this.joueur]; return J ? D.familyCounts(this.relics)[J.fam] || 0 : 0; };
+  R.herosChez = function (table = this.tableId) { const J = D.JOUEUR[this.joueur]; return !!J && J.chez === table; };
+  const cfg0 = R.makeGameConfig; R.makeGameConfig = function () { const c = cfg0.call(this); if (this.joueur) { c.joueur = this.joueur; c.etat = this.etat || (this.charge ? { j: Math.min(0.99, this.charge) } : {}); c.nFam = this.herosFamille(); c.trophee = !!this.trophee; c.chez = this.herosChez() && !this.trophee && !(this.sector && this.sector.id === 'boss'); } return c; };
+  const but0 = R.roundTarget; R.roundTarget = function (i = this.round) { const t = but0.call(this, i); const J = D.JOUEUR[this.joueur]; return J ? D.roundScore(t * D.CIBLE_HEROS[Math.min(2, Math.floor(i / 3))] * (J.cible || 1)) : t; };
+  const desc0 = R.descend; if (desc0) R.descend = function (g) { if (this.joueur) { this.etat = { ...g.etatHeros(), descente: 1 }; if (g.trophee) this.trophee = true; } return desc0.call(this, g); };
+  const end0 = R.endRound; R.endRound = function (res, mods) { if (this.joueur && res.heros) { this.etat = res.heros; if (res.trophee) this.trophee = true; } return end0.call(this, res, mods); };
+  // son plateau, d'où qu'il vienne, est proposé dès cette manche-là, et le reste tant que le héros n'y a pas joué
+  const pick0 = R.pickTables;
+  R.pickTables = function (n, r) {
+    const L = pick0.call(this, n, r), J = D.JOUEUR[this.joueur]; if (!J || n < 2 || this.round < (this.maison || 0) || L.includes(J.chez) || (this.history || []).some((h) => h.table === J.chez)) return L;
+    let k = L.findIndex((t) => !D.NOUVELLES.includes(t)); if (k < 0) k = Math.floor(r() * n); L[k] = J.chez; return L;
+  };
+})();
+
+// ===== 06e_domicile.js =====
+/* COMÈTE v5.3 — les héros chez eux (idée de Loïc du 30/12/2026). Six plateaux, six événements : sur son plateau, la jauge pleine du héros
+   lance son grand moment. Son pouvoir est à fond tout du long, aucune bille ne se perd, et il y a quelque chose à attraper avant la fin du temps.
+   Réussi : un trophée, gardé jusqu'au bout de la course. Raté : il suffit de remplir la jauge pour réessayer. */
+(() => {
+  const CM = globalThis.CM, D = CM.Data, U = CM.U, T = CM.Table, G = CM.Game.prototype;
+  // où les choses apparaissent : des endroits où la bille passe vraiment (mesuré par simulation, test/chaleur.js)
+  const LIEUX = (D.LIEUX = {
+    western: [[330, 480], [430, 600], [290, 610], [190, 730], [450, 740], [350, 700]],
+    donjon: [[330, 545], [468, 665], [128, 700], [402, 790], [212, 790], [428, 462], [500, 560]],
+    champ: [[112, 768], [505, 772], [150, 610], [470, 590], [300, 405], [345, 240], [66, 330], [566, 330]],
+  });
+  const loin = (g, x, y, d) => g.libres().every((b) => (b.x - x) ** 2 + (b.y - y) ** 2 > d * d);
+  const F = {
+    // cinq satellites tournent au-dessus des flippers, la bille flotte
+    astro: { debut(g, f) { for (let i = 0; i < f.N; i++) f.L.push({ i, r: 25, x: 306, y: 715, k: 0 }); this.pas(g, f, 0); }, pas(g, f) { for (const q of f.L) if (!q.pris) { const a = f.temps * 0.55 + (q.i * U.TAU) / f.N; q.x = 306 + 176 * Math.cos(a); q.y = 712 + 98 * Math.sin(a); q.a = a; } } },
+    // le hors-la-loi se montre, puis dégaine : il faut le toucher avant
+    bandit: {
+      debut(g, f) { f.i = -1; f.pause = 0.5; },
+      pas(g, f, dt) {
+        let q = f.L.find((z) => !z.pris); if (q) { q.vie -= dt; if (q.vie <= 0) { f.L.splice(f.L.indexOf(q), 1); f.pause = 0.8; f.t = Math.max(0.1, f.t - 2); g.fx('burst', q.x, q.y - 20, { color: 'c' }); g.sfx('pvTir'); g.emit('shake', 6); g.msg('IL A TIRÉ LE PREMIER', { color: 'danger', small: true, sub: '2 secondes perdues' }); } return; }
+        f.pause -= dt; if (f.pause > 0) return; const P = LIEUX.western, L = P.map((p, i) => i).filter((i) => i !== f.i && loin(g, P[i][0], P[i][1], 90)); if (!L.length) return; f.i = U.pick(L, g.rng); q = { r: 32, x: P[f.i][0], y: P[f.i][1], k: 0, vie: 6.5, V: 6.5 }; f.L.push(q); g.sfx('rival');
+      },
+    },
+    // huit âmes font la ronde autour de l'horloge
+    faucheuse: { debut(g, f) { for (let i = 0; i < f.N; i++) f.L.push({ i, r: 23, x: 306, y: 690, k: 0 }); this.pas(g, f, 0); }, pas(g, f) { const R = 60 + 82 * Math.min(1, f.temps * 0.8) + 8 * Math.sin(f.temps * 1.7); for (const q of f.L) if (!q.pris) { const a = f.temps * 0.42 + (q.i * U.TAU) / f.N; q.x = 306 + R * 1.12 * Math.cos(a); q.y = 692 + R * 0.98 * Math.sin(a); q.a = a; } } },
+    // des ballons montent sans arrêt
+    clown: {
+      debut(g, f) { f.lache = 0; f.c = 0; },
+      pas(g, f, dt) {
+        f.lache -= dt; const V = f.L.filter((q) => !q.pris); if (f.lache <= 0 && V.length < 7) { const x = 110 + g.rng() * 380; if (V.every((q) => Math.abs(q.x0 - x) > 60 || q.y < 760)) { f.L.push({ r: 27, x0: x, x, y: 905, k: 0, c: f.c++ % 3, t: g.rng() * 6 }); f.lache = 0.6; } }
+        for (const q of V) { q.t += dt; q.y -= 62 * dt; q.x = q.x0 + 16 * Math.sin(q.t * 1.8); if (q.y < 130) f.L.splice(f.L.indexOf(q), 1); }
+      },
+    },
+    // des clés à ramasser en pilotant la bille, trois à la fois : une de prise, une autre se montre ailleurs. La bille doit d'abord être sortie du château
+    fantome: {
+      pret: (g) => g.libres().some((b) => b.y > 390 && !b.haut && !b.sous),
+      debut(g, f) { f.i = 0; for (let k = 0; k < 3; k++) this.sort(g, f); },
+      sort(g, f) { const L = LIEUX.donjon.filter(([x, y]) => f.L.every((q) => q.x !== x || q.y0 !== y) && loin(g, x, y, 130)); if (!L.length) return; const [x, y] = U.pick(L, g.rng); f.L.push({ i: f.i++, r: 27, x, y0: y, y, k: 0 }); },
+      pas(g, f) { const V = f.L.filter((q) => !q.pris); if (V.length < Math.min(3, f.N - f.n)) this.sort(g, f); for (const q of V) q.y = q.y0 + 5 * Math.sin(f.temps * 2.2 + q.i); },
+    },
+    // huit projecteurs éteints : l'onde ou la bille les allume
+    dj: { debut(g, f) { LIEUX.champ.forEach(([x, y], i) => f.L.push({ i, r: 26, x, y, k: 0 })); }, pas() {} },
+  };
+  G.fetePrete = function () { const q = F[this.joueur.id].pret; return !q || q(this); };
+  G.lancerFete = function () {
+    const J = this.joueur, d = J.fete, f = (this.fete = { id: J.id, d, t: d.T + 1.2, T: d.T, n: 0, N: d.n, L: [], temps: 0 }); F[J.id].debut(this, f); this.stats.fetes = (this.stats.fetes || 0) + 1;
+    if (J.id !== 'faucheuse') this.lancerPouvoir({ fete: true });
+    this.msg(d.nom.toUpperCase(), { color: 'gold', big: true, sub: d.but }); this.sfx('fete'); this.emit('fete', 'debut', J, f); this.emit('lightshow', 'jackpot', 1.8); this.emit('flash', 'gold', 0.35);
+  };
+  G.majFete = function (dt) {
+    const f = this.fete; if (this.state === 'bonus' || this.state === 'over' || this.tilted) { this.finFete(false); return; }
+    const L = this.libres(); this.mbSave = Math.max(this.mbSave, 1.2); if (L.length) { f.t -= dt; f.temps += dt; F[f.id].pas(this, f, dt); }
+    for (let i = f.L.length - 1; i >= 0; i--) { const q = f.L[i]; q.k = Math.min(1, q.k + dt * 3); if (q.pris) { q.fin += dt; if (q.fin > 0.7 && f.id !== 'dj') f.L.splice(i, 1); continue; } if (q.k > 0.5) for (const b of L) if ((b.x - q.x) ** 2 + (b.y - q.y) ** 2 < (q.r + b.r) ** 2) { this.prendre(q); break; } }
+    if (this.fete !== f) return; if (f.n >= f.N) this.finFete(true); else if (f.t <= 0) this.finFete(false);
+  };
+  G.prendre = function (q) {
+    const f = this.fete; if (!f || q.pris) return; q.pris = true; q.fin = 0; f.n++; this.fx('prise', q.x, q.y, { quoi: f.d.quoi }); this.sfx('prise', f.d.quoi, f.n); this.award('bonus', q.x, q.y - 26, { pts: 600 * (1 + (this.cfg.act || 0)), flux: 60 }); this.emit('shake', 3); this.emit('fete', 'prise', this.joueur, f);
+  };
+  G.finFete = function (ok, muet) {
+    const f = this.fete, J = this.joueur; if (!f) return; this.fete = null; if (this.pv && this.pv.fete) this.finPouvoir(); if (this.state === 'play') this.mbSave = Math.max(this.mbSave, 2.5);
+    if (!ok) { if (!muet && !this.tilted && this.state === 'play') { this.msg(f.d.nom.toUpperCase(), { color: 'danger', small: true, sub: `Manqué : ${f.n} sur ${f.N}. Remplis sa jauge pour réessayer.` }); this.sfx('missionFail'); } this.emit('fete', 'ratee', J, f); return; }
+    this.trophee = true; this.chezLui = false; this.jauge.N = D.seuil(J, this.E.id, this.nFam, false, this.cfg.vite); const v = D.roundScore(this.target * 0.25); this.score += v; this.stats.trophee = J.id;
+    if (J.id === 'faucheuse') this.vies = Math.max(1, this.vies);
+    this.msg('TROPHÉE : ' + J.trophee.nom.toUpperCase(), { color: 'gold', big: true, sub: J.trophee.dit }); this.popup(T.CX, 560, '+' + U.fmtShort(v), 'gold'); this.sfx('trophee'); this.emit('flash', 'gold', 0.7); this.emit('shake', 10); this.emit('lightshow', 'jackpot', 2.6); for (const x of [150, 306, 460]) this.fx('burst', x, 520, { color: 'gold' });
+    this.emit('fete', 'gagnee', J, f); this.checkTarget();
+  };
+})();
+
 // ===== 06c_tops.js =====
 /* COMÈTE — top scores, comme sur un vrai flipper (v5.2, demande de Loïc du 29/12/2026) : chaque plateau garde ses cinq
    meilleurs scores. On les voit en arrivant ; si on fait mieux que l'un d'eux, on signe de trois initiales, à chaque fois.
@@ -13163,8 +13775,9 @@ CM.BOSS_SFX = {
   G.msg = function (t, o) { if (this.cfg.libre) { t = sansEclat(t); if (o && o.sub) o = { ...o, sub: sansEclat(o.sub) }; } return msg0.call(this, t, o); };
 
   // ------------------------------------------------------------------ tableaux
-  // L : scores signés sur cet appareil ; R : derniers scores reçus du classement partagé. Une ligne : [initiales, score, date]
-  const vide = () => ({ v: 2, moi: null, joueurs: [], L: { l: {}, c: {} }, R: { l: {}, c: {} }, envoye: {}, notes: [], at: 0 });
+  // L : scores signés sur cet appareil ; R : derniers scores reçus du classement partagé ; P : meilleur score de chaque joueur, quand R est coupé.
+  // Une ligne : [initiales, score, date]
+  const vide = () => ({ v: 2, moi: null, joueurs: [], L: { l: {}, c: {} }, R: { l: {}, c: {} }, P: { l: {}, c: {} }, envoye: {}, notes: [], at: 0 }), RENDUS = 10; // lignes par plateau dans une réponse du serveur
   const tri = (a, b) => b[1] - a[1] || (a[2] || 0) - (b[2] || 0), cle = (m, t, j, s) => m + ':' + t + ':' + j + ':' + s, maintenant = () => Math.round(Date.now() / 1000);
   const Tops = (CM.Tops = {
     URL: 'https://comete-scores.sando33650.workers.dev/', // adresse du classement partagé, posée à l'assemblage ; vide : cet appareil seulement
@@ -13179,7 +13792,7 @@ CM.BOSS_SFX = {
 
     init(store) {
       this.store = store; const d = store.get(CLE, null); this.data = Object.assign(vide(), d && d.v === 2 ? d : this.depuisV1(store.get(V1, null)));
-      for (const k of ['L', 'R']) this.data[k] = Object.assign({ l: {}, c: {} }, this.data[k]);
+      for (const k of ['L', 'R', 'P']) this.data[k] = Object.assign({ l: {}, c: {} }, this.data[k]);
       this._riv = null; this.etat = this.enLigne ? 'attente' : 'local'; return this;
     },
     // scores signés avec la 5.1 (un seul par joueur et par plateau) : repris tels quels. L'ancienne sauvegarde reste en place.
@@ -13194,7 +13807,7 @@ CM.BOSS_SFX = {
     // les cinq noms d'usine, sans homonyme parmi les joueurs connus
     rivaux() {
       if (this._riv) return this._riv; const d = this.data, vrais = new Set(d.joueurs);
-      for (const src of [d.L, d.R]) for (const m of ['l', 'c']) for (const t in src[m]) for (const q of src[m][t]) vrais.add(q[0]);
+      for (const src of [d.L, d.R, d.P]) for (const m of ['l', 'c']) for (const t in src[m]) for (const q of src[m][t]) vrais.add(q[0]);
       const libres = D.REMPLACANTS.filter((j) => !vrais.has(j)); return (this._riv = D.RIVAUX.map(([j]) => (vrais.has(j) && libres.shift()) || j));
     },
     // les vrais scores connus sur ce plateau, cet appareil et copains confondus, sans doublon, du plus haut au plus bas
@@ -13208,6 +13821,13 @@ CM.BOSS_SFX = {
       return out.sort((a, b) => b.s - a.s || (a.usine ? 1 : 0) - (b.usine ? 1 : 0) || (a.q || 0) - (b.q || 0)).slice(0, N);
     },
     premier(mode, table) { return this.liste(mode, table)[0]; },
+    // les joueurs, chacun avec son meilleur score : une seule personne peut tenir les cinq places d'un tableau, on veut quand même voir les autres (demande de Loïc du 30/12/2026)
+    joueurs(mode, table) {
+      const vu = new Set(), out = []; for (const q of [...this.vrais(mode, table), ...(this.data.P[mode][table] || [])].sort(tri)) if (!vu.has(q[0])) { vu.add(q[0]); out.push({ j: q[0], s: q[1], q: q[2] }); }
+      return out.concat(D.usine(mode, table, this.rivaux())).sort((a, b) => b.s - a.s || (a.usine ? 1 : 0) - (b.usine ? 1 : 0) || (a.q || 0) - (b.q || 0));
+    },
+    // ceux qu'il faut ajouter sous le tableau pour voir au moins trois joueurs
+    ensuite(mode, table, n = 3) { const vus = new Set(this.liste(mode, table).map((q) => q.j)); return this.joueurs(mode, table).filter((q) => !vus.has(q.j)).slice(0, Math.max(0, n - vus.size)); },
     mien(mode, table, j = this.data.moi) { const q = j && this.vrais(mode, table).find((x) => x[0] === j); return q ? q[1] : 0; },
     // les scores à dépasser pendant la partie, du plus proche au plus haut
     echelle(mode, table) { return this.liste(mode, table).reverse(); },
@@ -13245,6 +13865,17 @@ CM.BOSS_SFX = {
       const garde = {}; for (const m of ['l', 'c']) for (const t in d.L[m]) for (const [j, s] of d.L[m][t]) { const k = cle(m, t, j, s); if (d.envoye[k]) garde[k] = 1; } d.envoye = garde;
       this.garde(); return true;
     },
+    // un tableau reçu est coupé à dix lignes : pleines d'une ou deux personnes, elles cachent les autres. On demande alors le meilleur score de chacun
+    // (réponse du serveur au protocole 1, celui du jeu 5.1)
+    coupe() { const R = this.data.R; return ['l', 'c'].some((m) => Object.values(R[m]).some((L) => L.length >= RENDUS)); },
+    async synchroJoueurs() {
+      if (!this.enLigne || !this.coupe()) return false; const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null, tm = setTimeout(() => ctl && ctl.abort(), 9000); let ok = false;
+      try {
+        const r = await fetch(this.URL, { cache: 'no-store', signal: ctl ? ctl.signal : undefined }), o = r.ok ? await r.json() : null;
+        if (o && o.v === 1 && o.s) { const P = { l: {}, c: {} }; for (const m of ['l', 'c']) for (const t in o.s[m] || {}) if (T.TABLES[t]) P[m][t] = o.s[m][t].filter((q) => INI.test(q[0]) && q[1] > 0).map((q) => [q[0], q[1], q[2] || 0]).sort(tri); this.data.P = P; this.garde(); ok = true; }
+      } catch (e) { /* hors ligne : on garde ce qu'on sait */ }
+      clearTimeout(tm); if (ok) this.signale(); return ok;
+    },
     // une revanche prise efface la nouvelle
     nouvelles() { return this.data.notes.filter((n) => T.TABLES[n.t] && this.mien(n.m, n.t) < n.s); },
     oublie(m, t) { this.data.notes = this.data.notes.filter((n) => !(m === undefined || (n.m === m && n.t === t))); this.garde(); },
@@ -13262,7 +13893,7 @@ CM.BOSS_SFX = {
         } catch (e) { /* hors ligne : les scores attendent ici et repartiront */ }
         clearTimeout(tm); this.enCours = null; this.etat = ok ? 'ok' : 'hors'; this.dernier = Date.now(); this.signale();
         if (ok && (this.encore || this.aEnvoyer().length)) { this.encore = false; return this.synchro(); }
-        this.encore = false; return ok;
+        this.encore = false; if (ok) this.synchroJoueurs(); return ok;
       })());
     },
     plusTard(ms = 1500) { clearTimeout(this.tm); if (this.enLigne) this.tm = setTimeout(() => { this.tm = 0; this.synchro(); }, ms); },
@@ -15921,6 +16552,145 @@ CM.BOSS_SFX = {
   };
 })();
 
+// ===== 07h_pouvoirs.js =====
+/* COMÈTE v5.3 — les pouvoirs des héros à l'écran : bulles de l'Astronaute, mire du Bandit, main et âmes de la Faucheuse, bille possédée du Fantôme,
+   ondes du DJ ; ce qu'on attrape pendant les événements, et le héros peint sur le tablier de son plateau.
+   Rien n'est flouté ni recalculé : quelques images et quelques traits. */
+(() => {
+  const CM = globalThis.CM, U = CM.U, T = CM.Table, D = CM.Data, R = CM.Renderer.prototype, TAU = Math.PI * 2, H = 1100, W = 640;
+  const IM = {}, image = (n) => { let q = IM[n]; if (!q) { q = IM[n] = new Image(); q.src = CM.Art.url('jo_' + n + '.webp'); } return q.complete && q.naturalWidth ? q : null; };
+  // planche de tools/art/planches/joueurs.mjs : cases de 200
+  const CASE = Object.fromEntries(['satellite', 'rival', 'ballon0', 'ballon1', 'ballon2', 'cle', 'projo0', 'projo1', 'ame', 't_astro', 't_bandit', 't_faucheuse', 't_clown', 't_fantome', 't_dj'].map((n, i) => [n, i]));
+  D.CASE_FETE = CASE;
+  R.pretPouvoir = (J) => { image('fete'); image(J.id); if (J.id === 'faucheuse') image('main'); if (J.id === 'fantome') image('esprit'); };
+  const piece = (ctx, n, x, y, w, a = 0, kx = 1) => { const im = image('fete'); if (!im) return; if (!a && kx === 1) { ctx.drawImage(im, CASE[n] * 200, 0, 200, 200, x - w / 2, y - w / 2, w, w); return; } ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.scale(kx, 1); ctx.drawImage(im, CASE[n] * 200, 0, 200, 200, -w / 2, -w / 2, w, w); ctx.restore(); };
+  const GR = U.rng(5), SEMIS = Array.from({ length: 26 }, () => [30 + GR() * 560, GR() * H, 0.5 + GR() * 0.9, GR() * TAU]), CONF = Array.from({ length: 30 }, (_, i) => [24 + GR() * 580, GR() * H, 0.6 + GR() * 0.9, GR() * TAU, ['#ff6f91', '#ffd34a', '#2fc0b4', '#fff8ea'][i % 4]]);
+  const chevrons = (ctx, x, y, a, k, col, al, n = 2) => { ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.scale(k, k); ctx.lineCap = ctx.lineJoin = 'round'; for (const [w, c] of [[13, '#0c1128'], [6.5, col]]) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.globalAlpha = al; ctx.beginPath(); for (let i = 0; i < n; i++) { ctx.moveTo(-10 + i * 17, -17); ctx.lineTo(7 + i * 17, 0); ctx.lineTo(-10 + i * 17, 17); } ctx.stroke(); } ctx.restore(); };
+  // étiquette écrite une fois, puis collée
+  R.motPouvoir = function (txt, col) {
+    const k = txt + col + Math.round(this.S * 10), C = (this.mots = this.mots || new Map()); if (C.has(k)) return C.get(k); if (C.size > 12) C.clear();
+    const c = CM.draw.mkCanvas(190 * this.S, 26 * this.S), g = c.getContext('2d'); g.scale(this.S, this.S); g.font = '800 15px "Avenir Next", "Futura", system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = 5; g.strokeStyle = 'rgba(12,8,28,0.92)'; g.strokeText(txt, 95, 13); g.fillStyle = col; g.fillText(txt, 95, 13); C.set(k, c); return c;
+  };
+  let MIDI = null; const midi = () => { if (MIDI) return MIDI; const c = (MIDI = CM.draw.mkCanvas(80, 138)), g = c.getContext('2d'), q = g.createRadialGradient(40, 70, 18, 40, 70, 84); q.addColorStop(0, 'rgba(255,196,96,0.10)'); q.addColorStop(0.5, 'rgba(255,150,60,0.16)'); q.addColorStop(1, 'rgba(70,20,8,0.72)'); g.fillStyle = q; g.fillRect(0, 0, 80, 138); return c; };
+  let NUIT = null; const nuit = () => { if (NUIT) return NUIT; const c = (NUIT = CM.draw.mkCanvas(80, 138)), g = c.getContext('2d'), q = g.createRadialGradient(38, 87, 16, 38, 87, 92); q.addColorStop(0, 'rgba(120,70,220,0)'); q.addColorStop(0.45, 'rgba(40,14,90,0.34)'); q.addColorStop(1, 'rgba(14,4,40,0.8)'); g.fillStyle = q; g.fillRect(0, 0, 80, 138); return c; };
+  const NOM = (g, f) => (!f ? '' : f.quoi === 'rival' ? 'LE HORS-LA-LOI !' : f.quoi === 'ramp' ? 'RAMPE' : f.quoi === 'orbit' ? 'ORBITE' : f.quoi === 'zone' && f.ref === 'scoop' ? ((D.REGLES[g.E.id] || {}).trou || 'TROU').toUpperCase() : f.quoi === 'drop' || f.quoi === 'standup' ? 'CIBLE' : f.quoi === 'bumper' ? 'BUMPER' : f.quoi === 'boss' ? 'LE BOSS !' : '');
+  const enJeu = (g) => g.w.balls.filter((b) => b.alive && !b.captured && !b.captive && !b.inShooter);
+
+  const EFFETS = {
+    astro(ctx, g, v, k, t) {
+      ctx.globalAlpha = 0.85 * k; ctx.drawImage(this.vigSpr, 0, 0, W, H);
+      ctx.globalCompositeOperation = 'lighter'; const s = this.glowSprite('#bfeaff', 32); for (const [x, y, p, a] of SEMIS) { const u = ((y - t * 46 * p) % H + H) % H, z = 7 + 6 * p; ctx.globalAlpha = k * (0.35 + 0.3 * Math.sin(t * 2 + a)); ctx.drawImage(s, x + Math.sin(t * 0.9 + a) * 12 - z / 2, u - z / 2, z, z); }
+      for (const b of enJeu(g)) { // bulle
+        const r = 24 + 1.6 * Math.sin(t * 3 + b.id); ctx.globalAlpha = 0.5 * k; ctx.drawImage(this.glowSprite('#59d5ff', 64), b.rx - 34, b.ry - 34, 68, 68); ctx.globalAlpha = 0.95 * k; ctx.strokeStyle = '#d8f5ff'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(b.rx, b.ry, r, 0, TAU); ctx.stroke(); ctx.lineWidth = 3.4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(b.rx, b.ry, r - 5, -2.5, -1.7); ctx.stroke();
+      }
+    },
+    bandit(ctx, g, v, k, t) {
+      const q = U.clamp((1 - (g.lent || 1)) / 0.7, 0, 1); // au ralenti : lumière de midi, bords brûlés
+      if (q > 0.02) { ctx.globalAlpha = q; ctx.drawImage(midi(), 0, 0, W, H); ctx.globalAlpha = 1; }
+      const m = g.vise; if (!m || !m.b.alive) return; const P = m.pts, fin = m.fin, nom = NOM(g, fin), bon = !!nom, col = bon ? '#ffe27a' : '#fff6e0', n = P.length;
+      ctx.lineCap = ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(m.b.rx, m.b.ry); for (let i = 0; i < n; i += 2) ctx.lineTo(P[i], P[i + 1]);
+      ctx.globalAlpha = 0.55; ctx.strokeStyle = '#120a22'; ctx.lineWidth = 8; ctx.stroke(); ctx.globalAlpha = 1; ctx.strokeStyle = col; ctx.lineWidth = 3.6; ctx.setLineDash([11, 10]); ctx.lineDashOffset = -t * 60; ctx.stroke(); ctx.setLineDash([]);
+      const x = P[n - 2], y = P[n - 1], r = 15 + 2 * Math.sin(t * 7); ctx.save(); ctx.translate(x, y); ctx.rotate(t * 1.4); for (const [w, c] of [[7, '#120a22'], [3.2, bon ? '#ff5a3c' : col]]) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); for (let i = 0; i < 4; i++) { const a = (i * TAU) / 4; ctx.moveTo(Math.cos(a) * (r - 6), Math.sin(a) * (r - 6)); ctx.lineTo(Math.cos(a) * (r + 7), Math.sin(a) * (r + 7)); } ctx.stroke(); } ctx.restore();
+      if (nom) ctx.drawImage(this.motPouvoir(nom, '#ffe27a'), U.clamp(x, 80, 540) - 95, y - 46, 190, 26);
+    },
+    clown(ctx, g, v, k, t) { // confettis
+      for (const [x, y, p, a, c] of CONF) { const u = (y + t * 120 * p) % (H + 30) - 15; ctx.globalAlpha = 0.85 * k; ctx.fillStyle = c; ctx.save(); ctx.translate(x + Math.sin(t * 2 + a) * 16, u); ctx.rotate(t * 3 * p + a); ctx.scale(1, Math.cos(t * 5 * p + a)); ctx.fillRect(-4.5, -3, 9, 6); ctx.restore(); }
+    },
+    fantome(ctx, g, v, k, t) {
+      const im = image('esprit'); ctx.globalAlpha = 0.5 * k; ctx.globalCompositeOperation = 'lighter'; const h = this.glowSprite('#4fe6a0', 64);
+      const L = enJeu(g); for (const b of L) ctx.drawImage(h, b.rx - 62, b.ry - 62, 124, 124); ctx.globalCompositeOperation = 'source-over';
+      for (const b of L) {
+        const tr = this.trails.get(b.id), z = 62; b.pli = (b.pli || 0) + (U.clamp(b.vx / 900, -0.5, 0.5) - (b.pli || 0)) * 0.15; if (!im) continue;
+        if (tr) for (let i = 3; i >= 1; i--) { const j = i * 4 * 2; if (j + 1 >= tr.length) continue; ctx.globalAlpha = 0.16 * k * (4 - i); const w = z * (1 - i * 0.12); ctx.drawImage(im, tr[j] - w / 2, tr[j + 1] - w * 0.46, w, w); }
+        ctx.save(); ctx.translate(b.rx, b.ry); ctx.rotate(b.pli); ctx.globalAlpha = k; const w = z * (1 + 0.04 * Math.sin(t * 9)); ctx.drawImage(im, -w / 2, -w * 0.46, w, w * (1 + 0.05 * Math.sin(t * 9 + 1))); ctx.restore();
+      }
+      // les deux côtés de l'écran la poussent, les deux ensemble la font monter
+      const a = (on) => k * (on ? 0.95 : 0.3 + 0.08 * Math.sin(t * 4)), d = v.dir; chevrons(ctx, 52, 700, Math.PI, 1.5, '#8dffc4', a(d === -1)); chevrons(ctx, 560, 700, 0, 1.5, '#8dffc4', a(d === 1)); if (d === 2) for (const b of L) chevrons(ctx, b.rx, b.ry - 58, -Math.PI / 2, 0.9, '#8dffc4', 0.9 * k);
+    },
+    dj(ctx, g, v, k, t) { // la bille est un haut-parleur : barres autour, qui sautent à chaque battement
+      ctx.lineCap = 'round'; for (const b of enJeu(g)) { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = (0.4 + 0.5 * v.k) * k; ctx.drawImage(this.glowSprite('#ff5ad6', 64), b.rx - 46, b.ry - 46, 92, 92); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = k; for (let i = 0; i < 14; i++) { const a = (i / 14) * TAU + t * 0.7, r0 = 19, r1 = 22 + (4 + 13 * v.k) * (0.35 + 0.65 * Math.abs(Math.sin(i * 2.3 + v.batt * 1.9))); ctx.strokeStyle = i % 2 ? '#28f0ff' : '#ff5ad6'; ctx.lineWidth = 3.4; ctx.beginPath(); ctx.moveTo(b.rx + Math.cos(a) * r0, b.ry + Math.sin(a) * r0); ctx.lineTo(b.rx + Math.cos(a) * r1, b.ry + Math.sin(a) * r1); ctx.stroke(); } }
+    },
+  };
+  // ondes du DJ : un anneau qui s'ouvre vite, et son écho
+  R.drawOndes = function (ctx, dt) {
+    const L = this.ondes; if (!L || !L.length) return; ctx.globalCompositeOperation = 'lighter';
+    for (let i = L.length - 1; i >= 0; i--) { const o = L[i]; o.t += dt; const k = o.t / 0.42; if (k >= 1) { L.splice(i, 1); continue; } const e = 1 - (1 - k) ** 3; for (const [c, d, w] of [['#ff5ad6', 1, 9], ['#28f0ff', 0.86, 4]]) { ctx.globalAlpha = (1 - k) * 0.85; ctx.strokeStyle = c; ctx.lineWidth = w * (1 - k * 0.6); ctx.beginPath(); ctx.arc(o.x, o.y, Math.max(1, 14 + (o.R - 14) * e * d), 0, TAU); ctx.stroke(); } }
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; this.overlay = true;
+  };
+  const fx0 = R.fx;
+  R.fx = function (type, x, y, o = {}) {
+    if (type === 'onde') { const L = (this.ondes = this.ondes || []); if (L.length > 7) L.shift(); L.push({ x, y, R: o.r || 150, t: 0 }); return; }
+    if (type === 'ame') { fx0.call(this, 'implode', x, y, { color: '#c39bff' }); fx0.call(this, 'ring', x, y, { color: '#e9dcff', r: 40 }); return; }
+    if (type === 'prise') { const c = { satellite: '#59d5ff', rival: '#ffb347', ame: '#c39bff', ballon: '#ff6f91', cle: '#8dffc4', projecteur: '#ff5ad6' }[o.quoi] || 'gold'; fx0.call(this, 'burst', x, y, { color: c }); fx0.call(this, 'ring', x, y, { color: 'gold', r: 74 }); return; }
+    return fx0.call(this, type, x, y, o);
+  };
+
+  // la main : elle suit la bille, la pose, puis se retire
+  R.drawMain = function (ctx, dt, g, v) {
+    const im = image('main'); let M = this.mainOs; if (v && v.b) M = this.mainOs = { x: v.b.rx, y: v.b.ry, t: 0, b: v.b }; else if (M && dt > 0) { M.t += dt; M.y += dt * dt * 900 + dt * 420 * M.t * 2.2; if (M.t > 0.55) M = this.mainOs = null; }
+    if (!M || !im) return; const z = 0.74, a = M.t ? 1 - M.t / 0.55 : 1; ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 1012); ctx.clip(); ctx.globalAlpha = 0.6 * a; ctx.globalCompositeOperation = 'lighter'; ctx.drawImage(this.glowSprite('#a77bff', 64), M.x - 70, M.y - 70, 140, 140); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = a; ctx.drawImage(im, M.x - 100 * z, M.y - 70 * z, 200 * z, 390 * z);
+    if (!M.t) { const s = this.ballSprSize * 1.05; ctx.drawImage(this.sprBille(M.b), M.x - s / 2, M.y - s / 2, s, s); } ctx.restore();
+  };
+
+  // ------------------------------------------------------------------ ce qui remplit la jauge brille doucement, à la couleur du héros
+  const REPERES = {
+    grand: (g) => [...g.E.ramps.map((q) => q.geo && q.geo.M0), ...Object.values(g.E.orbitPos || {}), g.E.scoop && [g.E.scoop.x, g.E.scoop.y]], cible: (g) => [...g.E.standups.filter((q) => !q.lit).map((q) => [q.x + q.nx * 6, q.y + q.ny * 6]), ...g.E.drops.filter((q) => !q.down).map((q) => [q.x + q.nx * 6, q.y + q.ny * 6])],
+    rebond: (g) => [...g.E.bumpers.filter((q) => !(q.mobile && q.c && !q.c.active)).map((q) => [q.x, q.y]), ...g.E.slings.map((s) => [(s.a[0] + s.c[0]) / 2, (s.a[1] + s.c[1]) / 2])], lettre: (g) => g.E.lanes.filter((q, i) => !g.lanes[i]).map((q) => [q.x, q.y]),
+    son: (g) => { const S = g.sons, L = []; if (!S.bumper) L.push(...g.E.bumpers.map((q) => [q.x, q.y])); if (!S.sling) L.push(...g.E.slings.map((s) => [(s.a[0] + s.c[0]) / 2, (s.a[1] + s.c[1]) / 2])); if (!S.cible) L.push(...REPERES.cible(g)); if (!S.lettre) L.push(...REPERES.lettre(g)); if (!S.rampe) L.push(...g.E.ramps.map((q) => q.geo && q.geo.M0)); if (!S.orbite) L.push(...Object.values(g.E.orbitPos || {})); if (!S.trou && g.E.scoop) L.push([g.E.scoop.x, g.E.scoop.y]); if (!S.spinner && g.E.spinnerPos) L.push([g.E.spinnerPos.x, g.E.spinnerPos.y]); return L; },
+  };
+  R.drawReperes = function (ctx, g) {
+    const J = g.joueur, f = REPERES[J.quoi]; if (!f || g.pv || g.fete || g.arme || g.tilted || (g.state !== 'play' && g.state !== 'serve')) return; const s = this.glowSprite(J.col, 64), p = Math.pow(0.5 + 0.5 * Math.sin(this.time * 3.4), 2), a = 0.2 + 0.45 * p, z = 20 + 8 * p; ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = a;
+    for (const q of f(g)) if (q) ctx.drawImage(s, q[0] - z, q[1] - z, z * 2, z * 2); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  };
+
+  // ------------------------------------------------------------------ âmes, et ce qu'on attrape pendant les événements
+  const rebond = (k) => (k >= 1 ? 1 : 1 + 2.2 * (k - 1) ** 3 + 1.2 * (k - 1) ** 2);
+  R.drawAmes = function (ctx, g) { const t = this.time; for (const a of g.ames) { const w = 58 * (0.9 + 0.1 * Math.sin(t * 5 + a.x0)); ctx.globalAlpha = 0.5 * a.k; ctx.globalCompositeOperation = 'lighter'; ctx.drawImage(this.glowSprite('#a77bff', 64), a.x - 46, a.y - 46, 92, 92); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 0.95 * a.k; piece(ctx, 'ame', a.x, a.y - 4, w, 0.12 * Math.sin(t * 2 + a.y0)); } ctx.globalAlpha = 1; };
+  const DESSIN = {
+    satellite: (r, ctx, q, k, t) => piece(ctx, 'satellite', q.x, q.y, 84 * k, 0.2 * Math.sin(t + q.i * 2)),
+    rival: (r, ctx, q, k, t) => {
+      const u = q.vie / q.V, z = 44; ctx.save(); ctx.beginPath(); ctx.rect(q.x - 60, q.y - 90, 120, 128); ctx.clip(); piece(ctx, 'rival', q.x, q.y - 6 + 90 * (1 - k), 92, 0.04 * Math.sin(t * 6)); ctx.restore(); if (q.pris) return;
+      ctx.lineCap = 'round'; for (const [w, c, e] of [[9, 'rgba(18,10,34,0.8)', 1], [5, u < 0.3 && Math.sin(t * 16) > 0 ? '#ffffff' : u < 0.45 ? '#ff4d5e' : '#ffd34a', u]]) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.arc(q.x, q.y, z + 6, -Math.PI / 2, -Math.PI / 2 + TAU * e); ctx.stroke(); }
+    },
+    ame: (r, ctx, q, k, t) => { ctx.globalCompositeOperation = 'lighter'; const a = ctx.globalAlpha; ctx.globalAlpha = a * 0.5; ctx.drawImage(r.glowSprite('#a77bff', 64), q.x - 46, q.y - 46, 92, 92); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = a; piece(ctx, 'ame', q.x, q.y - 4, 62 * k * (0.95 + 0.06 * Math.sin(t * 5 + q.i))); },
+    ballon: (r, ctx, q, k, t) => piece(ctx, 'ballon' + q.c, q.x, q.y + 12, 92 * k, 0.09 * Math.sin(t * 2 + q.x0)),
+    cle: (r, ctx, q, k, t) => { ctx.globalCompositeOperation = 'lighter'; const a = ctx.globalAlpha; ctx.globalAlpha = a * (0.4 + 0.2 * Math.sin(t * 4 + q.i)); ctx.drawImage(r.glowSprite('#8dffc4', 64), q.x - 48, q.y - 48, 96, 96); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = a; piece(ctx, 'cle', q.x, q.y, 74 * k, 0, Math.cos(t * 1.7 + q.i)); },
+    projecteur: (r, ctx, q, k, t, g) => {
+      if (q.pris) { const p = (g.pv && g.pv.k) || 0; ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.3 + 0.35 * p; ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(0.5 * Math.sin(t * 0.9 + q.i * 1.7)); ctx.beginPath(); ctx.moveTo(-14, -10); ctx.lineTo(-74, -560); ctx.lineTo(74, -560); ctx.lineTo(14, -10); ctx.closePath(); ctx.fillStyle = r.faisceau || (r.faisceau = (() => { const f = ctx.createLinearGradient(0, 0, 0, -560); f.addColorStop(0, 'rgba(255,214,120,0.75)'); f.addColorStop(0.5, 'rgba(255,90,214,0.28)'); f.addColorStop(1, 'rgba(255,90,214,0)'); return f; })()); ctx.fill(); ctx.restore(); ctx.globalAlpha = 0.9; ctx.drawImage(r.glowSprite('#ffd34a', 64), q.x - 56, q.y - 56, 112, 112); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; }
+      piece(ctx, q.pris ? 'projo1' : 'projo0', q.x, q.y, 74 * k * (q.pris ? 1 + 0.25 * Math.max(0, 1 - q.fin * 3) : 1));
+    },
+  };
+  R.drawFete = function (ctx, g) {
+    const f = g.fete, t = this.time; for (const q of f.L) {
+      let k = rebond(q.k); ctx.globalAlpha = 1; if (!q.pris || f.id === 'dj') { if (f.id !== 'clown' && !q.pris) this.ombre(ctx, q.x, q.y + 6, 24 * k); ctx.globalAlpha = Math.min(1, q.k * 2); DESSIN[f.d.quoi](this, ctx, q, k, t, g); continue; }
+      const u = Math.min(1, q.fin / 0.7); ctx.globalAlpha = (1 - u) ** 1.4; ctx.save(); // attrapé
+      if (f.id === 'clown') { ctx.translate(q.x, q.y); ctx.scale(1 + u * 1.3, 1 + u * 1.3); ctx.translate(-q.x, -q.y); if (u > 0.3) ctx.globalAlpha = 0; } else if (f.id === 'bandit') { ctx.translate(q.x, q.y + 40); ctx.rotate(-1.4 * u); ctx.translate(-q.x, -q.y - 40); } else ctx.translate(0, -90 * u);
+      DESSIN[f.d.quoi](this, ctx, q, 1 + (f.id === 'clown' ? 0 : 0.25 * Math.sin(u * Math.PI)), t, g); ctx.restore();
+    }
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; this.overlay = true;
+  };
+
+  // ------------------------------------------------------------------ clin d'œil : chez lui, le héros est peint sur le tablier, et son trophée l'attend de l'autre côté
+  R.drawChez = function (ctx, g, dt) {
+    const J = g.joueur, im = image(J.id), t = this.time, X = 122, Y = 972; this.saut = Math.max(0, (this.saut || 0) - dt * 2.2); const s = Math.sin(this.saut * Math.PI) * 9, cad = (x, y, r, c0, c1) => { const q = ctx.createRadialGradient(x, y - r * 0.3, r * 0.1, x, y, r); q.addColorStop(0, c0); q.addColorStop(1, c1); ctx.fillStyle = q; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); for (const [w, c] of [[8, '#150a2e'], [4, '#ffd34a']]) { ctx.lineWidth = w; ctx.strokeStyle = c; ctx.stroke(); } };
+    cad(X, Y, 46, J.fond[0], J.fond[1]); if (im) { const w = 98, h = (w * 470) / 400; ctx.save(); ctx.beginPath(); ctx.arc(X, Y, 44, 0, Math.PI); ctx.lineTo(X - 60, Y - 90); ctx.lineTo(X + 60, Y - 90); ctx.closePath(); ctx.clip(); ctx.drawImage(im, X - w / 2, Y + 46 - h - s, w, h); ctx.restore(); }
+    const x = 490, y = 974, ok = g.trophee; cad(x, y, 40, ok ? '#fff3b8' : '#3a3458', ok ? '#b5651d' : '#120e26'); const z = 66 * (ok ? 1 + 0.05 * Math.sin(t * 3) : 1);
+    if (ok) { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.45 + 0.2 * Math.sin(t * 3); ctx.drawImage(this.glowSprite('#ffd34a', 64), x - 62, y - 62, 124, 124); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; } else ctx.globalAlpha = 0.28; piece(ctx, 't_' + J.id, x, y, z); ctx.globalAlpha = 1;
+  };
+
+  const saut0 = R.drawSaut;
+  R.drawSaut = function (ctx, g) { saut0.call(this, ctx, g); if (!g.joueur) return; this.drawReperes(ctx, g); if (g.ames && g.ames.length) this.drawAmes(ctx, g); if (g.fete) this.drawFete(ctx, g); };
+  const over0 = R.drawOver;
+  R.drawOver = function (ctx, game, dt) {
+    over0.call(this, ctx, game, dt); const J = game.joueur; if (!J) return; const v = game.pv, E = EFFETS[J.id];
+    if (J.chez === game.E.id) this.drawChez(ctx, game, dt);
+    if (J.id === 'faucheuse') { this.drawMain(ctx, dt, game, v); this.nuitK = (this.nuitK || 0) + ((game.fete ? 1 : 0) - (this.nuitK || 0)) * (1 - Math.exp(-dt * 4)); if (this.nuitK > 0.02) { ctx.globalAlpha = this.nuitK * 0.85; ctx.drawImage(nuit(), 0, 0, W, H); ctx.globalAlpha = 1; this.overlay = true; } }
+    if (E) { this.pvK = (this.pvK || 0) + ((v ? 1 : 0) - (this.pvK || 0)) * (1 - Math.exp(-dt * 8)); if (v) this.pvV = v; if (v || (this.pvK > 0.03 && (J.id === 'astro' || J.id === 'clown'))) { ctx.save(); E.call(this, ctx, game, this.pvV, this.pvK, this.time); ctx.restore(); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; this.overlay = true; } }
+    this.drawOndes(ctx, dt);
+  };
+  const att0 = R.attach; if (att0) R.attach = function (g) { this.pvK = this.nuitK = 0; this.pvV = null; this.mainOs = null; this.ondes = []; if (g && g.joueur) this.pretPouvoir(g.joueur); return att0.call(this, g); };
+})();
+
 // ===== 08_ui.js =====
 /* COMÈTE — interface : HUD, bannières, écrans (titre, secteurs, boutique, pause, réglages, aide, codex, fins) */
 (() => {
@@ -16036,7 +16806,7 @@ CM.BOSS_SFX = {
       setTimeout(() => el.remove(), ms + 500);
     },
     // version affichée à l'écran titre ; « à jour » quand le serveur l'a confirmé
-    versionText() { return 'v' + D.VERSION + (this.app.upToDate ? ' · à jour' : ''); },
+    versionText() { return D.ETIQUETTE.replace(/^./, (c) => c.toUpperCase()) + (this.app.upToDate ? ' · à jour' : ''); },
     versionNote() { const el = document.getElementById('ver'); if (el) el.textContent = this.versionText(); },
     updating() {
       const el = document.createElement('div');
@@ -16715,6 +17485,19 @@ CM.BOSS_SFX = {
     partager: `<path d="M16 19h-4v22h24V19h-4"/><path d="M24 30V6M15 14l9-9 9 9"/>`,
     ajouter: `<rect x="7" y="7" width="34" height="34" rx="9"/><path d="M24 16v16M16 24h16"/>`,
     lien: `<path d="M20 28l8-8M17 23l-5 5a7.500 7.500 0 0 0 10.600 10.600l5-5M31 25l5-5A7.500 7.500 0 0 0 25.400 9.400l-5 5"/>`,
+    // ---- pouvoirs des joueurs
+    float: `<circle cx="24" cy="20" r="11" ${F}/><circle cx="24" cy="20" r="11"/><path d="M18.500 16.500a7 7 0 0 1 4-3.500"/><path d="M9 41l4-4 4 4M20 45l4-4 4 4M31 41l4-4 4 4" opacity=".75"/>`,
+    scythe: `<path d="M33 6L20 44"/><path d="M34 8C25 3 12 5 5 15c9-4 18-3 26 2z" ${F}/><path d="M34 8C25 3 12 5 5 15c9-4 18-3 26 2"/><path d="M23 30l8 3"/>`,
+    juggle: `<path d="M8 38C8 14 40 14 40 38" stroke-dasharray="4 4.500" opacity=".7"/><circle cx="24" cy="13" r="6" fill="currentColor"/><circle cx="10" cy="32" r="6" ${F}/><circle cx="10" cy="32" r="6"/><circle cx="38" cy="32" r="6" ${F}/><circle cx="38" cy="32" r="6"/>`,
+    ghost: `<path d="M9 42V22a15 15 0 0 1 30 0v20l-5-4.500-5 4.500-5-4.500-5 4.500-5-4.500z" ${F}/><path d="M9 42V22a15 15 0 0 1 30 0v20l-5-4.500-5 4.500-5-4.500-5 4.500-5-4.500z"/><circle cx="18.500" cy="21" r="2.800" fill="currentColor"/><circle cx="29.500" cy="21" r="2.800" fill="currentColor"/>`,
+    onde: `<circle cx="24" cy="24" r="5.500" fill="currentColor"/><path d="M15 33a13 13 0 0 1 0-18M33 15a13 13 0 0 1 0 18"/><path d="M9 39a21 21 0 0 1 0-30M39 9a21 21 0 0 1 0 30" opacity=".6"/>`,
+    note: `<path d="M18 37V11l21-5v26"/><ellipse cx="13" cy="37" rx="6" ry="4.800" fill="currentColor"/><ellipse cx="34" cy="32" rx="6" ry="4.800" fill="currentColor"/><path d="M18 18l21-5"/>`,
+    ame: `<path d="M24 44c-9 0-15-6-15-14 0-7 4-10 6-14 1-3 0-6-2-9 6 1 9 5 9 9 2-3 2-7 0-11 8 3 12 9 10 15 2-1 3-3 3-5 3 4 4 9 4 14 0 9-6 15-15 15z" ${F}/><path d="M24 44c-9 0-15-6-15-14 0-7 4-10 6-14 1-3 0-6-2-9 6 1 9 5 9 9 2-3 2-7 0-11 8 3 12 9 10 15 2-1 3-3 3-5 3 4 4 9 4 14 0 9-6 15-15 15z"/><circle cx="19" cy="30" r="2.200" fill="currentColor"/><circle cx="29" cy="30" r="2.200" fill="currentColor"/>`,
+    casque: `<path d="M24 5c12 0 18 8 18 18s-7 17-18 17S6 33 6 23 12 5 24 5z" ${F}/><path d="M24 5c12 0 18 8 18 18s-7 17-18 17S6 33 6 23 12 5 24 5z"/><path d="M24 14c9 0 12 4 12 10s-4 10-12 10-12-4-12-10 3-10 12-10z"/>`,
+    sherif: `<path d="${star5(24, 25, 19, 8.500)}" ${F}/><path d="${star5(24, 25, 19, 8.500)}"/><circle cx="24" cy="25" r="4" fill="currentColor"/>`,
+    nez: `<circle cx="24" cy="25" r="15" ${F}/><circle cx="24" cy="25" r="15"/><circle cx="18.500" cy="19" r="4" fill="currentColor" stroke="none"/>`,
+    disque: `<circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="12.500" opacity=".6"/><circle cx="24" cy="24" r="6.500" ${F}/><circle cx="24" cy="24" r="1.800" fill="currentColor"/>`,
+    rewind: `<path d="M23 11v26L6 24zM42 11v26L25 24z" ${F}/><path d="M23 11v26L6 24zM42 11v26L25 24z"/>`,
     question: `<circle cx="24" cy="24" r="18"/><path d="M18.500 19a5.500 5.500 0 1 1 8 5c-2 1-2.500 2.300-2.500 4.500M24 34v.6" stroke-width="3.6"/>`,
   };
   // alias
@@ -17006,7 +17789,7 @@ CM.BOSS_SFX = {
   const help0 = UI.s_help;
   UI.s_help = function () {
     const extra = `
-      <div class="card glass"><h4>${ic('crown', 'pi')} Top scores</h4><p>Chaque plateau affiche ses <b>${D.TOP} meilleurs scores</b>. Fais mieux que l’un d’eux et tu signes de <b>trois lettres</b>, à chaque fois. Un tableau pour les courses, un autre pour la <b>partie libre</b> : 3 billes, sans boutique ni relique, tout le monde à égalité${CM.Tops.enLigne ? '. Les tableaux sont <b>partagés avec tous ceux qui ont le jeu</b> ; sans connexion, tes scores attendent et partent plus tard' : ''}.</p></div>
+      <div class="card glass"><h4>${ic('crown', 'pi')} Top scores</h4><p>Chaque plateau affiche ses <b>${D.TOP} meilleurs scores</b>, et la liste ses <b>trois premiers joueurs</b>. Fais mieux que l’un des ${D.TOP} et tu signes de <b>trois lettres</b>, à chaque fois. Un tableau pour les courses, un autre pour la <b>partie libre</b> : 3 billes, sans boutique ni relique, tout le monde à égalité${CM.Tops.enLigne ? '. Les tableaux sont <b>partagés avec tous ceux qui ont le jeu</b> ; sans connexion, tes scores attendent et partent plus tard' : ''}.</p></div>
       <div class="card glass"><h4>${ic('table', 'pi')} Onze machines</h4><p>Chaque route mène à une machine différente, et une course montre d’abord celles que tu n’as pas encore vues. Monde 1 : <b>Comète</b>, <b>Carrousel</b>, <b>Turbo</b>, <b>Manoir</b>. Monde 2 : <b>Tourbillon</b>, <b>Vaisseau-mère</b>, <b>Donjon</b>, <b>Far West</b>. Monde 3 : <b>Singularité</b>, <b>Champ de force</b>, <b>Station Zéro</b>. Tous les flippers d’un côté bougent ensemble. Les règles de chaque machine sont rappelées avant la manche.</p></div>
       <div class="card glass"><h4>${ic('key', 'pi')} Passages secrets</h4><p>Chaque machine en cache un, et rien ne l’annonce. Quand la bille <b>sonne creux</b>, suis les <b>flèches violettes</b> sans la perdre. Le passage s’ouvre un court instant : tire dedans, et la bille tombe <b>sous la machine</b>. La manche continue là-dessous, avec un <b>trésor</b> à gagner.</p></div>
       <div class="card glass"><h4>${ic('star', 'pi')} Familles de reliques</h4><p>Chaque relique appartient à une <b>famille</b> (couleur). Réunis-en <b>2</b> puis <b>4</b> de la même famille pour débloquer des <b>effets de famille</b>. Les reliques s’<b>illuminent</b> en jeu quand elles se déclenchent.</p></div>
@@ -17804,8 +18587,12 @@ CM.BOSS_SFX = {
   };
   const dit = (mode, id) => Tops.liste(mode, id).map((q, i) => `${eme(i + 1)} ${q.j}, ${U.fmt(q.s)}`).join(' ; ');
   let serie = 0;
-  const panneau = (mode, id, o, cls = '') => { const n = 'topcv' + ++serie; setTimeout(() => UI.dessineTop(document.getElementById(n), mode, id, o), 0); return `<canvas id="${n}" class="panneau ${cls}" role="img" aria-label="Top ${N} de ${nom(id)} : ${esc(dit(mode, id))}"></canvas>`; };
+  // les cinq places peuvent être à la même personne : une ligne dessous nomme alors les joueurs suivants, pour en voir toujours trois
+  const ensuite = (mode, id) => { const S = Tops.ensuite(mode, id); return S.length ? `<div class="ensuite">${Tops.liste(mode, id).every((q) => q.j === Tops.moi) ? 'Derrière toi' : 'Ensuite'} : ${S.map((q) => `<span><b>${q.j}</b> ${U.fmt(q.s)}</span>`).join(' · ')}</div>` : ''; };
+  const panneau = (mode, id, o, cls = '') => { const n = 'topcv' + ++serie; setTimeout(() => UI.dessineTop(document.getElementById(n), mode, id, o), 0); return `<canvas id="${n}" class="panneau ${cls}" role="img" aria-label="Top ${N} de ${nom(id)} : ${esc(dit(mode, id))}"></canvas>${ensuite(mode, id)}`; };
   UI.panneauTop = panneau;
+  // une ligne de podium : le rang, les initiales, le score ; la mienne ressort
+  const marche = (q, i) => `<li class="${!q.usine && q.j === Tops.moi ? 'moi' : ''}"><i class="r${i}">${i}</i><b>${q.j}</b><span>${U.fmt(q.s)}</span></li>`;
   const seg = (m) => `<div class="seg">${['l', 'c'].map((k) => `<button class="${m === k ? 'on' : ''}" data-act="topMode" data-arg="${k}">${Tops.MODES[k]}</button>`).join('')}</div>`;
   // où en est le partage avec les copains
   UI.etatTops = () => ({ local: '', attente: 'Classement partagé…', cours: 'Classement partagé : mise à jour…', ok: 'Classement partagé : à jour', hors: navigator.onLine === false ? 'Hors ligne : tes scores partiront à la prochaine connexion' : 'Classement injoignable : tes scores partiront plus tard' }[Tops.etat] || '');
@@ -17819,14 +18606,14 @@ CM.BOSS_SFX = {
   UI.s_tops = function () {
     const app = this.app, m = (this.topMode = this.topMode || 'l'), moi = Tops.moi, news = Tops.nouvelles().filter((q) => app.connue(q.t)), vus = D.SECRETES.filter((id) => app.connue(id));
     const carte = (id) => {
-      const L = Tops.liste(m, id), un = L[0], r = moi ? L.findIndex((q) => q.j === moi && !q.usine) : -1;
+      const J = Tops.joueurs(m, id), r = moi ? J.findIndex((q) => q.j === moi && !q.usine) : -1;
       return `<button class="glass tcard" data-act="topTable" data-arg="${id}"><img src="${this.tableThumb(id)}" alt="" loading="lazy"><div class="tx"><div class="nm">${nom(id)}</div>
-        <div class="un">${ic('crown')}<b>${un.j}</b><span>${U.fmt(un.s)}</span></div>
-        <div class="toi ${r === 0 ? 'tete' : ''}">${r === 0 ? 'Tu es en tête' : r > 0 ? `Toi : ${eme(r + 1)}, ${U.fmt(L[r].s)}` : `Pour entrer : ${U.fmt(L[N - 1].s)}`}</div></div></button>`;
+        <ol class="pod">${J.slice(0, 3).map((q, i) => marche(q, i + 1)).join('')}${r > 2 ? marche(J[r], r + 1) : ''}</ol>
+        ${r < 0 ? `<div class="toi">Pour entrer : ${U.fmt(Tops.liste(m, id)[N - 1].s)}</div>` : ''}</div></button>`;
     };
     return `<div class="scr tops">
       <h1>${m === 'l' ? 'Partie libre' : 'Top scores'}</h1>
-      <div class="sub">${m === 'l' ? 'Choisis un plateau. Trois billes, sans boutique ni relique : tout le monde joue à égalité.' : `Les ${N} meilleurs scores faits sur chaque plateau pendant une course, avec ta machine améliorée.`}</div>
+      <div class="sub">${m === 'l' ? 'Choisis un plateau. Trois billes, sans boutique ni relique : tout le monde joue à égalité.' : `Les trois premiers joueurs de chaque plateau, en course. Touche un plateau pour voir ses ${N} meilleurs scores.`}</div>
       ${seg(m)}
       ${etat()}
       ${news.map(nouvelle).join('')}
@@ -17901,11 +18688,12 @@ CM.BOSS_SFX = {
   // ------------------------------------------------------------------ comme une machine en attente de joueur : les meilleurs scores défilent, plateau par plateau
   UI.vitrineTops = function (id = 'vitcv') {
     const cv = document.getElementById(id); clearInterval(this.vitT); if (!cv || !CM.Panneau) return;
-    const app = this.app, L = []; for (const t of [...D.ALL_TABLES, ...D.SECRETES]) if (app.connue(t)) for (const m of ['l', 'c']) { const q = Tops.liste(m, t, false)[0]; if (q) L.push({ t, q }); }
-    if (!L.length) for (const t of D.ALL_TABLES) L.push({ t, q: Tops.liste('l', t)[0] });
+    const app = this.app, L = []; for (const t of [...D.ALL_TABLES, ...D.SECRETES]) if (app.connue(t)) for (const m of ['l', 'c']) if (Tops.vrais(m, t).length) L.push({ t, J: Tops.joueurs(m, t) });
+    if (!L.length) for (const t of D.ALL_TABLES) L.push({ t, J: Tops.joueurs('l', t) });
     const p = new CM.Panneau(cv, 19, 'points'); let i = Math.floor(Math.random() * L.length), pas = 0;
-    const page = () => { const { t, q } = L[i % L.length]; p.efface(); if (pas % 2) p.texte(q.j, 2, 3, true).texte(U.fmt(q.s), 126, 7, false, 2); else p.texte('TOP SCORE', 64, 1, false, 1).texte(T[t].name, 64, 11, false, 1); p.rendu(); };
-    page(); this.vitT = setInterval(() => { if (!cv.isConnected) { clearInterval(this.vitT); return; } pas++; if (pas % 2 === 0) i++; page(); }, 1900);
+    // le plateau, le premier en grand, puis le deuxième et le troisième
+    const page = () => { const { t, J } = L[i % L.length], k = pas % 3; p.efface(); if (k === 0) p.texte('TOP SCORE', 64, 1, false, 1).texte(T[t].name, 64, 11, false, 1); else if (k === 1) p.texte(J[0].j, 2, 3, true).texte(U.fmt(J[0].s), 126, 7, false, 2); else for (const n of [1, 2]) p.texte(n + 1 + ' ' + J[n].j, 2, n * 10 - 9).texte(U.fmt(J[n].s), 126, n * 10 - 9, false, 2); p.rendu(); };
+    page(); this.vitT = setInterval(() => { if (!cv.isConnected) { clearInterval(this.vitT); return; } pas++; if (pas % 3 === 0) i++; page(); }, 1900);
   };
 
   // ------------------------------------------------------------------ défi et invitation : la feuille de partage de l'appareil, ou le presse-papiers
@@ -17960,7 +18748,7 @@ CM.BOSS_SFX = {
   UI.majTops = function (e) {
     if (e === 'ok' && (this.cur === 'tops' || this.cur === 'toptable') && !this.sheetEl) { const y = this.scr.scrollTop; this.show(this.cur); this.scr.scrollTop = y; return; }
     if (e === 'ok' && this.cur === 'title' && this.majTitre) this.majTitre();
-    if (e === 'ok' && this.cur === 'intro' && this.app.run) { const cv = this.scr.querySelector('canvas.panneau'); if (cv) this.dessineTop(cv, 'c', this.app.run.tableId); }
+    if (e === 'ok' && this.cur === 'intro' && this.app.run) { const cv = this.scr.querySelector('canvas.panneau'); if (cv) { this.dessineTop(cv, 'c', this.app.run.tableId); const s = cv.parentNode.querySelector('.ensuite'), h = ensuite('c', this.app.run.tableId); if (s) s.outerHTML = h; else if (h) cv.insertAdjacentHTML('afterend', h); } }
     const el = document.getElementById('topEtat'); if (el) { el.className = 'etat ' + e; el.lastElementChild.textContent = this.etatTops(); }
   };
 })();
@@ -18297,7 +19085,7 @@ CM.BOSS_SFX = {
   const CM = globalThis.CM;
   const U = CM.U, D = CM.Data, T = CM.Table, UI = CM.UI, Input = CM.Input, bus = CM.bus;
   const LS = { meta: 'comete.meta.v1', settings: 'comete.settings.v1', run: 'comete.run.v1', build: 'comete.build.v1', upd: 'comete.update.v1' };
-  CM.BUILD = '4bc9e18f7c'; // empreinte de cette version, posée à l'assemblage
+  CM.BUILD = 'b2ad4a9d1e'; // empreinte de cette version, posée à l'assemblage
   const store = {
     get(k, def) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* stockage indisponible */ } },
@@ -18624,8 +19412,8 @@ CM.BOSS_SFX = {
     parPlateau(run, res) { const s = run.sector; return s && s.origine ? [{ id: s.origine, s: s.haut }, { id: run.tableId, s: res.score - s.haut }] : [{ id: run.tableId, s: res.score }]; },
 
     // ---------------------------------------------------------------- course
-    startRun(core, asc) {
-      this.run = CM.Run.create(core, asc);
+    startRun(core, asc, joueur) {
+      this.run = CM.Run.create(core, asc, null, joueur, (this.meta.chez || {})[joueur] ? null : 0); // un héros dont on n'a pas vu l'événement commence près de chez lui
       this.meta.runs = (this.meta.runs || 0) + 1;
       this.saveMeta(); this.markSeen();
       this.run.makeSectorOptions();
@@ -18686,7 +19474,7 @@ CM.BOSS_SFX = {
     regler(g) { const run = this.run; g.echelle = CM.Tops.echelle(run.libre ? 'l' : 'c', run.tableId); g.timeScale = this.settings.relaxed && !run.libre ? 0.85 : 1; }, // partie libre : même vitesse pour tout le monde
     // la partie en cours prend sa place à l'écran
     installer() {
-      const run = this.run, R = this.renderer; this.setTheme(run.theme); R.attach(this.game); R.ballColor = D.CORE[run.core] ? D.CORE[run.core].color : null; R.dim = 0; R.show = null;
+      const run = this.run, R = this.renderer; this.setTheme(run.theme); R.attach(this.game); R.ballColor = run.joueur ? D.JOUEUR[run.joueur].col : D.CORE[run.core] ? D.CORE[run.core].color : null; R.dim = 0; R.show = null;
       UI.showHud(true); UI.buildHud(); UI.placeBanner();
     },
     bossVu(id) { (this.meta.boss = this.meta.boss || {})[id] = 1; this.saveMeta(); }, // le codex montre les boss secrets une fois rencontrés
@@ -18746,7 +19534,6 @@ CM.BOSS_SFX = {
         if (won) {
           const summary = run.endRound(res, game.mods);
           this.meta.best = Math.max(this.meta.best || 0, run.stats.totalScore);
-          if (run.round >= 2 && !this.meta.unlocked.pulsar) { this.meta.unlocked.pulsar = true; this.pendingUnlock = 'Nouveau noyau débloqué : Pulsar'; }
           this.saveMeta();
           if (summary.finalWin) { this.audio.play('victory'); } else if (summary.tresor) setTimeout(() => this.audio.play('tresor'), 500);
           this.save();
@@ -18779,7 +19566,6 @@ CM.BOSS_SFX = {
     nextRound() {
       const run = this.run;
       run.advance();
-      if (run.round >= 3 && !this.meta.unlocked.pulsar) { this.meta.unlocked.pulsar = true; UI.toast('🔓 Nouveau noyau débloqué : Pulsar'); }
       this.meta.reached = Math.max(this.meta.reached || 0, run.round);
       this.saveMeta();
       this.save();
@@ -18793,7 +19579,6 @@ CM.BOSS_SFX = {
       const unlocks = [];
       this.meta.wins = (this.meta.wins || 0) + 1;
       if (run.finSecrete) (this.meta.fins = this.meta.fins || {})[run.finSecrete] = 1;
-      if (!this.meta.unlocked.quasar) { this.meta.unlocked.quasar = true; unlocks.push('Nouveau noyau : Quasar'); }
       if (run.asc >= this.meta.maxAsc && this.meta.maxAsc < 5) { this.meta.maxAsc = run.asc + 1; unlocks.push('Ascension ' + this.meta.maxAsc + ' débloquée'); }
       this.meta.best = Math.max(this.meta.best || 0, run.stats.totalScore);
       this.saveMeta();
@@ -18926,7 +19711,7 @@ CM.BOSS_SFX = {
       const seen = store.get(LS.build, null), u = store.get(LS.upd, null);
       if (seen !== CM.BUILD) {
         store.set(LS.build, CM.BUILD);
-        if (seen || this.meta.runs) setTimeout(() => UI.toast('Mise à jour installée : v' + D.VERSION + (D.QUOI ? ' · ' + D.QUOI : ''), null, 5200), 700);
+        if (seen || this.meta.runs) setTimeout(() => UI.toast('Mise à jour installée : ' + D.ETIQUETTE + (D.QUOI ? ' · ' + D.QUOI : ''), null, 5200), 700);
       }
       if (u && u.resume) {
         store.set(LS.upd, { build: u.build, t: u.t });
@@ -19137,6 +19922,226 @@ CM.BOSS_SFX = {
     const vieux = () => { const z = doc.createElement('textarea'); z.value = txt; z.setAttribute('readonly', ''); z.style.cssText = 'position:fixed;left:0;top:0;opacity:0;font-size:16px'; doc.body.appendChild(z); z.select(); z.setSelectionRange(0, txt.length); let r = false; try { r = doc.execCommand('copy'); } catch (e) { r = false; } z.remove(); UI.toast(r ? ok : 'Copie impossible sur cet appareil', r ? null : 'danger', 3200); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => UI.toast(ok, null, 3200), vieux); else vieux();
   };
+})();
+
+// ===== 12_joueurs.js =====
+/* COMÈTE v5.3 — les héros à l'écran : le choix avant une course, le médaillon en jeu, les événements, les nouveaux venus.
+   Données : 05e_joueurs.js ; règles : 06d_pouvoirs.js et 06e_domicile.js ; effets sur le plateau : 07h_pouvoirs.js. */
+(() => {
+  const CM = globalThis.CM, D = CM.Data, U = CM.U, UI = CM.UI, App = CM.App, bus = CM.bus, ic = CM.icon;
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const url = (id) => CM.Art.url('jo_' + id + '.webp'), ESSAI = (D.ESSAI = 'non' === 'oui'), J0 = D.JOUEURS[0].id;
+  const couleurs = (j) => `--jc:${j.col};--j1:${j.fond[0]};--j2:${j.fond[1]}`;
+  const tete = (j, cls = '') => `<i class="jt ${cls}" style="${couleurs(j)};--im:url('${url(j.id)}')"></i>`;
+  // une case de la planche des événements : trophée, satellite, clé…
+  const piece = (n, cls = '') => `<i class="jp ${cls}" style="background-image:url('${url('fete')}');background-position:${(100 * D.CASE_FETE[n]) / 14}% 0"></i>`;
+  const nomTable = (id) => { const t = CM.Table.TABLES[id]; return t ? t.name : ''; }, fam = (j) => D.FAMILY[j.fam], heros = () => { const r = App.run; return (r && r.joueur && D.JOUEUR[r.joueur]) || null; };
+  UI.teteJoueur = tete;
+
+  // battement de la musique en cours, sur l'horloge du son : les ondes du DJ tombent en rythme
+  CM.battement = () => { const A = App.audio, c = A && A.ctx, m = A && A.mv2 && A.mv2.cur; return c && c.state === 'running' && m && m.m && m.m.bpm ? ((c.currentTime - m.t0) * m.m.bpm) / 60 : null; };
+
+  // ------------------------------------------------------------------ qui est là, et qui arrive
+  App.joueurOuvert = function (id) { const j = D.JOUEUR[id]; return !!j && (!j.cle || !!(this.meta.joueurs || {})[id] || (ESSAI && !!this.settings.essaiTous)); };
+  App.debloque = function (cle, muet) {
+    const M = this.meta, L = D.JOUEURS.filter((j) => j.cle === cle && !(M.joueurs || {})[j.id]); if (!L.length) return;
+    M.joueurs = M.joueurs || {}; for (const j of L) M.joueurs[j.id] = 1; this.saveMeta(); if (muet) return;
+    this.arrivees = (this.arrivees || []).concat(L.map((j) => j.id)); UI.arrivee(L[0]);
+  };
+  const init0 = App.init;
+  App.init = function () {
+    init0.call(this);
+    if (Object.keys(this.meta.tables || {}).some((id) => D.SECRETES.includes(id))) this.debloque('secret', true); // un plateau caché trouvé avant la 5.3 compte
+    bus.on('exploit', (cle) => { if (this.mode === 'play') this.debloque(cle); });
+    bus.on('pouvoir', (quoi, j, o) => { if (this.mode === 'play') UI.surPouvoir(quoi, j, o || {}); });
+    bus.on('fete', (quoi, j, f) => { if (this.mode === 'play') UI.surFete(quoi, j, f); });
+  };
+  const desc0 = App.descente;
+  App.descente = function (id) { const r = desc0.call(this, id); if (this.chute) setTimeout(() => this.debloque('secret'), 4200); return r; }; // une fois la bille arrivée en bas
+
+  // ------------------------------------------------------------------ avant la course : le héros, puis la difficulté
+  const ligne = (ico, titre, txt, cls = '') => `<div class="jo-l ${cls}">${ico}<div><b>${titre}</b><span>${txt}</span></div></div>`;
+  const scene = (ui, j) => {
+    const ok = ui.app.joueurOuvert(j.id), f = fam(j), gagne = ((ui.app.meta.trophees || {})[j.id] || 0) > 0;
+    return `<div class="jo-scene ${ok ? '' : 'ferme'} ${gagne ? 'dore' : ''}" id="joScene" style="${couleurs(j)}"><div class="jo-ray"></div><img class="jo-grand" src="${url(j.id)}" alt="" draggable="false">
+      <div class="jo-dit"><div class="jo-nom">${ok ? esc(j.nom) : '???'}</div>
+        ${ok ? `<div class="jo-pv">${ic(j.ic)}<span>${esc(j.pouvoir)}</span></div><p class="jo-q">${esc(j.quand)}</p><p>${esc(j.dit)}</p><p class="jo-cons">${esc(j.suite)}</p>`
+    : `<div class="jo-pv">${ic('lock')}<span>À débloquer</span></div><p>${esc(j.indice)}</p>`}</div></div>
+      ${ok ? `<div class="jo-plus" id="joPlus" style="${couleurs(j)}">${ligne(`<i class="jo-ic" style="--fc:${f.color}">${ic(f.icon)}</i>`, `Reliques ${esc(f.name)}`, `${esc(j.plus)} par relique. À ${D.SUPER} : ${esc(j.sup)}.`)}${ligne(piece('t_' + j.id, gagne ? '' : 'ombre'), `Chez lui : ${esc(nomTable(j.chez))}`.replace('Chez lui', j.id === 'faucheuse' ? 'Chez elle' : 'Chez lui'), `${esc(j.fete.nom)}, un événement avec un trophée à la clé.`)}</div>` : '<div class="jo-plus" id="joPlus"></div>'}`;
+  };
+  UI.s_newrun = function () {
+    const app = this.app, m = app.meta, sel = this.sel; if (!sel.joueur) sel.joueur = app.settings.joueur || J0; if (!D.JOUEUR[sel.joueur]) sel.joueur = J0;
+    sel.asc = U.clamp(sel.asc, 0, m.maxAsc); const j = D.JOUEUR[sel.joueur], ok = app.joueurOuvert(j.id), S = app.settings;
+    const liste = D.JOUEURS.map((q) => { const o = app.joueurOuvert(q.id); return `<button class="jo-c ${q.id === j.id ? 'sel' : ''} ${o ? '' : 'ferme'} ${(m.trophees || {})[q.id] ? 'dore' : ''}" data-act="joueur" data-arg="${q.id}" style="${couleurs(q)}" aria-label="${o ? esc(q.nom) : 'Héros à débloquer'}">${tete(q)}${o ? '' : ic('lock', 'jo-cad')}</button>`; }).join('');
+    const tog = (k, t, s) => `<div class="glass set"><div><label>${t}</label><div class="ds" style="opacity:.65;font-size:13px">${s}</div></div><button class="tog ${S[k] ? 'on' : ''}" data-act="essai" data-arg="${k}" aria-label="${t}"></button></div>`;
+    return `<div class="scr joueurs"><h1>Qui joue ?</h1><div id="joBloc">${scene(this, j)}</div><div class="jo-liste">${liste}</div>
+      ${m.maxAsc > 0 ? `<div class="ascsel"><button class="btn small" data-act="asc" data-arg="-1" aria-label="Moins difficile">−</button><b>${D.ASCENSION[sel.asc].name}</b><button class="btn small" data-act="asc" data-arg="1" aria-label="Plus difficile">+</button></div><div class="sub" style="opacity:.65;font-size:14px;margin-top:-10px">${esc(D.ASCENSION[sel.asc].desc)}</div>` : ''}
+      <div class="row suite"><button class="btn" data-act="menu">Retour</button><button class="btn primary" id="joGo" data-act="start" ${ok ? '' : 'disabled'}>Lancer la course</button></div>
+      ${ESSAI ? `<div class="jo-essai"><div class="h-label">Réglages d’essai</div>${tog('essaiTous', 'Ouvrir les 6 héros', 'Pour les essayer sans les débloquer.')}${tog('essaiChez', 'Commencer sur son plateau', 'Il est proposé dès la première route, avec son événement.')}${tog('essaiVite', 'Jauge rapide', 'Trois fois moins à faire pour lancer son pouvoir.')}</div>` : ''}
+    </div>`;
+  };
+  // changer de héros ne redessine que la scène : la rangée ne clignote pas
+  UI.choisirJoueur = function (id) {
+    const j = D.JOUEUR[id]; if (!j) return; this.sel.joueur = id; const ok = this.app.joueurOuvert(id), s = document.getElementById('joBloc'), go = document.getElementById('joGo'); if (!s) return this.show('newrun');
+    s.innerHTML = scene(this, j); for (const b of this.scr.querySelectorAll('.jo-c')) b.classList.toggle('sel', b.dataset.arg === id); if (go) go.disabled = !ok; if (ok) this.app.setSetting('joueur', id);
+  };
+  const h0 = UI.handle;
+  UI.handle = function (act, arg, el) {
+    switch (act) {
+      case 'joueur': this.sfx('uiTap'); this.choisirJoueur(arg); return;
+      case 'essai': this.app.setSetting(arg, !this.app.settings[arg]); this.sfx('uiTap'); { const y = this.scr.scrollTop; this.show('newrun'); this.scr.scrollTop = y; } return;
+      case 'start': if (!this.app.joueurOuvert(this.sel.joueur)) { this.sfx('uiError'); return; } this.app.tropheeNeuf = null; this.sfx('uiBuy'); this.app.startRun('comete', this.sel.asc, this.sel.joueur); return;
+      default: return h0.call(this, act, arg, el);
+    }
+  };
+
+  // ------------------------------------------------------------------ le médaillon : rien à toucher, il montre où en est le héros
+  // tablette : dans la marge, à droite. Téléphone tenu droit : dans le coin du lanceur, qui ne sert plus une fois la bille partie.
+  const trait = (N) => (N > 10 || N < 2 ? '' : `${100 / N - 3.4} 3.4`); // un trait par réussite, tant qu'on peut les compter
+  UI.montrePouvoir = function () {
+    const g = this.app.game, J = g && g.joueur; let el = this.pvEl; if (!J) { if (el) el.classList.add('hidden'); return; }
+    if (!el) {
+      el = this.pvEl = document.createElement('div'); el.id = 'pouvoir'; el.innerHTML = '<i class="pv-halo"></i><i class="pv-fond"></i><i class="jt"></i><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="f" cx="50" cy="50" r="45" pathLength="100"/><circle class="j" cx="50" cy="50" r="45" pathLength="100"/></svg><span class="pv-vie"></span><span class="pv-txt"></span>';
+      this.pvJ = el.querySelector('.j'); this.pvF = el.querySelector('.f'); this.pvT = el.querySelector('.pv-txt'); this.pvVie = el.querySelector('.pv-vie'); this.hud.appendChild(el);
+    }
+    el.setAttribute('aria-label', J.nom + ' : ' + J.quand); el.style.cssText += `;--jc:${J.col};--j1:${J.fond[0]};--j2:${J.fond[1]};--im:url('${url(J.id)}')`; el.className = ''; this.pvV = {}; this.placePouvoir(); this.majPouvoir(true);
+  };
+  UI.placePouvoir = function () {
+    const el = this.pvEl, L = this.layout; if (!el || !L) return; const bord = L.W - L.safe.right, md = bord - (L.x + L.tw), coin = md < 76, bas = !L.portrait && L.H < 520;
+    const t = Math.round(coin ? U.clamp(L.tw * 0.15, 50, 72) : U.clamp(md - 26, 58, bas ? 62 : 104)), x = coin ? L.x + L.tw - t - 1 : bord - t - Math.min(L.portrait ? 1e3 : 34, (md - t) / 2), y = coin ? L.y + L.th - t - 3 : L.portrait ? L.y + L.th * 0.66 : bas ? L.H * 0.57 : L.H * 0.52;
+    Object.assign(el.style, { width: t + 'px', height: t + 'px', left: Math.round(x) + 'px', top: Math.round(y) + 'px' }); el.classList.toggle('coin', coin); this.pvC = [x + t / 2, y + t / 2, t];
+  };
+  UI.majPouvoir = function (tout) {
+    const g = this.app.game, el = this.pvEl, V = this.pvV; if (!g || !g.joueur || !el || !V) return; const v = g.pv, J = g.joueur, q = g.jauge, f = g.fete;
+    // ce que montre l'anneau : le temps de l'événement, les tirs du Bandit, le temps du pouvoir, sinon la jauge
+    const coups = v && v.id === 'bandit' && !v.fete, N = f ? f.N : coups ? Math.max(v.coups0 || (v.coups0 = v.coups), v.coups) : v ? 0 : q.N, n = f ? f.n : coups ? v.coups : v ? 0 : g.arme ? q.N : q.n, p = v && !f && !coups ? Math.round(100 * (1 - U.clamp(v.t / v.T, 0, 1))) : -1;
+    const cle = p >= 0 ? 'p' + p : n + '/' + N, e = f || v ? 'actif' : g.arme ? 'pret' : 'vide', dort = g.state === 'serve' && !v, vies = g.vies || 0;
+    if (tout || V.N !== N) { V.N = N; const d = trait(N); this.pvF.style.strokeDasharray = d; }
+    if (tout || V.cle !== cle) { V.cle = cle; const k = p >= 0 ? p : N ? (100 * n) / N : 0, d = p >= 0 ? '' : trait(N); if (d) { let s = ''; for (let i = 0; i < n; i++) s += d + ' '; this.pvJ.style.strokeDasharray = n ? s + '0 200' : '0 200'; } else this.pvJ.style.strokeDasharray = k + ' 200'; }
+    const txt = f ? `${f.n}/${f.N}` : coups ? `${v.coups} tir${v.coups > 1 ? 's' : ''}` : v ? '' : g.arme ? '' : `${q.n}/${q.N}`; if (tout || V.txt !== txt) { V.txt = txt; this.pvT.innerHTML = txt ? (f || coups ? '' : ic(J.icq)) + txt : ''; }
+    if (tout || V.e !== e) { V.e = e; for (const k of ['actif', 'pret', 'vide']) el.classList.toggle(k, k === e); }
+    if (tout || V.dort !== dort) { V.dort = dort; el.classList.toggle('dort', dort); } if (tout || V.sup !== g.sup) { V.sup = g.sup; el.classList.toggle('super', !!g.sup); }
+    if (tout || V.vies !== vies) { V.vies = vies; this.pvVie.innerHTML = vies ? ic('ball') + (vies > 1 ? vies : '') : ''; this.pvVie.classList.toggle('on', vies > 0); }
+  };
+  const build0 = UI.buildHud, place0 = UI.placeHud, upd0 = UI.updateHud, show0 = UI.showHud;
+  UI.buildHud = function () { build0.call(this); this.montrePouvoir(); };
+  UI.placeHud = function () { place0.call(this); this.placePouvoir(); };
+  UI.updateHud = function (dt, force) { upd0.call(this, dt, force); this.majPouvoir(force); };
+  UI.showHud = function (on) { if (!on && this.pvBulle) { this.pvBulle.remove(); this.pvBulle = null; } return show0.call(this, on); };
+  // une bulle à côté du médaillon, les premières fois
+  UI.bullePouvoir = function (txt, ms = 4200) {
+    if (this.pvBulle) this.pvBulle.remove(); const el = this.pvEl; if (!el) return; const b = (this.pvBulle = document.createElement('div')), L = this.layout, x = parseFloat(el.style.left), y = parseFloat(el.style.top); b.className = 'pv-bulle'; b.innerHTML = txt;
+    b.style.right = L.W - x + 12 + 'px'; b.style.top = y + parseFloat(el.style.height) / 2 + 'px'; this.app.el.appendChild(b); setTimeout(() => { if (this.pvBulle === b) this.pvBulle = null; b.classList.add('out'); setTimeout(() => b.remove(), 300); }, ms);
+  };
+  // une étincelle part de ce qu'on vient de toucher et rejoint le médaillon
+  UI.etincelle = function (x, y, col) {
+    const L = this.layout, c = this.pvC; if (!c || !L || (this.etN || 0) > 5) return; const e = document.createElement('i'); e.className = 'pv-et'; e.style.background = `radial-gradient(circle,#fff 18%,${col} 45%,transparent 70%)`; this.app.el.appendChild(e); this.etN = (this.etN || 0) + 1;
+    const x0 = L.x + x * L.s, y0 = L.y + y * L.s, fin = () => { e.remove(); this.etN--; }; if (!e.animate) { fin(); return; } const a = e.animate([{ transform: `translate(${x0}px,${y0}px) scale(.5)`, opacity: 0 }, { transform: `translate(${x0}px,${y0 - 20}px) scale(1.3)`, opacity: 1, offset: 0.2 }, { transform: `translate(${c[0]}px,${c[1]}px) scale(.7)`, opacity: 0.9 }], { duration: 460, easing: 'cubic-bezier(.5,0,.6,1)' }); a.onfinish = fin; a.oncancel = fin;
+  };
+  const pop = (el, k) => { if (el && el.animate) el.animate([{ transform: `scale(${k})` }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,1.5,.4,1)' }); };
+  const DUREE_BULLE = { un: (J, n) => `Encore ${n} ${n > 1 ? J.des : J.un}` };
+  UI.surPouvoir = function (quoi, j, o) {
+    const el = this.pvEl, R = this.app.renderer, m = this.app.meta, g = this.app.game; if (!el || !g) return; this.majPouvoir();
+    if (quoi === 'plus') { if (j.quoi !== 'rebond' || g.jauge.n % 3 === 0 || g.jauge.n >= g.jauge.N) this.etincelle(o.x, o.y, j.col); pop(el, 1.1); const r = g.jauge.N - g.jauge.n; if (r > 0 && r <= (j.quoi === 'rebond' ? 3 : 1) && ((m.pvN || {})[j.id] || 0) < 3 && this.app.settings.hints) this.bullePouvoir(DUREE_BULLE.un(j, r), 1500); }
+    else if (quoi === 'pret') { pop(el, 1.25); if (j.id === 'bandit' && ((m.pvN || {})[j.id] || 0) < 3 && this.app.settings.hints) this.bullePouvoir('Midi sonne : tape quand la ligne est bonne', 3200); }
+    else if (quoi === 'debut') {
+      pop(el, 1.3); R.saut = 1; (m.pvN = m.pvN || {})[j.id] = (m.pvN[j.id] || 0) + 1; this.app.saveMeta(); if (this.pvBulle && j.id !== 'bandit') { this.pvBulle.remove(); this.pvBulle = null; }
+      if (j.id === 'clown') for (const [x, c] of [[120, 'b'], [306, 'gold'], [500, 'a']]) R.fx('burst', x, 210, { color: c }); else if (j.id !== 'bandit') R.flash('a', 0.2); R.shake(j.id === 'faucheuse' ? 7 : 4);
+    } else if (quoi === 'suite' || quoi === 'mille') { pop(el, 1.15); if (quoi === 'mille') { R.saut = 1; R.shake(5); R.fx('burst', o.x, o.y, { color: 'gold' }); } }
+    else if (quoi === 'fin' && j.id !== 'faucheuse') this.app.audio.play('pvFin');
+  };
+  // au premier lancement, ce qu'il y a à faire ; les trois premières manches seulement
+  bus.on('play', () => {
+    const g = App.game, J = g && g.joueur, m = App.meta; if (App.mode !== 'play' || !J || !App.settings.hints || UI.pvDit === g) return; UI.pvDit = g; const n = ((m.pvD = m.pvD || {})[J.id] = (m.pvD[J.id] || 0) + 1); if (n > 3 && !g.chezLui) return; App.saveMeta();
+    setTimeout(() => { if (App.game === g && App.mode === 'play' && !g.fete) UI.bullePouvoir(g.chezLui ? `<b>${esc(J.nom)}</b> est chez ${J.id === 'faucheuse' ? 'elle' : 'lui'} ! ${esc(J.quand)}` : esc(J.quand), 4600); }, g.offert || g.pv ? 6500 : 1200);
+  });
+
+  // ------------------------------------------------------------------ les événements : bandeau, trophée
+  UI.surFete = function (quoi, j) {
+    const R = this.app.renderer, m = this.app.meta; if (quoi === 'debut') { (m.chez = m.chez || {})[j.id] = 1; this.app.saveMeta(); R.saut = 1; if (this.pvBulle) { this.pvBulle.remove(); this.pvBulle = null; } } else if (quoi === 'prise') { pop(this.pvEl, 1.2); R.saut = 1; }
+    else if (quoi === 'gagnee') { (m.trophees = m.trophees || {})[j.id] = (m.trophees[j.id] || 0) + 1; this.app.saveMeta(); this.app.tropheeNeuf = j.id; R.saut = 1; this.trophee(j); }
+  };
+  UI.trophee = function (j) {
+    const L = this.layout, el = document.createElement('div'); el.className = 'jo-tro'; el.style.cssText = `left:${L.x + L.tw / 2}px;top:${L.y + L.th * 0.58}px`; el.innerHTML = `<i class="rayons"></i>${piece('t_' + j.id, 'grand')}`; this.app.el.appendChild(el); setTimeout(() => el.classList.add('out'), 2100); setTimeout(() => el.remove(), 2700);
+  };
+  const strip0 = UI.updateStrip;
+  UI.updateStrip = function (dt, force) {
+    strip0.call(this, dt, force); const g = this.app.game, el = this.stripEl, f = g && g.fete, L = this.lines; if (!el || !L) return; let l = L.h;
+    if (!f) { if (l) { delete L.h; l.el.classList.add('out'); setTimeout(() => l.el.remove(), 240); } return; }
+    if (!l) { const J = g.joueur; l = L.h = { el: document.createElement('div') }; l.el.className = 'sline fete'; l.el.style.cssText = couleurs(J); l.el.innerHTML = `${tete(J, 'mini')}<span class="tx" style="flex:1;opacity:1"><b>${esc(f.d.nom)}</b><span class="pg" style="float:right"></span></span><i class="tb"><i></i></i>`; l.pg = l.el.querySelector('.pg'); l.bar = l.el.lastChild.firstChild; el.prepend(l.el); }
+    const t = `${f.n}/${f.N}`; if (l.t !== t) l.pg.textContent = l.t = t; this.setBar(l.bar, U.clamp(f.t / f.T, 0, 1)); const vite = f.t < 6; if (l.v !== vite) l.el.classList.toggle('vite', (l.v = vite));
+  };
+
+  // ------------------------------------------------------------------ un héros te rejoint
+  UI.arrivee = function (j) {
+    const L = this.layout, el = document.createElement('div'); el.className = 'jo-arrive'; el.style.cssText = couleurs(j) + `;left:${L.x + L.tw / 2}px;top:${L.y + L.th * 0.13}px`; el.innerHTML = `${tete(j)}<div><small>Nouveau héros</small><b>${esc(j.nom)}</b></div>`;
+    this.app.el.appendChild(el); this.app.audio.play('joueurNouveau'); setTimeout(() => el.classList.add('out'), 3600); setTimeout(() => el.remove(), 4100);
+  };
+  const carte = (ui) => {
+    const L = ui.app.arrivees || [], neuf = ui.app.tropheeNeuf; ui.app.arrivees = ui.app.tropheeNeuf = null; let h = L.map((id) => { const j = D.JOUEUR[id]; return `<div class="jo-neuf" style="${couleurs(j)}">${tete(j)}<div><small>Nouveau héros</small><b>${esc(j.nom)}</b><span>${esc(j.pouvoir)}. ${esc(j.quand)}</span></div></div>`; }).join('');
+    const j = heros(); if (j && neuf === j.id) h += `<div class="jo-neuf dore" style="${couleurs(j)}">${piece('t_' + j.id)}<div><small>Trophée</small><b>${esc(j.trophee.nom)}</b><span>${esc(j.trophee.dit)} Jusqu’à la fin de la course.</span></div></div>`; return h;
+  };
+  for (const [s, apres] of [['s_roundend', '</h1>'], ['s_gameover', '</h1>'], ['s_librefin', '</h1>']]) { const f0 = UI[s]; if (f0) UI[s] = function (d) { const h = f0.call(this, d), c = carte(this); return c ? h.replace(apres, apres + c) : h; }; }
+
+  // au bout de la course, c'est lui qu'on fête
+  const vic0 = UI.s_victory;
+  UI.s_victory = function (d) {
+    const h = vic0.call(this, d), r = this.app.run, j = heros(); if (!j || r.finSecrete) return h;
+    return h.replace(/<div style="font-size:72px[^]*?<\/div>/, `<div class="jo-vic" style="${couleurs(j)}"><i class="rayons"></i>${tete(j)}${r.trophee ? piece('t_' + j.id) : ''}</div>`).replace('Le Cœur galactique est conquis.', `${esc(j.nom)} a conquis le Cœur galactique.`);
+  };
+
+  // ------------------------------------------------------------------ route et avant-manche : le héros sait où est sa maison
+  const chezNom = (j) => esc(j.nom.replace(/^L/, 'l')); // « chez le Bandit », « chez l'Astronaute »
+  const ruban = (j, txt) => `<div class="jo-chez" style="${couleurs(j)}">${tete(j)}<div><b>${txt}</b><span>${esc(j.fete.nom)} : gagne ${esc(j.trophee.le)}</span></div>${piece('t_' + j.id)}</div>`;
+  const sector0 = UI.s_sector;
+  UI.s_sector = function () {
+    let h = sector0.call(this), k = -1; const r = this.app.run, j = heros(); if (!j || r.trophee) return h;
+    if ((r.sectorOpts || []).some((o) => o.table === j.chez)) h = h.replace(/Chaque route mène[^<]*/, `L’une des routes mène chez ${chezNom(j)}. Le boss t’attendra sur une autre machine.`);
+    return h.replace(/<button class="sector glass"[^>]*>/g, (m) => { k++; const o = r.sectorOpts[k]; return o && o.table === j.chez ? m.replace('class="sector glass"', 'class="sector glass chez"') + ruban(j, j.id === 'faucheuse' ? 'Elle est chez elle' : 'Il est chez lui') : m; });
+  };
+  const intro0 = UI.s_intro;
+  UI.s_intro = function () {
+    let h = intro0.call(this); const r = this.app.run, j = heros(); if (!j) return h;
+    if (r.herosChez()) h = h.replace(/(able) · Monde \d/, `$1 · Chez ${chezNom(j)}`); // son plateau peut venir d'un autre monde
+    if (r.herosChez() && !r.trophee && !(r.sector && r.sector.id === 'boss')) return h.replace('<div class="ga">', `<div class="ga"><div class="jo-neuf calme chez" style="${couleurs(j)}">${tete(j)}<div><small>${esc(j.mot)}</small><b>${esc(j.fete.nom)}</b><span>${esc(j.quand)} Jauge pleine, l’événement commence : ${esc(j.fete.but.replace(/^./, (c) => c.toLowerCase()))} et gagne ${esc(j.trophee.le)}.</span></div>${piece('t_' + j.id)}</div>`);
+    return h.replace('<div class="dr">', `<div class="dr"><div class="jo-neuf calme mince" style="${couleurs(j)}">${tete(j)}<div><b>${esc(j.pouvoir)}</b><span>${esc(j.quand)}</span></div>${r.trophee ? piece('t_' + j.id) : ''}</div>`);
+  };
+
+  // ------------------------------------------------------------------ boutique : les reliques de sa famille le renforcent, ça se voit sur la carte
+  UI.herosLigne = function (id) {
+    const r = this.app.run, j = heros(), q = D.RELIC[id]; if (!j || !q || q.fam !== j.fam) return ''; const own = r.relics.includes(id), n = r.herosFamille() + (own ? 0 : 1);
+    return `<div class="syn on jo-syn" style="--fc:${j.col}">${tete(j, 'mini')}<span><b>${esc(j.nom)}</b> : ${esc(j.plus)}${n === D.SUPER && !own ? `, et son pouvoir devient <b>SUPER</b> (${esc(j.sup)})` : n < D.SUPER ? ` · ${n}/${D.SUPER} pour le SUPER` : ''}</span></div>`;
+  };
+  const syn0 = UI.synergyLine; if (syn0) UI.synergyLine = function (id) { return this.herosLigne(id) + syn0.call(this, id); };
+  const strip1 = UI.buildStrip;
+  UI.buildStrip = function () {
+    const h = strip1.call(this), r = this.app.run, j = heros(); if (!j) return h; const n = r.herosFamille(), f = fam(j);
+    return h.replace('<div class="mach-r">', `<div class="jo-mach" style="${couleurs(j)}">${tete(j)}<div><b>${esc(j.pouvoir)}${n >= D.SUPER ? ' <em>SUPER</em>' : ''}</b><span>${n >= D.SUPER ? esc(j.sup.replace(/^./, (c) => c.toUpperCase())) : `Reliques ${esc(f.name)} : ${esc(j.plus)}. À ${D.SUPER}, il devient super.`}</span></div><i class="pips" style="--fc:${f.color}">${Array.from({ length: D.SUPER }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</i>${r.trophee ? piece('t_' + j.id) : ''}</div><div class="mach-r">`);
+  };
+
+  // ------------------------------------------------------------------ pause, codex, aide : on retrouve son héros partout
+  const pause0 = UI.s_pause;
+  UI.s_pause = function () {
+    const h = pause0.call(this), r = this.app.run, j = heros(); if (!j) return h;
+    return h.replace('<h2>', `<div class="jo-neuf calme" style="${couleurs(j)}">${tete(j)}<div><small>${esc(j.nom)}</small><b>${esc(j.pouvoir)}</b><span>${esc(j.quand)} ${esc(j.dit)} ${esc(j.suite)}</span></div>${r.trophee ? piece('t_' + j.id) : ''}</div><h2>`);
+  };
+  const codex0 = UI.s_codex;
+  UI.s_codex = function () {
+    const app = this.app, n = D.JOUEURS.filter((j) => app.joueurOuvert(j.id)).length, T = app.meta.trophees || {}, nt = D.JOUEURS.filter((j) => T[j.id]).length;
+    return codex0.call(this).replace('<h2>Tables</h2>', `<h2>Héros — ${n} / ${D.JOUEURS.length}${nt ? ` · trophées ${nt} / ${D.JOUEURS.length}` : ''}</h2><div class="codex">${D.JOUEURS.map((j) => { const o = app.joueurOuvert(j.id); return `<div class="card glass ${o ? '' : 'ferme'}"><div class="top">${tete(j, 'pt')}<div style="flex:1"><div class="nm" style="font-size:15px">${o ? esc(j.nom) : '???'}</div><div class="rr" style="color:${j.col}">${o ? esc(j.pouvoir) : 'À débloquer'}</div></div>${o ? piece('t_' + j.id, T[j.id] ? '' : 'ombre') : ''}</div><div class="ds" style="font-size:13px">${esc(o ? j.quand + ' ' + j.dit : j.indice)}</div>${o ? `<div class="ds" style="font-size:13px;opacity:.75">Chez ${j.id === 'faucheuse' ? 'elle' : 'lui'} : ${esc(nomTable(j.chez))}. Reliques ${esc(fam(j).name)}.</div>` : ''}</div>`; }).join('')}</div><h2>Tables</h2>`);
+  };
+  const help0 = UI.s_help;
+  UI.s_help = function () { return help0.call(this).replace('<div class="help">', `<div class="help"><div class="card glass"><h4>${ic('crosshair', 'pi')} Ton héros et son pouvoir</h4><p>Tu choisis qui joue au début d’une course. Chacun a <b>quelque chose à toucher</b> sur le plateau, qui brille à sa couleur. Assez de réussites, et son pouvoir part <b>tout seul</b>.</p><p>Les reliques de sa <b>famille</b> le renforcent ; trois le rendent <b>super</b>. Et sur <b>son plateau</b>, un événement rien qu’à lui t’attend, avec un trophée à garder jusqu’au bout de la course.</p><p>D’autres héros se débloquent au fil du jeu. En partie libre, personne n’a de pouvoir.</p></div>`); };
+  // en-tête des écrans de course : la tête du héros à côté de la manche
+  const tete0 = UI.runHeader;
+  if (tete0) UI.runHeader = function () { const h = tete0.apply(this, arguments), j = heros(); return j ? h.replace('<div class="topbar">', `<div class="topbar avecj">${tete(j, 'pt')}`) : h; };
+
+  // aperçu privé : jauge rapide, première manche chez lui
+  if (ESSAI) {
+    const R = CM.Run.prototype, c0 = R.makeGameConfig; R.makeGameConfig = function () { const c = c0.call(this); if (App.settings.essaiVite) c.vite = true; return c; };
+    const o0 = R.makeSectorOptions; R.makeSectorOptions = function () { const L = o0.call(this), j = D.JOUEUR[this.joueur]; if (j && App.settings.essaiChez && this.round === 0 && !L.some((o) => o.table === j.chez)) { L[0].table = j.chez; const td = this.tableOf(j.chez); if (td && td.modules && !td.modules.includes(L[0].module)) L[0].module = td.modules[0]; } return L; };
+    const v0 = UI.versionText; UI.versionText = function () { return v0.call(this) + ' · aperçu privé'; };
+  }
 })();
 
 </script>
