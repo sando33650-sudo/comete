@@ -335,15 +335,6 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 .jo-mach .jt{width:42px;height:42px;box-shadow:0 0 0 2px var(--jc)}.jo-mach>div{flex:1;min-width:0}.jo-mach b{display:block;font:800 15px/1.2 var(--f-ui);color:#fff}.jo-mach em{font-style:normal;color:#ffd34a}.jo-mach span{display:block;font:500 12.5px/1.3 var(--f-ui);color:#fff;opacity:.88}.jo-mach .pips i{width:11px;height:11px}.jo-mach .jp{width:38px;height:38px}
 /* bandeau d'événement, et le trophée qui surgit */
 .sline.fete{color:#fff;border-color:var(--jc);background:linear-gradient(100deg,var(--j1),var(--j2))}.sline.fete .tb i{background:#ffd34a}.sline.fete.vite .tb i{background:#ff4d5e}
-.jo-tro{position:absolute;z-index:4;pointer-events:none;width:0;height:0}.jo-tro .jp{position:absolute;left:-95px;top:-95px;width:190px;height:190px;animation:troIn .7s cubic-bezier(.2,1.6,.4,1) both}
-.jo-tro .rayons{position:absolute;left:-190px;top:-190px;width:380px;height:380px;border-radius:50%;background:repeating-conic-gradient(rgba(255,224,122,.55) 0 10deg,transparent 10deg 24deg);-webkit-mask:radial-gradient(circle,#000 20%,transparent 68%);mask:radial-gradient(circle,#000 20%,transparent 68%);animation:joRay 14s linear infinite}
-.jo-tro.out{opacity:0;transform:translateY(-60px);transition:opacity .5s,transform .5s}
-@keyframes troIn{from{opacity:0;transform:scale(.2) rotate(-40deg)}to{opacity:1;transform:none}}
-.jo-arrive{position:absolute;z-index:5;pointer-events:none;display:flex;align-items:center;gap:14px;padding:10px 24px 10px 10px;border-radius:999px;transform:translateX(-50%);background:linear-gradient(100deg,var(--j1),var(--j2));box-shadow:0 0 0 3px var(--jc),0 14px 40px rgba(0,0,0,.55);animation:arrive .6s cubic-bezier(.2,1.4,.4,1) both;white-space:nowrap}
-.jo-arrive .jt{width:84px;height:84px}.jo-arrive small{display:block;font:800 11px/1.2 var(--f-title);letter-spacing:.18em;text-transform:uppercase;color:var(--jc)}.jo-arrive b{font:800 24px/1.1 var(--f-title);color:#fff}
-.jo-arrive.out{animation:arriveOut .45s ease-in both}
-@keyframes arrive{from{opacity:0;transform:translate(-50%,-70px) scale(.8)}to{opacity:1;transform:translateX(-50%)}}
-@keyframes arriveOut{to{opacity:0;transform:translate(-50%,-50px)}}
 /* le médaillon : tête du héros, un trait par réussite ; rien à toucher, il ne gêne donc jamais un pouce */
 #pouvoir{position:absolute;border-radius:50%;pointer-events:none;transition:opacity .25s}
 #pouvoir>i,#pouvoir>svg{position:absolute;inset:0;border-radius:50%}
@@ -360,17 +351,30 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 #pouvoir .pv-vie.on{display:flex}#pouvoir .pv-vie .svgi{width:72%;height:72%}
 #pouvoir.vide .jt{opacity:.82}
 #pouvoir.pret .pv-halo{animation:pvHalo 1.1s ease-in-out infinite}
-#pouvoir.pret .j,#pouvoir.actif .j{stroke:#fff}#pouvoir.actif .pv-halo{opacity:.55}
+#pouvoir.pret .j,#pouvoir.actif .j{stroke:#fff}#pouvoir.actif .pv-halo{opacity:.55}#pouvoir.vite .j{stroke:#ff4d5e}
 #pouvoir.super .pv-fond{box-shadow:0 0 0 2px #ffd34a,0 0 14px #ffd34a}
 #pouvoir.coin .pv-txt{top:auto;bottom:-1px;transform:translateX(-50%);padding:2px 6px;border-radius:99px;background:rgba(8,5,22,.85);font-size:11.5px;text-shadow:none}#pouvoir.coin .pv-txt .svgi{display:none}
 #pouvoir.coin.dort{opacity:.34}
 .pv-et{position:absolute;left:-13px;top:-13px;width:26px;height:26px;z-index:3;pointer-events:none;border-radius:50%}
 @keyframes pvHalo{0%,100%{opacity:.18}50%{opacity:.8}}
-.pv-bulle{position:absolute;z-index:4;pointer-events:none;transform:translateY(-50%);padding:9px 14px;border-radius:14px;background:#fff;color:#1a1030;font:700 14.5px/1.25 var(--f-ui);max-width:46vw;animation:pvB .25s ease-out both;box-shadow:0 8px 24px rgba(0,0,0,.45)}
-.pv-bulle::after{content:"";position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;background:#fff;transform:rotate(45deg);border-radius:3px}
-.pv-bulle.out{opacity:0;transition:opacity .28s}
-@keyframes pvB{from{opacity:0;transform:translate(10px,-50%)}to{opacity:1;transform:translateY(-50%)}}
-@media (max-width:560px){.jo-plus{grid-template-columns:1fr;gap:7px}.jo-l{padding:7px 11px 7px 8px}.jo-l b{font-size:14.5px}.jo-l span{font-size:12.8px}.jo-l .jp,.jo-ic{width:38px;height:38px}.jo-scene{grid-template-columns:minmax(0,38%) minmax(0,1fr);min-height:236px;border-radius:22px}.jo-dit{padding:16px 14px 16px 4px;gap:8px}.scr.joueurs{gap:14px}.jo-arrive .jt{width:58px;height:58px}.jo-arrive b{font-size:18px}.jo-arrive{padding-right:18px;gap:10px}.jo-c.sel .jt{box-shadow:0 0 0 3px var(--jc),0 4px 12px rgba(0,0,0,.45)}}
+/* la parole du héros : dans la marge ou dans la barre du haut, jamais sur la table */
+.jo-parole{position:absolute;z-index:6;pointer-events:none;box-sizing:border-box;display:flex;align-items:center;gap:11px;text-align:left;color:#fff;border-radius:16px;background:linear-gradient(100deg,var(--j1),var(--j2));box-shadow:0 0 0 2px var(--jc),0 8px 22px rgba(0,0,0,.45);animation:parole .22s ease-out both}
+.jo-parole>div{flex:1;min-width:0}
+.jo-parole b{display:block;font:800 18px/1.12 var(--f-title);letter-spacing:.02em}
+.jo-parole span{display:block;margin-top:3px;font:700 14.5px/1.28 var(--f-ui)}
+.jo-parole.out{opacity:0;transition:opacity .24s}
+.jo-parole.p-marge{padding:11px 15px 12px}
+.jo-parole.p-marge .jt{display:none}.jo-parole.p-marge.p-garde .jt{display:block;width:58px;height:58px}
+.jo-parole.p-marge .jp.grand{width:92px;height:92px;margin:-10px 0 -10px -8px}
+.jo-parole.p-marge::after{content:"";position:absolute;left:var(--px,50%);bottom:-8px;width:14px;height:14px;margin-left:-7px;background:var(--j2);border-radius:0 0 4px 0;transform:rotate(45deg);box-shadow:2px 2px 0 var(--jc)}
+.jo-parole.p-marge.p-sous::after{bottom:auto;top:-8px;border-radius:4px 0 0 0;box-shadow:-2px -2px 0 var(--jc)}
+.jo-parole.p-marge.p-etroit{flex-direction:column;align-items:flex-start;gap:6px;padding:9px 11px}.jo-parole.p-etroit b{font-size:15px}.jo-parole.p-etroit span{font-size:13px}.jo-parole.p-marge.p-etroit .jp.grand{width:66px;height:66px;margin:-4px 0}.jo-parole.p-etroit>div{flex:none;width:100%}
+.jo-parole.p-marge.p-low{gap:8px;padding:7px 10px 8px}.jo-parole.p-low b{font-size:14px}.jo-parole.p-low span{margin-top:2px;font-size:12px;line-height:1.24}.jo-parole.p-marge.p-low .jp.grand{width:44px;height:44px;margin:0 0 0 -4px}.jo-parole.p-marge.p-low.p-garde .jt{width:38px;height:38px}
+.jo-parole.p-seul::after{display:none}
+.jo-parole.p-haut{padding:4px 12px 4px 8px;overflow:hidden}
+.jo-parole.p-haut .jt,.jo-parole.p-haut .jp{width:auto;height:min(58px,100%);aspect-ratio:1;flex:none}
+@keyframes parole{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:560px){.jo-plus{grid-template-columns:1fr;gap:7px}.jo-l{padding:7px 11px 7px 8px}.jo-l b{font-size:14.5px}.jo-l span{font-size:12.8px}.jo-l .jp,.jo-ic{width:38px;height:38px}.jo-scene{grid-template-columns:minmax(0,38%) minmax(0,1fr);min-height:236px;border-radius:22px}.jo-dit{padding:16px 14px 16px 4px;gap:8px}.scr.joueurs{gap:14px}.jo-parole.p-haut{gap:8px;padding:3px 9px 3px 6px}.jo-parole.p-haut b{font-size:14.5px}.jo-parole.p-haut span{margin-top:1px;font-size:12.6px;line-height:1.22}.jo-c.sel .jt{box-shadow:0 0 0 3px var(--jc),0 4px 12px rgba(0,0,0,.45)}}
 /* petits téléphones : la rangée des têtes reste au-dessus des boutons */
 @media (orientation:portrait) and (max-height:700px){.jo-dit .jo-cons{display:none}.jo-scene{min-height:200px}.scr.joueurs{gap:11px}}
 @media (orientation:portrait) and (max-height:600px){.jo-plus{display:none}}
@@ -9836,11 +9840,11 @@ CM.BOSS_SFX = {
   };
   // anciennes reliques v1.0 → équivalents v1.1 (reprise des sauvegardes)
   D.RELIC_MIGRATE = { ressort: 'etincelle', lentille: 'lentilleg', chaine: 'maillon', echo: 'viseur', coeur: 'astrolabe' };
-  D.VERSION = '5.3.0';
+  D.VERSION = '5.3.1';
   // le jeu s'appelle une bêta tant que tout n'a pas été essayé, une course complète comprise (décision de Loïc du 30/12/2026) ; ensuite, passer à false
   D.BETA = true;
   D.ETIQUETTE = (D.BETA ? 'bêta ' : 'v') + D.VERSION.replace(/\.0$/, '');
-  D.QUOI = 'choisis ton héros, son pouvoir part tout seul';
+  D.QUOI = 'plus de texte par-dessus la table, et des flippers plus sûrs';
 })();
 
 // ===== 05c_skins.js =====
@@ -13498,7 +13502,7 @@ CM.BOSS_SFX = {
       fin(g, v) { g.lent = 1; g.vise = null; if (g.state === 'bonus' && !v.fete && v.coups > 0 && !v.fini) { g.arme = true; g.jauge.n = g.jauge.N; g.midiReste = v.coups; } }, // la bille est tombée avant : midi attend la suivante
     },
     faucheuse: {
-      plein(g) { const max = g.joueur.vies + (g.sup ? 1 : 0); g.jauge.n = 0; if (g.vies < max) { g.vies++; g.jauge.N += g.joueur.encherit; g.msg('UNE VIE D’AVANCE', { color: 'gold', small: true, sub: 'Ta dernière bille reviendra' }); g.sfx('pvPret'); g.emit('pouvoir', 'pret', g.joueur); } },
+      plein(g) { const max = g.joueur.vies + (g.sup ? 1 : 0); g.jauge.n = 0; if (g.vies < max) { g.vies++; g.jauge.N += g.joueur.encherit; g.msg('UNE VIE D’AVANCE', { heros: 1, color: 'gold', small: true, sub: 'Ta dernière bille reviendra' }); g.sfx('pvPret'); g.emit('pouvoir', 'pret', g.joueur); } },
       // des âmes flottent là où la bille est déjà passée : elles sont donc toutes à portée
       veille(g, dt) {
         const A = g.ames, V = g.visites; if (g.state !== 'play' || g.fete) { if (g.fete) A.length = 0; return; }
@@ -13589,8 +13593,8 @@ CM.BOSS_SFX = {
   G.lancerPouvoir = function (o = {}) {
     const J = this.joueur, F = X[J.id], v = (this.pv = { id: J.id, t: 0, T: o.fete ? 1e9 : (J.duree || 1e9) + (J.plusDuree || 0) * this.nFam, k: 0, ...o }); this.stats.pouvoirs = (this.stats.pouvoirs || 0) + 1; this.arme = false; this.jauge.n = J.id === 'faucheuse' ? this.jauge.n : 0; this.sons = {};
     if (F.debut) F.debut(this, v);
-    // annonce discrète : un grand mot au milieu cacherait la bille
-    if (!o.fete) this.msg((this.sup && J.id !== 'faucheuse' ? 'SUPER ' : '') + J.pouvoir.toUpperCase(), { color: J.id === 'faucheuse' || J.id === 'clown' ? 'gold' : 'a', small: true, sub: J.mul && J.id !== 'bandit' && this.sup ? 'Points ×' + J.supMul : J.annonce });
+    // annoncé à côté du médaillon, jamais sur la table (heros : UI.dire, 12_joueurs.js)
+    if (!o.fete) this.msg((this.sup && J.id !== 'faucheuse' ? 'SUPER ' : '') + J.pouvoir.toUpperCase(), { heros: 1, color: J.id === 'faucheuse' || J.id === 'clown' ? 'gold' : 'a', small: true, sub: J.mul && J.id !== 'bandit' && this.sup ? 'Points ×' + J.supMul : J.annonce });
     this.sfx('pv_' + J.id); this.emit('pouvoir', 'debut', J, v);
   };
   G.finPouvoir = function () { const v = this.pv; if (!v) return; const F = X[v.id]; this.pv = null; if (F.fin) F.fin(this, v); this.w.gMul = 1; this.lent = 1; this.vise = null; this.emit('pouvoir', 'fin', this.joueur, v); };
@@ -13671,7 +13675,7 @@ CM.BOSS_SFX = {
     bandit: {
       debut(g, f) { f.i = -1; f.pause = 0.5; },
       pas(g, f, dt) {
-        let q = f.L.find((z) => !z.pris); if (q) { q.vie -= dt; if (q.vie <= 0) { f.L.splice(f.L.indexOf(q), 1); f.pause = 0.8; f.t = Math.max(0.1, f.t - 2); g.fx('burst', q.x, q.y - 20, { color: 'c' }); g.sfx('pvTir'); g.emit('shake', 6); g.msg('IL A TIRÉ LE PREMIER', { color: 'danger', small: true, sub: '2 secondes perdues' }); } return; }
+        let q = f.L.find((z) => !z.pris); if (q) { q.vie -= dt; if (q.vie <= 0) { f.L.splice(f.L.indexOf(q), 1); f.pause = 0.8; f.t = Math.max(0.1, f.t - 2); g.fx('burst', q.x, q.y - 20, { color: 'c' }); g.sfx('pvTir'); g.emit('shake', 6); g.msg('IL A TIRÉ LE PREMIER', { heros: 1, color: 'danger', small: true, sub: '2 secondes perdues' }); } return; }
         f.pause -= dt; if (f.pause > 0) return; const P = LIEUX.western, L = P.map((p, i) => i).filter((i) => i !== f.i && loin(g, P[i][0], P[i][1], 90)); if (!L.length) return; f.i = U.pick(L, g.rng); q = { r: 32, x: P[f.i][0], y: P[f.i][1], k: 0, vie: 6.5, V: 6.5 }; f.L.push(q); g.sfx('rival');
       },
     },
@@ -13699,7 +13703,7 @@ CM.BOSS_SFX = {
   G.lancerFete = function () {
     const J = this.joueur, d = J.fete, f = (this.fete = { id: J.id, d, t: d.T + 1.2, T: d.T, n: 0, N: d.n, L: [], temps: 0 }); F[J.id].debut(this, f); this.stats.fetes = (this.stats.fetes || 0) + 1;
     if (J.id !== 'faucheuse') this.lancerPouvoir({ fete: true });
-    this.msg(d.nom.toUpperCase(), { color: 'gold', big: true, sub: d.but }); this.sfx('fete'); this.emit('fete', 'debut', J, f); this.emit('lightshow', 'jackpot', 1.8); this.emit('flash', 'gold', 0.35);
+    this.msg(d.nom.toUpperCase(), { heros: 1, color: 'gold', big: true, sub: d.but }); this.sfx('fete'); this.emit('fete', 'debut', J, f); this.emit('lightshow', 'jackpot', 1.8); this.emit('flash', 'gold', 0.35);
   };
   G.majFete = function (dt) {
     const f = this.fete; if (this.state === 'bonus' || this.state === 'over' || this.tilted) { this.finFete(false); return; }
@@ -13712,10 +13716,10 @@ CM.BOSS_SFX = {
   };
   G.finFete = function (ok, muet) {
     const f = this.fete, J = this.joueur; if (!f) return; this.fete = null; if (this.pv && this.pv.fete) this.finPouvoir(); if (this.state === 'play') this.mbSave = Math.max(this.mbSave, 2.5);
-    if (!ok) { if (!muet && !this.tilted && this.state === 'play') { this.msg(f.d.nom.toUpperCase(), { color: 'danger', small: true, sub: `Manqué : ${f.n} sur ${f.N}. Remplis sa jauge pour réessayer.` }); this.sfx('missionFail'); } this.emit('fete', 'ratee', J, f); return; }
+    if (!ok) { if (!muet && !this.tilted && this.state === 'play') { this.msg(f.d.nom.toUpperCase(), { heros: 1, color: 'danger', small: true, ms: 3600, sub: `Manqué : ${f.n} sur ${f.N}. Remplis sa jauge pour réessayer.` }); this.sfx('missionFail'); } this.emit('fete', 'ratee', J, f); return; }
     this.trophee = true; this.chezLui = false; this.jauge.N = D.seuil(J, this.E.id, this.nFam, false, this.cfg.vite); const v = D.roundScore(this.target * 0.25); this.score += v; this.stats.trophee = J.id;
     if (J.id === 'faucheuse') this.vies = Math.max(1, this.vies);
-    this.msg('TROPHÉE : ' + J.trophee.nom.toUpperCase(), { color: 'gold', big: true, sub: J.trophee.dit }); this.popup(T.CX, 560, '+' + U.fmtShort(v), 'gold'); this.sfx('trophee'); this.emit('flash', 'gold', 0.7); this.emit('shake', 10); this.emit('lightshow', 'jackpot', 2.6); for (const x of [150, 306, 460]) this.fx('burst', x, 520, { color: 'gold' });
+    this.msg('TROPHÉE : ' + J.trophee.nom.toUpperCase(), { heros: 1, color: 'gold', big: true, sub: J.trophee.dit }); this.popup(T.CX, 560, '+' + U.fmtShort(v), 'gold'); this.sfx('trophee'); this.emit('flash', 'gold', 0.7); this.emit('shake', 10); this.emit('lightshow', 'jackpot', 2.6); for (const x of [150, 306, 460]) this.fx('burst', x, 520, { color: 'gold' });
     this.emit('fete', 'gagnee', J, f); this.checkTarget();
   };
 })();
@@ -18864,6 +18868,9 @@ CM.BOSS_SFX = {
   const IOS = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
 
   const MINI = 0.045; // un battement complet prend 35 ms
+  const RELANCE = 0.034; // le flipper retombe ce temps-là avant de rebattre
+  // la main qui tient la tablette déborde parfois sur l'écran : tout au bord, ou une trace bien plus large qu'un bout de doigt
+  const BORD = 12, PAUME = 46;
 
   const Input = (CM.Input = {
     ptrs: new Map(),
@@ -18871,8 +18878,10 @@ CM.BOSS_SFX = {
     charging: false, chargeT: 0,
     tient: { L: null, R: null }, // temps qu'il reste à tenir le flipper levé après une tape très brève
     mis: { L: false, R: false }, // ce que le pouce a demandé en dernier
-    morts: new Set(), // doigts fantômes déjà écartés
+    repos: { L: 0, R: 0 }, // temps qu'il reste au flipper à retomber avant de rebattre
+    morts: new Set(), // doigts déjà posés quand tout a été relâché (pause, appli quittée) : muets tant qu'ils ne bougent pas
     bilan: { n: 0, r: 0, t: 0 }, // appuis, appuis rattrapés, appuis arrivés en retard (montrés dans les réglages)
+    journal: [], // ce qui s'est passé sous les pouces, les 45 dernières secondes (diagnostic : UI.s_flippers)
 
     init(app) {
       this.app = app;
@@ -18919,7 +18928,7 @@ CM.BOSS_SFX = {
       for (const L of debut ? [e.changedTouches, e.touches] : [e.touches]) for (const t of L) {
         const id = 't' + t.identifier; poses.add(id);
         if (this.morts.has(id)) { if (e.type !== 'touchmove' || ![...e.changedTouches].some((q) => q.identifier === t.identifier)) continue; this.morts.delete(id); }
-        if (!this.ptrs.has(id)) { const c = t.target || document.elementFromPoint(t.clientX, t.clientY); if (!this.libre(c)) continue; this.pose(id, t.clientX, t.clientY, e); }
+        if (!this.ptrs.has(id)) { const c = t.target || document.elementFromPoint(t.clientX, t.clientY); if (!this.libre(c)) { if (debut && this.active()) this.note('bouton', t.clientX < window.innerWidth / 2 ? 'L' : 'R'); continue; } this.pose(id, t.clientX, t.clientY, e, Math.max(t.radiusX || 0, t.radiusY || 0)); }
         const p = this.ptrs.get(id); if (p.liste) continue;
         p.liste = true; if (!debut) this.bilan.r++; // appui rattrapé : aucun « touchstart » ne l'avait annoncé
         // si l'élément touché disparaît de la page, la fin du toucher n'arrive plus qu'à lui : on l'écoute aussi
@@ -18929,6 +18938,7 @@ CM.BOSS_SFX = {
       if (e.type === 'touchmove') for (const t of e.changedTouches) this.glisse('t' + t.identifier, t.clientX, t.clientY);
       // un doigt absent de la liste est levé, même si sa fin n'a pas été signalée ; annoncé à l'instant et pas encore listé, il attend le prochain événement
       for (const p of [...this.ptrs.values()]) if (p.id[0] === 't' && !poses.has(p.id) && (p.liste || (!e.touches.length && now - p.t0 > 60) || now - p.t0 > 1500)) this.leve(p.id);
+      if (e.type === 'touchcancel') for (const t of e.changedTouches) this.note('repris', t.clientX < window.innerWidth / 2 ? 'L' : 'R');
       if (e.cancelable && this.libre(e.target)) e.preventDefault(); // ni zoom, ni double-tape, ni loupe : ces gestes d'iPadOS avalaient des touchers
       this.sync();
     },
@@ -18936,20 +18946,28 @@ CM.BOSS_SFX = {
       const id = 't' + e.pointerId; if (this.ptrs.has(id) || !this.libre(e.target)) return;
       this.pose(id, e.clientX, e.clientY, e); this.sync();
     },
-    pose(id, x, y, e) {
+    // Chaque nouvel appui fait battre son flipper, toujours, quoi qu'il reste sur l'écran de ce côté : une paume qui traîne ou un doigt que l'appareil
+    // croit encore posé le gardaient levé, et le pouce tapait dans le vide (retour de Loïc du 30/12/2026). Le dernier doigt posé commande ; les autres dorment.
+    pose(id, x, y, e, large = 0) {
       this.app.audio.unlock();
-      const now = (this.tapT = performance.now()), side = x < window.innerWidth / 2 ? 'L' : 'R', late = e && e.timeStamp > 0 ? now - e.timeStamp : 0;
+      const now = (this.tapT = performance.now()), W = window.innerWidth, side = x < W / 2 ? 'L' : 'R', late = e && e.timeStamp > 0 ? now - e.timeStamp : 0;
+      const autres = [...this.ptrs.values()].filter((q) => q.side === side && q.mode === 'flip' && !q.dort && q.id !== id), P = { id, side, x0: x, y0: y, t0: now, vu: now, mode: 'flip', nudged: false };
+      // un flipper tenu ne se relâche pas parce que la main touche le bord
+      if (autres.some((q) => now - q.vu < 1500) && (Math.min(x, W - x) < BORD || large > PAUME)) { P.dort = true; this.ptrs.set(id, P); this.note('paume', side); return; }
+      // le même doigt, annoncé deux fois sous deux numéros
+      const jumeau = autres.find((q) => now - q.t0 < 60 && Math.hypot(q.x0 - x, q.y0 - y) < 14); if (jumeau) { jumeau.dort = true; this.ptrs.set(id, P); return; }
+      const g = this.app.game; if (g && (g.tilted || g.state === 'bonus')) this.note(g.tilted ? 'tilt' : 'bonus', side);
       this.bilan.n++; if (late > 150 && late < 5000) this.bilan.t++;
+      this.note(late > 120 && late < 5000 ? 'tard' : 'appui', side, Math.round(late), Math.round(Math.min(x, W - x)), Math.round(window.innerHeight - y));
       this.tient[side] = { t: MINI, neuf: true };
-      // un doigt fantôme (resté dans la liste alors qu'il est levé, muet depuis 1,5 s) ne bloque pas son flipper : le nouvel appui le remplace
-      for (const q of [...this.ptrs.values()]) if (q.side === side && q.mode === 'flip' && now - q.vu > 1500 && q.id !== id) { this.ptrs.delete(q.id); this.morts.add(q.id); this.rebat(side); }
-      this.ptrs.set(id, { id, side, x0: x, y0: y, t0: now, vu: now, mode: 'flip', nudged: false });
+      if (autres.length) { for (const q of autres) q.dort = true; this.tient[side].t += RELANCE; this.rebat(side); this.note('relais', side); }
+      this.ptrs.set(id, P);
       this.app.onFirstTouch();
     },
     glisse(id, x, y) {
       const p = this.ptrs.get(id);
       if (!p || !this.active()) return;
-      p.vu = performance.now();
+      p.vu = performance.now(); if (p.dort) return;
       const g = this.app.game, dy = y - p.y0, dx = x - p.x0;
       // la tirette ne prend le doigt que quand la bille attend au lanceur ; pendant le jeu, un pouce qui glisse garde son flipper
       if (p.mode === 'flip' && dy > 14 && g.state === 'serve' && g.ballInShooter()) {
@@ -18972,9 +18990,9 @@ CM.BOSS_SFX = {
       return true;
     },
     voulu() {
-      const v = { L: this.keys.L || !!this.tient.L, R: this.keys.R || !!this.tient.R }, z = this.repos;
-      for (const p of this.ptrs.values()) if (p.mode === 'flip') v[p.side] = true;
-      if (z) v[z.side] = false; // flipper qu'on fait rebattre : il attend deux images avant de remonter
+      const v = { L: this.keys.L || !!this.tient.L, R: this.keys.R || !!this.tient.R };
+      for (const p of this.ptrs.values()) if (p.mode === 'flip' && !p.dort) v[p.side] = true;
+      for (const c of ['L', 'R']) if (this.repos[c] > 0) v[c] = false;
       return v;
     },
     sync() {
@@ -18988,15 +19006,30 @@ CM.BOSS_SFX = {
       const v = this.voulu(); for (const c of ['L', 'R']) if (v[c] !== this.mis[c] || (v[c] && !g.mainFlipper(g.inverse ? (c === 'L' ? 'R' : 'L') : c).pressed)) { this.mis[c] = v[c]; g.setFlipper(c, v[c]); }
     },
     // le flipper retombe un instant, puis l'appui en cours le relève
-    rebat(side) { const g = this.app.game; if (g) g.setFlipper(side, false); this.repos = { side, n: 2 }; },
+    rebat(side) { const g = this.app.game; if (g) g.setFlipper(side, false); this.repos[side] = RELANCE; },
+    note(quoi, side, n, bord, bas) { const J = this.journal, t = performance.now(); J.push({ t, quoi, side, n, bord, bas }); while (J.length > 400 || (J.length && t - J[0].t > 45000)) J.shift(); },
     // compte gardé d'une partie à l'autre
     garde() { const m = this.app.meta, a = m.appuis || (m.appuis = { n: 0, r: 0, t: 0 }), b = this.bilan; if (!b.n) return; for (const k of ['n', 'r', 't']) { a[k] += b[k]; b[k] = 0; } this.app.saveMeta(); },
     ligne() {
       this.garde(); const a = this.app.meta.appuis, f = (n) => U.fmt(n), s = (n, u, p) => (n > 1 ? p : u); if (!this.tactile || !a) return '';
       return `<div class="glass set"><div><label>Flippers</label><div class="ds" style="opacity:.65;font-size:13px">${f(a.n)} ${s(a.n, 'appui', 'appuis')}, ${a.r ? `dont ${f(a.r)} que l’appareil avait ${s(a.r, 'oublié', 'oubliés')} d’annoncer et que le jeu a ${s(a.r, 'rattrapé', 'rattrapés')}` : 'aucun d’oublié par l’appareil'}.${a.t ? ` ${f(a.t)} ${s(a.t, 'arrivé', 'arrivés')} en retard : garde les pouces un peu plus loin du bord de l’écran.` : ''}</div></div></div>`;
     },
+    // ce que le jeu a vu sous les pouces juste avant la pause, en clair, et le détail à copier
+    diagnostic() {
+      const J = this.journal, L = [], de = (...q) => J.filter((e) => q.includes(e.quoi)), s = (n, u, p) => `${n} ${n > 1 ? p : u}`, sec = (ms) => String(Math.round(ms / 100) / 10).replace('.', ',') + ' s';
+      const ou = (E) => { const g = E.some((e) => e.side === 'L'), d = E.some((e) => e.side === 'R'); return g && d ? 'des deux côtés' : g ? 'à gauche' : 'à droite'; }, n = de('appui', 'tard').length;
+      let E = de('tilt'); if (E.length) L.push(['TILT', 'La table a été trop secouée : les flippers sont coupés jusqu’à la bille suivante. C’est la règle, pas un défaut. Tu peux rendre les secousses moins sensibles dans Réglages.']);
+      E = de('tard'); if (E.length) { const b = Math.min(...E.map((e) => e.bord), ...E.map((e) => e.bas)); L.push(['Appuis retenus par l’appareil', `${s(E.length, 'appui est arrivé', 'appuis sont arrivés')} en retard ${ou(E)}, jusqu’à ${sec(Math.max(...E.map((e) => e.n)))}. ${b < 40 ? 'Ton pouce était tout au bord de l’écran : l’appareil y retient les appuis, au cas où ce serait un de ses gestes. ' : ''}Garde les pouces un peu plus loin du bord.`]); }
+      E = de('repris'); if (E.length) L.push(['Appuis repris par l’appareil', `${s(E.length, 'fois', 'fois')}, l’appareil a cru à un de ses gestes et a interrompu ton appui ${ou(E)}. ${IOS ? 'Sur iPad, ces gestes se coupent dans Réglages → Multitâche et gestes.' : ''}`]);
+      E = de('paume', 'relais'); if (E.length) L.push(['Ta main touchait l’écran', `Un autre contact traînait ${ou(E)}. Le jeu ne s’y laisse plus prendre : chaque appui fait battre le flipper.`]);
+      E = de('cale'); if (E.length) L.push(['Le jeu a calé', `${s(E.length, 'fois', 'fois')}, ${sec(Math.max(...E.map((e) => e.n)))} au plus. Tes appuis ont attendu pendant ce temps.`]);
+      E = de('bouton'); if (E.length) L.push(['Appuis sur un bouton', `${s(E.length, 'appui est tombé', 'appuis sont tombés')} sur un bouton de l’écran ${ou(E)}, pas sur la table.`]);
+      const t1 = J.length ? J[J.length - 1].t : 0, detail = `Comète ${CM.Data.ETIQUETTE} · ${window.innerWidth}×${window.innerHeight} · ${IOS ? 'iPad ou iPhone' : 'autre'} · ${n} appuis\n` + J.slice(-70).map((e) => `${((e.t - t1) / 1000).toFixed(2)} ${e.quoi} ${e.side === 'L' ? 'G' : e.side === 'R' ? 'D' : '-'}${e.n != null ? ' ' + e.n + 'ms' : ''}${e.bord != null ? ' bord' + e.bord + ' bas' + e.bas : ''}`).join('\n');
+      return { n, L, detail };
+    },
     releaseAll() {
-      this.ptrs.clear(); this.tient = { L: null, R: null }; this.mis = { L: false, R: false };
+      for (const p of this.ptrs.values()) if (p.liste) this.morts.add(p.id);
+      this.ptrs.clear(); this.tient = { L: null, R: null }; this.mis = { L: false, R: false }; this.repos.L = this.repos.R = 0;
       this.keys.L = this.keys.R = false;
       this.charging = false;
       const g = this.app.game;
@@ -19067,7 +19100,8 @@ CM.BOSS_SFX = {
       if (m > base * 1.6 || !this.active()) va(); else setTimeout(() => { if ((this.tapT || -999) < now - 30) va(); }, 45);
     },
     frame(dt) {
-      if (this.repos && --this.repos.n <= 0) this.repos = null;
+      if (dt > 0.11 && this.active()) this.note('cale', null, Math.round(dt * 1000));
+      for (const c of ['L', 'R']) if (this.repos[c] > 0) this.repos[c] -= dt;
       // une tape plus brève qu'une image, ou reçue en retard après un à-coup, donne quand même un vrai battement
       for (const c of ['L', 'R']) { const q = this.tient[c]; if (!q) continue; if (q.neuf) q.neuf = false; else if ((q.t -= dt) <= 0) this.tient[c] = null; }
       this.maintient();
@@ -19085,7 +19119,7 @@ CM.BOSS_SFX = {
   const CM = globalThis.CM;
   const U = CM.U, D = CM.Data, T = CM.Table, UI = CM.UI, Input = CM.Input, bus = CM.bus;
   const LS = { meta: 'comete.meta.v1', settings: 'comete.settings.v1', run: 'comete.run.v1', build: 'comete.build.v1', upd: 'comete.update.v1' };
-  CM.BUILD = 'b2ad4a9d1e'; // empreinte de cette version, posée à l'assemblage
+  CM.BUILD = 'a7e6e04529'; // empreinte de cette version, posée à l'assemblage
   const store = {
     get(k, def) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* stockage indisponible */ } },
@@ -19897,6 +19931,15 @@ CM.BOSS_SFX = {
   const pause0 = UI.s_pause;
   UI.s_pause = function () { const h = pause0.call(this); return E.peut() ? h.replace('data-act="help">Aide</button>', `data-act="help">Aide</button><button class="btn small ecr ${E.actif() ? 'on' : ''}" data-act="ecran" aria-label="Plein écran">${ic('plein')}</button>`) : h; };
 
+  // « un flipper a bloqué ? » : ce que le jeu a vu sous les pouces dans les secondes d'avant la pause (09_input.js)
+  const pause1 = UI.s_pause;
+  UI.s_pause = function () { const g = this.app.game; return g && g.state !== 'over' && CM.Input.tactile ? pause1.call(this).replace(/(<button class="btn danger small" data-act="abandon">)/, '<button class="btn small" data-act="flippers">Un flipper a bloqué ?</button>$1') : pause1.call(this); };
+  UI.s_flippers = function () {
+    const q = CM.Input.diagnostic();
+    return `<div class="scr" style="max-width:640px"><h1>Un flipper a bloqué ?</h1><div class="sub">${q.n ? `Dans les secondes d’avant la pause, le jeu a reçu ${q.n} appui${q.n > 1 ? 's' : ''}.` : 'Aucun appui reçu juste avant la pause.'}</div>
+      ${q.L.map(([t, d]) => `<div class="glass card" style="gap:6px;padding:14px 18px;text-align:left"><div class="nm" style="font-size:17px">${t}</div><div class="ds" style="font-size:15px">${d}</div></div>`).join('') || `<div class="glass card" style="gap:6px;padding:14px 18px;text-align:left"><div class="nm" style="font-size:17px">Rien d’anormal de vu</div><div class="ds" style="font-size:15px">Chaque appui reçu a fait battre son flipper. S’il est resté muet, c’est que l’appareil n’a pas transmis l’appui.</div></div>`}
+      <div class="row"><button class="btn small" data-act="flipCopie">Copier le détail</button><button class="btn primary" data-act="back">Retour</button></div></div>`;
+  };
   const colle = (ui, txt) => { const o = G.ouvre(txt); if (o) { ui.sfx('uiOpen'); ui.show('reprise', { o }); ui.bag = o; return true; } const m = doc.getElementById('bagMsg'); if (m) m.textContent = txt ? 'Ce n’est pas une progression de Comète, ou elle est incomplète.' : 'Rien à coller : copie d’abord ta progression.'; return false; };
   const h0 = UI.handle;
   UI.handle = function (act, arg, el) {
@@ -19904,9 +19947,11 @@ CM.BOSS_SFX = {
       case 'ecran': if (E.peut()) { this.sfx('uiTap'); E.bascule(); } else { this.sfx('uiOpen'); this.retour = this.back; this.back = this.cur; this.show('installer'); } return;
       case 'ecranInstalle': this.sfx('uiTap'); E.installer(); return;
       case 'ecranLien': this.sfx('uiTap'); copier(D.LIEN, 'Adresse copiée : colle-la dans ' + (IOS ? 'Safari' : 'ton navigateur')); return;
+      case 'flippers': this.sfx('uiOpen'); this.show('flippers'); return;
+      case 'flipCopie': this.sfx('uiTap'); copier(CM.Input.diagnostic().detail, 'Détail copié : colle-le où tu veux'); return;
       case 'bagCopie': this.sfx('uiTap'); copier(G.copie(), 'Progression copiée'); return;
       case 'bagVoir': this.sfx('uiOpen'); this.bag = null; this.retour = this.back; this.back = this.cur; this.show('reprise'); return;
-      case 'back': if (this.cur === 'installer' || this.cur === 'reprise') { const v = this.back || 'title'; this.back = this.retour || null; this.sfx('uiTap'); this.show(v); return; } return h0.call(this, act, arg, el);
+      case 'back': if (this.cur === 'flippers') { this.sfx('uiTap'); this.show('pause'); return; } if (this.cur === 'installer' || this.cur === 'reprise') { const v = this.back || 'title'; this.back = this.retour || null; this.sfx('uiTap'); this.show(v); return; } return h0.call(this, act, arg, el);
       case 'bagColle': {
         this.sfx('uiTap'); const z = doc.getElementById('bagTxt'), v = z ? z.value.trim() : ''; if (v) { colle(this, v); return; }
         const p = navigator.clipboard && navigator.clipboard.readText ? navigator.clipboard.readText() : Promise.reject(new Error('sans presse-papiers'));
@@ -20013,70 +20058,88 @@ CM.BOSS_SFX = {
   };
   UI.majPouvoir = function (tout) {
     const g = this.app.game, el = this.pvEl, V = this.pvV; if (!g || !g.joueur || !el || !V) return; const v = g.pv, J = g.joueur, q = g.jauge, f = g.fete;
-    // ce que montre l'anneau : le temps de l'événement, les tirs du Bandit, le temps du pouvoir, sinon la jauge
-    const coups = v && v.id === 'bandit' && !v.fete, N = f ? f.N : coups ? Math.max(v.coups0 || (v.coups0 = v.coups), v.coups) : v ? 0 : q.N, n = f ? f.n : coups ? v.coups : v ? 0 : g.arme ? q.N : q.n, p = v && !f && !coups ? Math.round(100 * (1 - U.clamp(v.t / v.T, 0, 1))) : -1;
+    // ce que montre l'anneau : le temps qui reste (événement ou pouvoir), les tirs du Bandit, sinon la jauge
+    const coups = v && v.id === 'bandit' && !v.fete, N = f ? 0 : coups ? Math.max(v.coups0 || (v.coups0 = v.coups), v.coups) : v ? 0 : q.N, n = f ? 0 : coups ? v.coups : v ? 0 : g.arme ? q.N : q.n, p = f ? Math.round(100 * U.clamp(f.t / f.T, 0, 1)) : v && !coups ? Math.round(100 * (1 - U.clamp(v.t / v.T, 0, 1))) : -1;
     const cle = p >= 0 ? 'p' + p : n + '/' + N, e = f || v ? 'actif' : g.arme ? 'pret' : 'vide', dort = g.state === 'serve' && !v, vies = g.vies || 0;
     if (tout || V.N !== N) { V.N = N; const d = trait(N); this.pvF.style.strokeDasharray = d; }
     if (tout || V.cle !== cle) { V.cle = cle; const k = p >= 0 ? p : N ? (100 * n) / N : 0, d = p >= 0 ? '' : trait(N); if (d) { let s = ''; for (let i = 0; i < n; i++) s += d + ' '; this.pvJ.style.strokeDasharray = n ? s + '0 200' : '0 200'; } else this.pvJ.style.strokeDasharray = k + ' 200'; }
     const txt = f ? `${f.n}/${f.N}` : coups ? `${v.coups} tir${v.coups > 1 ? 's' : ''}` : v ? '' : g.arme ? '' : `${q.n}/${q.N}`; if (tout || V.txt !== txt) { V.txt = txt; this.pvT.innerHTML = txt ? (f || coups ? '' : ic(J.icq)) + txt : ''; }
     if (tout || V.e !== e) { V.e = e; for (const k of ['actif', 'pret', 'vide']) el.classList.toggle(k, k === e); }
+    const vite = !!f && f.t < 6; if (tout || V.vite !== vite) { V.vite = vite; el.classList.toggle('vite', vite); }
     if (tout || V.dort !== dort) { V.dort = dort; el.classList.toggle('dort', dort); } if (tout || V.sup !== g.sup) { V.sup = g.sup; el.classList.toggle('super', !!g.sup); }
     if (tout || V.vies !== vies) { V.vies = vies; this.pvVie.innerHTML = vies ? ic('ball') + (vies > 1 ? vies : '') : ''; this.pvVie.classList.toggle('on', vies > 0); }
   };
   const build0 = UI.buildHud, place0 = UI.placeHud, upd0 = UI.updateHud, show0 = UI.showHud;
   UI.buildHud = function () { build0.call(this); this.montrePouvoir(); };
-  UI.placeHud = function () { place0.call(this); this.placePouvoir(); };
+  UI.placeHud = function () { place0.call(this); this.placePouvoir(); this.placeParole(); };
   UI.updateHud = function (dt, force) { upd0.call(this, dt, force); this.majPouvoir(force); };
-  UI.showHud = function (on) { if (!on && this.pvBulle) { this.pvBulle.remove(); this.pvBulle = null; } return show0.call(this, on); };
-  // une bulle à côté du médaillon, les premières fois
-  UI.bullePouvoir = function (txt, ms = 4200) {
-    if (this.pvBulle) this.pvBulle.remove(); const el = this.pvEl; if (!el) return; const b = (this.pvBulle = document.createElement('div')), L = this.layout, x = parseFloat(el.style.left), y = parseFloat(el.style.top); b.className = 'pv-bulle'; b.innerHTML = txt;
-    b.style.right = L.W - x + 12 + 'px'; b.style.top = y + parseFloat(el.style.height) / 2 + 'px'; this.app.el.appendChild(b); setTimeout(() => { if (this.pvBulle === b) this.pvBulle = null; b.classList.add('out'); setTimeout(() => b.remove(), 300); }, ms);
+  UI.showHud = function (on) { if (!on) { this.paroles = []; this.tais(true); } return show0.call(this, on); };
+  // ------------------------------------------------------------------ la parole du héros
+  // Il ne parle que depuis sa place : la marge, à côté de son médaillon ; l'écran tenu droit n'a pas de marge, alors la barre du haut. Jamais sur la
+  // table : ses bulles y cachaient la bille (retour de Loïc du 30/12/2026 ; contrôlé par test/paroles.py). Une phrase à la fois : la nouvelle chasse
+  // l'ancienne, sauf un trophée ou un nouveau héros, qui a le temps d'être lu.
+  UI.dire = function (o) {
+    const p = this.parole, j = o.j || heros(), L = this.layout; if (!j || !L || !this.hudL) return; const pri = o.pri || 0;
+    if (p) { if (p.pri === 3 && pri === 3) { (this.paroles = this.paroles || []).push(o); return; } if (p.pri > pri) return; this.tais(true); }
+    const el = document.createElement('div'); el.innerHTML = `${o.img || tete(j)}<div>${o.titre ? `<b>${esc(o.titre)}</b>` : ''}${o.txt ? `<span>${esc(o.txt)}</span>` : ''}</div>`; el.className = 'jo-parole' + (o.img || o.j ? ' p-garde' : ''); el.style.cssText = couleurs(j);
+    this.app.el.appendChild(el); this.parole = { el, pri, t: setTimeout(() => this.tais(), o.ms || 2200) }; this.placeParole();
   };
+  UI.tais = function (net) {
+    const p = this.parole; if (!p) return; clearTimeout(p.t); this.parole = null; if (net) p.el.remove(); else { p.el.classList.add('out'); setTimeout(() => p.el.remove(), 260); }
+    const q = !net && this.paroles && this.paroles.shift(); if (q) this.dire(q);
+  };
+  UI.placeParole = function () {
+    const p = this.parole, L = this.layout; if (!p || !L) return; const el = p.el, S = el.style, R = (q) => q.getBoundingClientRect(), pose = (o) => { for (const k in o) S[k] = typeof o[k] === 'number' ? Math.round(o[k]) + 'px' : o[k]; };
+    el.classList.toggle('p-haut', !!L.portrait); el.classList.toggle('p-marge', !L.portrait);
+    if (L.portrait) { const h = R(this.hudL), b = this.hudL.querySelector('[data-act="pause"]'); pose({ left: h.left, top: h.top, right: 'auto', width: (b ? R(b).left - 7 : h.right) - h.left, height: h.height }); return; }
+    const c = this.pvC || [L.W - 60, L.H / 2, 60], x0 = L.x + L.tw + 14, x1 = L.W - L.safe.right - 10, w = Math.min(x1 - x0, 330); el.classList.toggle('p-etroit', w < 240 && L.H >= 520); el.classList.toggle('p-low', L.H < 520); pose({ left: 'auto', right: L.W - x1, width: 'auto', maxWidth: w, height: 'auto', top: 0 });
+    // au-dessus du médaillon, sous les talismans ; sinon dessous, avant les reliques ; sur un petit écran déjà plein, là où ça tient, sans jamais couvrir la pause
+    const h = el.offsetHeight, haut = R(this.hudR).bottom + 8, bas = c[1] - c[2] / 2 - 13, y2 = c[1] + c[2] / 2 + 30, rel = R(this.hudRel), b = this.hudR.querySelector('[data-act="pause"]'), pb = (b ? R(b).bottom : 0) + 6; let y = bas - h, sous = false;
+    if (y < haut) { if (y2 + h <= (rel.height ? rel.top : L.H - 6) || (y2 + h <= L.H - 6 && y < haut)) { y = y2; sous = true; } else y = U.clamp(y, pb, Math.max(pb, L.H - h - 6)); }
+    el.classList.toggle('p-sous', sous); el.classList.toggle('p-seul', !sous && y > bas - h + 1); pose({ top: y }); S.setProperty('--px', Math.round(U.clamp(c[0] - R(el).left, 18, el.offsetWidth - 18)) + 'px');
+  };
+  // les messages des pouvoirs et des événements passent tous par là
+  const msg1 = UI.msg;
+  UI.msg = function (t, o = {}) { if (!o.heros) return msg1.call(this, t, o); if (o.big && this.aff) this.aff.annonce(t, o.sub, 2.3); this.dire({ titre: t, txt: o.sub, pri: o.big ? 2 : 1, ms: o.ms || (o.big ? 3000 : 2100), img: o.piece ? piece(o.piece) : '' }); };
   // une étincelle part de ce qu'on vient de toucher et rejoint le médaillon
   UI.etincelle = function (x, y, col) {
     const L = this.layout, c = this.pvC; if (!c || !L || (this.etN || 0) > 5) return; const e = document.createElement('i'); e.className = 'pv-et'; e.style.background = `radial-gradient(circle,#fff 18%,${col} 45%,transparent 70%)`; this.app.el.appendChild(e); this.etN = (this.etN || 0) + 1;
     const x0 = L.x + x * L.s, y0 = L.y + y * L.s, fin = () => { e.remove(); this.etN--; }; if (!e.animate) { fin(); return; } const a = e.animate([{ transform: `translate(${x0}px,${y0}px) scale(.5)`, opacity: 0 }, { transform: `translate(${x0}px,${y0 - 20}px) scale(1.3)`, opacity: 1, offset: 0.2 }, { transform: `translate(${c[0]}px,${c[1]}px) scale(.7)`, opacity: 0.9 }], { duration: 460, easing: 'cubic-bezier(.5,0,.6,1)' }); a.onfinish = fin; a.oncancel = fin;
   };
   const pop = (el, k) => { if (el && el.animate) el.animate([{ transform: `scale(${k})` }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,1.5,.4,1)' }); };
-  const DUREE_BULLE = { un: (J, n) => `Encore ${n} ${n > 1 ? J.des : J.un}` };
   UI.surPouvoir = function (quoi, j, o) {
     const el = this.pvEl, R = this.app.renderer, m = this.app.meta, g = this.app.game; if (!el || !g) return; this.majPouvoir();
-    if (quoi === 'plus') { if (j.quoi !== 'rebond' || g.jauge.n % 3 === 0 || g.jauge.n >= g.jauge.N) this.etincelle(o.x, o.y, j.col); pop(el, 1.1); const r = g.jauge.N - g.jauge.n; if (r > 0 && r <= (j.quoi === 'rebond' ? 3 : 1) && ((m.pvN || {})[j.id] || 0) < 3 && this.app.settings.hints) this.bullePouvoir(DUREE_BULLE.un(j, r), 1500); }
-    else if (quoi === 'pret') { pop(el, 1.25); if (j.id === 'bandit' && ((m.pvN || {})[j.id] || 0) < 3 && this.app.settings.hints) this.bullePouvoir('Midi sonne : tape quand la ligne est bonne', 3200); }
+    if (quoi === 'plus') { if (j.quoi !== 'rebond' || g.jauge.n % 3 === 0 || g.jauge.n >= g.jauge.N) this.etincelle(o.x, o.y, j.col); pop(el, 1.1); }
+    else if (quoi === 'pret') pop(el, 1.25);
     else if (quoi === 'debut') {
-      pop(el, 1.3); R.saut = 1; (m.pvN = m.pvN || {})[j.id] = (m.pvN[j.id] || 0) + 1; this.app.saveMeta(); if (this.pvBulle && j.id !== 'bandit') { this.pvBulle.remove(); this.pvBulle = null; }
+      pop(el, 1.3); R.saut = 1; (m.pvN = m.pvN || {})[j.id] = (m.pvN[j.id] || 0) + 1; this.app.saveMeta();
       if (j.id === 'clown') for (const [x, c] of [[120, 'b'], [306, 'gold'], [500, 'a']]) R.fx('burst', x, 210, { color: c }); else if (j.id !== 'bandit') R.flash('a', 0.2); R.shake(j.id === 'faucheuse' ? 7 : 4);
     } else if (quoi === 'suite' || quoi === 'mille') { pop(el, 1.15); if (quoi === 'mille') { R.saut = 1; R.shake(5); R.fx('burst', o.x, o.y, { color: 'gold' }); } }
     else if (quoi === 'fin' && j.id !== 'faucheuse') this.app.audio.play('pvFin');
   };
-  // au premier lancement, ce qu'il y a à faire ; les trois premières manches seulement
-  bus.on('play', () => {
-    const g = App.game, J = g && g.joueur, m = App.meta; if (App.mode !== 'play' || !J || !App.settings.hints || UI.pvDit === g) return; UI.pvDit = g; const n = ((m.pvD = m.pvD || {})[J.id] = (m.pvD[J.id] || 0) + 1); if (n > 3 && !g.chezLui) return; App.saveMeta();
-    setTimeout(() => { if (App.game === g && App.mode === 'play' && !g.fete) UI.bullePouvoir(g.chezLui ? `<b>${esc(J.nom)}</b> est chez ${J.id === 'faucheuse' ? 'elle' : 'lui'} ! ${esc(J.quand)}` : esc(J.quand), 4600); }, g.offert || g.pv ? 6500 : 1200);
-  });
+  // ce qu'il y a à faire se lit avant de lancer la bille ; les trois premières manches seulement, et chez lui
+  const manche0 = App.beginRound;
+  App.beginRound = function () {
+    const r = manche0.apply(this, arguments), g = this.game, J = g && g.joueur, m = this.meta; if (!J || !this.settings.hints) return r; const n = ((m.pvD = m.pvD || {})[J.id] = (m.pvD[J.id] || 0) + 1); if (n > 3 && !g.chezLui) return r; this.saveMeta();
+    setTimeout(() => { if (this.game === g && this.mode === 'play' && !g.fete && !g.pv) UI.dire({ titre: g.chezLui ? `${J.nom} est chez ${J.id === 'faucheuse' ? 'elle' : 'lui'}` : J.pouvoir, txt: J.quand, ms: 4200 }); }, 500); return r;
+  };
 
   // ------------------------------------------------------------------ les événements : bandeau, trophée
   UI.surFete = function (quoi, j) {
-    const R = this.app.renderer, m = this.app.meta; if (quoi === 'debut') { (m.chez = m.chez || {})[j.id] = 1; this.app.saveMeta(); R.saut = 1; if (this.pvBulle) { this.pvBulle.remove(); this.pvBulle = null; } } else if (quoi === 'prise') { pop(this.pvEl, 1.2); R.saut = 1; }
+    const R = this.app.renderer, m = this.app.meta; if (quoi === 'debut') { (m.chez = m.chez || {})[j.id] = 1; this.app.saveMeta(); R.saut = 1; } else if (quoi === 'prise') { pop(this.pvEl, 1.2); R.saut = 1; }
     else if (quoi === 'gagnee') { (m.trophees = m.trophees || {})[j.id] = (m.trophees[j.id] || 0) + 1; this.app.saveMeta(); this.app.tropheeNeuf = j.id; R.saut = 1; this.trophee(j); }
   };
-  UI.trophee = function (j) {
-    const L = this.layout, el = document.createElement('div'); el.className = 'jo-tro'; el.style.cssText = `left:${L.x + L.tw / 2}px;top:${L.y + L.th * 0.58}px`; el.innerHTML = `<i class="rayons"></i>${piece('t_' + j.id, 'grand')}`; this.app.el.appendChild(el); setTimeout(() => el.classList.add('out'), 2100); setTimeout(() => el.remove(), 2700);
-  };
+  UI.trophee = function (j) { this.dire({ titre: j.trophee.nom, txt: `Trophée gagné ! ${j.trophee.dit}`, pri: 3, ms: 3600, img: piece('t_' + j.id, 'grand') }); };
   const strip0 = UI.updateStrip;
   UI.updateStrip = function (dt, force) {
     strip0.call(this, dt, force); const g = this.app.game, el = this.stripEl, f = g && g.fete, L = this.lines; if (!el || !L) return; let l = L.h;
-    if (!f) { if (l) { delete L.h; l.el.classList.add('out'); setTimeout(() => l.el.remove(), 240); } return; }
+    if (!f || this.layout.portrait) { if (l) { delete L.h; l.el.classList.add('out'); setTimeout(() => l.el.remove(), 240); } return; }
     if (!l) { const J = g.joueur; l = L.h = { el: document.createElement('div') }; l.el.className = 'sline fete'; l.el.style.cssText = couleurs(J); l.el.innerHTML = `${tete(J, 'mini')}<span class="tx" style="flex:1;opacity:1"><b>${esc(f.d.nom)}</b><span class="pg" style="float:right"></span></span><i class="tb"><i></i></i>`; l.pg = l.el.querySelector('.pg'); l.bar = l.el.lastChild.firstChild; el.prepend(l.el); }
     const t = `${f.n}/${f.N}`; if (l.t !== t) l.pg.textContent = l.t = t; this.setBar(l.bar, U.clamp(f.t / f.T, 0, 1)); const vite = f.t < 6; if (l.v !== vite) l.el.classList.toggle('vite', (l.v = vite));
   };
 
   // ------------------------------------------------------------------ un héros te rejoint
-  UI.arrivee = function (j) {
-    const L = this.layout, el = document.createElement('div'); el.className = 'jo-arrive'; el.style.cssText = couleurs(j) + `;left:${L.x + L.tw / 2}px;top:${L.y + L.th * 0.13}px`; el.innerHTML = `${tete(j)}<div><small>Nouveau héros</small><b>${esc(j.nom)}</b></div>`;
-    this.app.el.appendChild(el); this.app.audio.play('joueurNouveau'); setTimeout(() => el.classList.add('out'), 3600); setTimeout(() => el.remove(), 4100);
-  };
+  UI.arrivee = function (j) { this.app.audio.play('joueurNouveau'); this.dire({ j, titre: j.nom, txt: 'Nouveau héros !', pri: 3, ms: 3600 }); };
   const carte = (ui) => {
     const L = ui.app.arrivees || [], neuf = ui.app.tropheeNeuf; ui.app.arrivees = ui.app.tropheeNeuf = null; let h = L.map((id) => { const j = D.JOUEUR[id]; return `<div class="jo-neuf" style="${couleurs(j)}">${tete(j)}<div><small>Nouveau héros</small><b>${esc(j.nom)}</b><span>${esc(j.pouvoir)}. ${esc(j.quand)}</span></div></div>`; }).join('');
     const j = heros(); if (j && neuf === j.id) h += `<div class="jo-neuf dore" style="${couleurs(j)}">${piece('t_' + j.id)}<div><small>Trophée</small><b>${esc(j.trophee.nom)}</b><span>${esc(j.trophee.dit)} Jusqu’à la fin de la course.</span></div></div>`; return h;

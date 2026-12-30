@@ -1,4 +1,4 @@
-# Comète — Flipper roguelike · bêta 5.3
+# Comète — Flipper roguelike · bêta 5.3.1
 
 > Le jeu est une **bêta** : il ne s'appellera « version » que lorsque tout aura été essayé, une course complète comprise (`D.BETA` dans `src/05b_content.js`).
 
@@ -47,6 +47,11 @@ La course en cours et la progression sont conservées, quelle que soit la versio
 | Secousse | Coup sec à la tablette, ou glissement rapide vers le haut (attention au TILT) | ↑ |
 | Pouvoir du héros | Rien à toucher : il part tout seul | — |
 | Pause | Bouton ❚❚ | Échap |
+
+## Bêta 5.3.1 — textes et flippers
+
+- **Les héros ne parlent plus sur la table** : leur texte s'affiche dans la marge, à côté du médaillon, ou dans la barre du haut quand l'écran est tenu droit.
+- **Un flipper qui restait levé** : une paume posée au bord, ou un doigt que l'iPad n'avait pas vu se lever, gardait la main sur le flipper. Chaque nouvel appui fait maintenant toujours battre son flipper. Bouton *Un flipper a bloqué ?* dans la pause : il montre ce que l'écran a reçu et permet de l'envoyer.
 
 ## Nouveautés de la bêta 5.3 — « Qui joue ? »
 
