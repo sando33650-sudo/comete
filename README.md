@@ -1,10 +1,10 @@
-# Comète — Flipper roguelike · bêta 5.3.1
+# Comète — Flipper roguelike · bêta 5.4
 
 > Le jeu est une **bêta** : il ne s'appellera « version » que lorsque tout aura été essayé, une course complète comprise (`D.BETA` dans `src/05b_content.js`).
 
 Flipper roguelike jouable au doigt, en plein écran, sur iPad (portrait ou paysage). Chaque course traverse 3 mondes (actes) de 3 manches ; chaque monde a trois ou quatre machines, et la route choisie décide de la table. Chaque manche impose un score à atteindre ; l'objectif passé, toutes les billes se jouent et le score monte d'étoile en étoile. La troisième manche de chaque acte est un boss. Entre les manches, la boutique propose des reliques, des améliorations de la table et des charmes. Et sous chaque machine, il y en a une autre, à découvrir.
 
-Au départ d'une course, on choisit son **héros** : chacun a un pouvoir qui part tout seul, un plateau rien qu'à lui, et certains se débloquent au fil du jeu.
+Au départ d'une course, on choisit son **héros** (onze en tout) : chacun a un pouvoir qui part tout seul, un plateau rien qu'à lui, et la plupart se débloquent au fil du jeu. La toute première partie commence sans rien à choisir, sur Comète, avec une première bille guidée.
 
 En **partie libre**, on choisit un plateau et on joue trois billes pour le **top score**, à égalité avec les copains : personne n'y a de pouvoir.
 
@@ -48,10 +48,111 @@ La course en cours et la progression sont conservées, quelle que soit la versio
 | Pouvoir du héros | Rien à toucher : il part tout seul | — |
 | Pause | Bouton ❚❚ | Échap |
 
-## Bêta 5.3.1 — textes et flippers
+## Nouveautés de la bêta 5.4 — « Onze héros, et ce qu'on prend aux boss »
 
-- **Les héros ne parlent plus sur la table** : leur texte s'affiche dans la marge, à côté du médaillon, ou dans la barre du haut quand l'écran est tenu droit.
-- **Un flipper qui restait levé** : une paume posée au bord, ou un doigt que l'iPad n'avait pas vu se lever, gardait la main sur le flipper. Chaque nouvel appui fait maintenant toujours battre son flipper. Bouton *Un flipper a bloqué ?* dans la pause : il montre ce que l'écran a reçu et permet de l'envoyer.
+### Cinq nouveaux héros
+
+Il y en a maintenant un par machine. Les cinq arrivants se débloquent en jouant ; chacun a son pouvoir, son événement chez lui, son trophée et ses sons.
+
+| Héros | Ce qui remplit sa jauge | Son pouvoir | Pour l'avoir |
+|---|---|---|---|
+| Le Chien | Tape la bille avec tes flippers : il adore qu’on la lance. | **Va chercher !** : Pendant 8 secondes, il court toucher à ta place les cibles, les lettres et les bumpers. Si ta bille tombe, il te la rapporte. Chaque grand tir ajoute 1,5 seconde. | Terminer une course, gagnée ou perdue |
+| La Pilote | Fais monter le compte-tours : tourniquet, rampes et orbites. | **Pied au plancher** : Pendant 9 secondes, ce que tu touches fait passer les vitesses : tes points comptent ×2, ×3, et jusqu’à ×6. Aucune bille ne se perd. Chaque grand tir ajoute 2 secondes. Si tu ne touches plus rien, elle rétrograde. | Lancer le multibille de Turbo |
+| Le Capitaine | Passe dans les couloirs : en haut, sur les côtés, près des flippers. | **Marée haute** : La mer monte pendant 10 secondes : la bille rebondit sur l’eau, et des vagues la portent vers ce qui rapporte. Chaque vague rapporte plus que la précédente, et chaque couloir fait durer la marée. | Lancer le multibille du Tourbillon |
+| Le Martien | Garde la bille dans le haut du plateau : chaque seconde compte. | **Enlèvement** : Une soucoupe suit ta bille. Trois fois, quand elle redescend, son rayon l’aspire et la relâche tout en haut. Tes points comptent double. Le rayon touche tout ce qu’il croise. | Lancer le multibille du Vaisseau-mère |
+| La Pharaonne | Allume des lettres et touche des cibles. | **Toucher d’or** : Pendant 10 secondes, tout ce que tu touches se change en or, et chaque seconde tout cet or te paie encore. Aucune bille ne se perd. Chaque élément changé en or ajoute une demi-seconde. | Lancer le multibille de Singularité |
+
+| Héros | Famille | Chaque relique | À trois, SUPER | Chez lui | Événement | Trophée |
+|---|---|---|---|---|---|---|
+| Le Chien | Gardien | +1,5 s de course | un deuxième chien court avec lui | Comète | *La chasse aux os* : attrape 20 os avec lui | Gamelle d’or : il part courir au début de chaque manche |
+| La Pilote | Trajectoire | +1,5 s à fond | jusqu’à ×9 | Turbo | *Le tour chronométré* : passe les 7 balises, dans l’ordre | Coupe d’or : pied au plancher au début de chaque bille |
+| Le Capitaine | Fortune | +1,5 s de marée | les vagues jettent aussi des ✦ | Tourbillon | *Le trésor englouti* : ouvre les 7 coffres | Ancre d’or : la marée monte au début de chaque manche |
+| Le Martien | Gravité | +1 enlèvement | points ×4 au lieu de ×2 | Vaisseau-mère | *Le vol des vaches* : fais enlever 12 vaches | Soucoupe d’or : la soucoupe arrive au début de chaque manche |
+| La Pharaonne | Constellation | +1,5 s d’or | l’or paie deux fois plus | Singularité | *Les scarabées sacrés* : attrape 10 scarabées | Masque d’or : le toucher d’or au début de chaque manche |
+
+- L'**Astronaute** : en apesanteur, la bille file d'elle-même vers ce qui rapporte (rampe, trou, cible, lettre) au lieu de flotter au hasard. Le **Clown** a été allégé : moins de billes et moins d'effets en même temps.
+
+### La tête du héros à côté du score
+
+- En course, chaque score garde la tête du héros qui l'a fait : accueil, liste des plateaux, tableaux, signature, présentation de la manche, « untel est passé devant toi », record de course. En **partie libre**, une simple bille : personne n'y a de pouvoir. Les scores d'avant la 5.4 montrent une bille aussi, le jeu ne sait pas qui les a faits.
+- Le serveur des top scores sait garder ce héros (`serveur/scores.js`, colonne ajoutée par `serveur/migration-heros.sql`). Tant qu'il n'est pas mis à jour, les têtes restent sur l'appareil ; ensuite, elles partent toutes seules, une fois. Les jeux plus anciens continuent de marcher avec lui.
+
+### Ce qu'on prend aux boss
+
+Un boss battu ne donne plus une relique ordinaire : il laisse le choix entre **trois objets à lui**, introuvables ailleurs. L'objet agit jusqu'à la fin de la course et ne prend aucun emplacement (`src/04h_butins.js`).
+
+| Boss | À prendre |
+|---|---|
+| Le Colosse | **Cœur de séisme** : Toutes les 25 touches de bumper ou de slingshot, la table tremble : toutes les cibles tombent et toutes les lettres s’allument.<br>**Peau de fer** : La première bille perdue de chaque manche revient en jeu, avec tout son bonus et tout son multiplicateur.<br>**Bras de géant** : Tes flippers sont plus longs, les bumpers et les slings rapportent trois fois plus, et tes coups contre les boss comptent double. |
+| La Pesanteur | **Poche de vide** : Dans la moitié haute du plateau, la gravité est divisée par deux : la bille y reste bien plus longtemps.<br>**Coussin de gravité** : Une fois par bille, un champ de force sous les flippers la renvoie en l’air.<br>**Petite lune** : Une lune tourne autour de ta bille et touche à sa place les cibles, les lettres, les bumpers et les boss. |
+| L’Avare | **Bourse percée** : Des pièces d’or tombent sur le plateau : passe dessus, chacune vaut 1 ✦ (8 par manche).<br>**Main baladeuse** : Boutique : tout est à moitié prix.<br>**Poches sans fond** : Deux emplacements de relique et un emplacement de charme de plus, et 5 ✦ pour commencer à les remplir. |
+| La Tempête | **Bonne bourrasque** : Quand la bille part dans un couloir de sortie, le vent la ramène au milieu du plateau (2 fois par bille).<br>**Orage apprivoisé** : Toutes les 8 secondes, la foudre frappe à ta place : une cible, une lettre ou un bumper, points ×5.<br>**Vent arrière** : Après une rampe, une orbite ou un trou : tous les points ×2,5 pendant 6 secondes. |
+| L’Éclipse | **Clair de lune** : La lune éclaire toujours une sorte d’élément : ses points sont ×8. Touche-la, et la lumière change de place.<br>**Sœur jumelle** : Chaque bille part avec une jumelle : tu joues toujours à deux billes au départ.<br>**Nuit d’or** : Toutes les 40 secondes, une nuit étoilée tombe sur la table pour 10 secondes : tous les points ×4. |
+| Le Dévoreur | **Estomac fragile** : Une gueule attend sous les flippers : elle recrache une bille perdue sur trois.<br>**Digestion lente** : La moitié du bonus et du multiplicateur de chaque bille passe à la bille suivante.<br>**Goût de tout** : Avec chaque bille, la première touche de chaque sorte d’élément ajoute +1 au multiplicateur (8 sortes). |
+| Court-Jus | **Bille survoltée** : Un coup de flipper charge la bille : pendant 3 secondes, tous les points sont ×2,5.<br>**Fil dénudé** : Un bumper touché envoie un arc électrique sur la cible ou la lettre la plus proche : elle compte comme touchée.<br>**Fusible grillé** : Plus jamais de tilt. Une secousse toutes les 4 secondes remonte la bille deux fois plus haut. |
+| La Fileuse | **Toile de secours** : Une toile est tendue entre tes flippers : elle attrape la bille et la pose sur l’un d’eux (2 fois par manche).<br>**Au bout du fil** : Après une rampe, une orbite ou un trou, un fil retient la bille : elle redescend doucement, droit sur un flipper.<br>**Fil d’Ariane** : Tu as deux fois plus de temps pour enchaîner tes tirs, et chaque combo ajoute +1 au multiplicateur. |
+
+### Cinq raretés, trente reliques, et une collection
+
+- Commune, peu commune, rare, **épique**, **légendaire** : chacune a sa couleur, son prix et ses chances de sortir. Les plus rares sortent plus souvent dans les derniers mondes.
+- **Trente reliques** (cinq par famille, une de chaque rareté) et **trois charmes** de plus : 76 reliques en tout (`src/05f_reliques.js`).
+- Vingt et une reliques et les trois charmes **se gagnent en jouant** : le Codex dit comment, et où on en est. Un objet gagné est annoncé à la fin de la manche, puis apparaît dans les courses suivantes. Ce qui a été fait avant la 5.4 compte.
+
+| À gagner | Comment |
+|---|---|
+| Volcan | Touche 400 bumpers |
+| Surchauffe | Touche 70 bumpers dans une même manche |
+| Souffle du dragon | Bats 6 boss |
+| Fusée à étages | Réussis 60 rampes |
+| Vitesse de libération | Enchaîne un combo de 5 tirs |
+| Queue de comète | Réussis 200 orbites |
+| Zodiaque | Complète 20 fois le mot du haut |
+| Pléiades | Abats 15 rangées de cibles |
+| Aurore | Monte le multiplicateur à ×10 |
+| Big Bang | Monte le multiplicateur à ×25 |
+| Pendule | Lance 6 multibilles |
+| Cordes cosmiques | Lance 20 multibilles |
+| Étoile binaire | Gagne 25 jackpots |
+| Trou blanc | Trouve 3 passages secrets |
+| Lingot | Gagne 200 ✦ en tout |
+| Mécène | Croise 35 reliques différentes |
+| Pactole | Gagne une course |
+| Filet | Fais-toi rendre 25 billes |
+| Métronome | Joue sur 7 machines différentes |
+| Phénix | Termine 6 courses, gagnées ou perdues |
+| Rembobinage | Gagne le trophée de 3 héros |
+| Avalanche (charme) | Réussis 10 missions |
+| Essaim (charme) | Lance 12 multibilles |
+| Pluie d’or (charme) | Gagne 100 ✦ en tout |
+
+### Retours d'essai (ChatGPT, testeur)
+
+- **Première partie** : « Jouer » lance la bille tout de suite, sur Comète, sans choix de héros ni fiche à lire. Deux indications seulement, au moment où elles servent : lancer, puis les flippers. La première bille est rendue pendant 30 secondes, l'objectif de cette manche est allégé, et le pouvoir du héros se présente à la deuxième bille (`src/13_premiere.js`). Coupé avec **Réglages → Aides tactiles**.
+- **Avant une manche** : sur tablette et ordinateur en paysage, tout tient sur un écran, même dans une fenêtre basse. « C'est parti » a sa propre bande et ne recouvre plus aucune fiche.
+- **« Un flipper a bloqué ? »** : seules comptent les 45 secondes d'avant la pause. Un appui plus ancien, resté en mémoire faute d'événement depuis, n'est plus compté.
+
+### Équilibre, mesuré par simulation
+
+Huit courses complètes par héros, jouées par un joueur simulé qui rate un tir sur cinq (seize pour les références de la 5.3). Visé : de 55 à 75 % de courses finies. À huit courses, l'écart au hasard est d'environ 15 points.
+
+| Héros | Manches gagnées sur 9 | Courses finies | Un pouvoir toutes les | Objectif |
+|---|---|---|---|---|
+| Aucun | 3,5 | 13 % | | ×1 |
+| Le Bandit | 7,4 | 75 % | 18 s | ×1,6 |
+| Le Chien | 6,1 | 50 % (à ×1,7, réglé depuis à ×1,6) | 30 s | ×1,6 |
+| La Pilote | | 63 % | | ×1,15 |
+| Le Capitaine | 7,4 | 75 % | 28 s | ×1,5 |
+| Le Martien | 7,6 | 75 % | 27 s | ×1,75 |
+| La Pharaonne | 6,4 | 63 % | 28 s | ×1,7 |
+
+L'objectif est celui de la manche, multiplié pour ce héros : ses points comptent plus vite, son objectif monte d'autant.
+
+### Rampes : précises, mais faisables
+
+- **En face du flipper.** Les 27 rampes ont été mesurées avec le vrai moteur, bille bloquée sur le flipper puis lâchée, et bille qui roule. Onze demandaient un angle ou un moment improbables (32° de travers et 2 ms à la Crypte, la toute pointe du 3e flipper pour le tunnel de Turbo). Leur entrée est maintenant tournée vers le flipper, et l'aile de la station-service ne cache plus le tunnel. Règle, contrôlée par `test/rampes.js` : 15° au plus, et au moins 10 ms pour appuyer bille bloquée (de 10 à 18 ms). Les autres rampes n'ont pas bougé.
+- **L'appui compte à son instant exact.** Il était pris au début de l'image suivante, donc arrondi à 17 ms (60 images par seconde) ou 8 ms (120) : autant que la fenêtre d'une rampe, et un appui parfait ratait parfois sans raison. À 60 images par seconde, il passait 7 fois sur 10 à Comète et 2 fois sur 3 à Turbo ; il passe maintenant à chaque fois (`Flipper.commande` dans `src/02_physics.js`, `Input.instant` dans `src/09_input.js`, `test/instant.js`).
+- **Pouvoir du Bandit.** Pendant **Plein midi**, un tir qui passe à moins de 7° d'une entrée y est ramené, et la ligne de visée le montre : à Far West, 48, 38 et 24 ms au lieu de 16, 10 et 8, soit environ 180, 140 et 90 ms à l'écran avec le ralenti (`redresse`). Hors de ce pouvoir, aucune aide.
+- Turbo rapporte davantage depuis que son tunnel est accessible : son objectif monte de 20 %.
 
 ## Nouveautés de la bêta 5.3 — « Qui joue ? »
 
@@ -60,9 +161,9 @@ Au départ d'une course, on choisit son héros. **Rien à toucher pendant la par
 | Héros | Ce qui remplit sa jauge | Son pouvoir | Pour l'avoir |
 |---|---|---|---|
 | L'Astronaute | Les grands tirs : rampes, orbites, trous | **Apesanteur** : la bille flotte 8 secondes, ne peut pas se perdre, et les points comptent triple. Chaque grand tir ajoute 2 secondes | Au départ |
-| Le Bandit | Les cibles | **Plein midi** : quand la bille revient sur un flipper, le temps ralentit et une ligne montre où elle va partir. Dans le mille, points ×3, puis ×4, ×5… Trois tirs, et ceux qui réussissent ne sont pas décomptés (six au plus) | Au départ |
+| Le Bandit | Les cibles | **Plein midi** : quand la bille revient sur un flipper, le temps ralentit et une ligne montre où elle va partir ; un tir qui passe à moins de 7° d'une rampe y est ramené. Dans le mille, points ×3, puis ×4, ×5… Trois tirs, et ceux qui réussissent ne sont pas décomptés (six au plus) | Au départ |
 | La Faucheuse | Les âmes qui flottent : passer dedans | **Sursis** : une vie d'avance. La dernière bille tombe, elle la repose sur un flipper. Dans une même manche, chaque vie demande deux âmes de plus que la précédente | Au départ |
-| Le Clown | Les rebonds sur les bumpers et les slings | **Jonglage** : deux billes de plus pendant 8 secondes, aucune ne se perd. Chaque rebond fait durer le numéro | Lancer le multibille du Carrousel |
+| Le Clown | Les rebonds sur les bumpers et les slings | **Jonglage** : une bille de plus pendant 8 secondes, aucune ne se perd. Chaque rebond fait durer le numéro | Lancer le multibille du Carrousel |
 | Le Fantôme | Les lettres du plateau | **Possession** : on pilote la bille 6 secondes (gauche, droite, les deux pour monter). Elle passe au travers des bumpers et des cibles, et tout compte triple | Lancer le multibille du Donjon |
 | Le DJ | Des éléments différents : chacun ajoute un son | **Basses à fond** : pendant 8 secondes, chaque battement de la musique envoie une onde qui tape tout autour de la bille | Trouver un plateau caché |
 
@@ -75,7 +176,7 @@ Chaque héros a sa famille. La boutique en propose plus souvent, et montre sur l
 | L'Astronaute | Gravité | +1,5 s de vol | points ×5 |
 | Le Bandit | Fortune | +1 tir | tirs réussis ×5 |
 | La Faucheuse | Gardien | 1 âme de moins à trouver | deux vies d'avance |
-| Le Clown | Fournaise | +1,5 s de jonglage | trois billes de plus |
+| Le Clown | Fournaise | +1,5 s de jonglage | deux billes de plus |
 | Le Fantôme | Constellation | +1,5 s de pilotage | points ×5 |
 | Le DJ | Trajectoire | +1,5 s de basses | ondes bien plus larges |
 
@@ -101,7 +202,7 @@ Chaque héros a son plateau. Là, la jauge pleine lance **son événement** : le
 - La jauge se garde d'une manche à l'autre, et elle est dans la sauvegarde. Bille au lanceur ou dans un trou : le pouvoir attend qu'elle ressorte.
 - Les héros remplacent les trois « noyaux » de départ (Comète, Pulsar, Quasar), qui n'étaient que des bonus. Une course commencée avant la 5.3 se termine comme avant, sans pouvoir.
 - Pas de pouvoir en partie libre : les top scores entre copains restent comparables.
-- **Aperçu privé** : assemblé avec `ESSAI = True` dans `build.py`, il ajoute trois réglages d'essai sous le choix du héros (*Ouvrir les 6 héros*, *Commencer sur son plateau*, *Jauge rapide*) et garde les scores sur l'appareil. `ESSAI = False` pour la mise en ligne.
+- **Aperçu privé** : assemblé avec `ESSAI = True` dans `build.py`, il ajoute trois réglages d'essai sous le choix du héros (*Tout ouvrir*, *Première partie*, *Commencer sur son plateau*, *Jauge rapide*) et garde les scores sur l'appareil. `ESSAI = False` pour la mise en ligne.
 
 ### Top scores : les trois premiers
 
@@ -467,7 +568,7 @@ Chaque route mène à l'une des deux tables du monde ; le boss se joue sur l'aut
 - **Économie** : éclats ✦ gagnés en fin de manche (étoiles, défi, intérêts).
 - **Scores** : cinq par plateau, en partie libre et en course ; on signe chaque score qui entre dans les cinq.
 - **Passage secret** : l'endroit qui sonne creux, puis les flèches violettes, puis tirer dedans.
-- **Contenu** : 46 reliques en 6 familles, 16 traits d'éléments, 6 phénomènes, 6 missions, 22 tables dont 11 secrètes, 11 passages secrets et 11 trésors, 10 boss en figurines dont 3 secrets, 11 anomalies, 7 charmes, 13 défis, 6 héros à pouvoirs dont 3 à débloquer, avec chacun un événement et un trophée, 6 niveaux d'ascension.
+- **Contenu** : 76 reliques en 6 familles et 5 raretés, 24 butins de boss, 16 traits d'éléments, 6 phénomènes, 6 missions, 22 tables dont 11 secrètes, 11 passages secrets et 11 trésors, 10 boss en figurines dont 3 secrets, 11 anomalies, 10 charmes, 13 défis, 11 héros à pouvoirs dont 8 à débloquer, avec chacun un événement et un trophée, 6 niveaux d'ascension.
 
 ## Technique
 
@@ -480,7 +581,7 @@ Chaque route mène à l'une des deux tables du monde ; le boss se joue sur l'aut
 - Mise à jour : `build.py` calcule l'empreinte de la version et l'écrit dans `version.json` et dans la page ; le jeu les compare à chaque ouverture (`checkUpdate` dans `src/10_main.js`). Service worker : `src/sw.template.js`.
 
 - Tables décrites par des données (`src/03_table.js` pour Comète et les briques communes, `src/03b_tables.js` pour Tourbillon et Singularité, `src/03c_tables_v2.js` pour Carrousel, Vaisseau-mère et Champ de force, `src/03d_tables_v4.js` pour Turbo et Manoir, `src/03e_tables_v4b.js` pour Donjon, `src/03f_tables_v4c.js` pour Far West et Station Zéro, `src/03g_table_secrete.js` pour Sous le plateau, `src/03h_dessous_w1.js`, `03i_dessous_w2.js` et `03j_dessous_w3.js` pour les dix autres dessous) : ajouter une table = une définition `build(c)` + son entrée dans `D.TABLES_BY_ACT`.
-- Héros : fiches, réglages et longueur des jauges plateau par plateau dans `src/05e_joueurs.js` (`D.JOUEURS`, `D.SEUILS`, `D.CIBLE_HEROS`), règles, jauge et pouvoirs dans `src/06d_pouvoirs.js`, événements dans `src/06e_domicile.js`, effets dans `src/07h_pouvoirs.js`, sons dans `src/01h_sfx_joueurs.js`, écran de choix, médaillon, trophées et déblocages dans `src/12_joueurs.js`. Portraits et objets des événements : `tools/art/planches/joueurs.mjs`, rendus par `tools/art/joueurs.py` (`fete` pour les objets seuls). La ligne du Bandit est calculée avec la vraie physique, dans un monde à part (`G.predire`) ; les ondes du DJ tombent sur l'horloge de la musique (`CM.battement`). Ajouter un héros = une fiche dans `D.JOUEURS`, son pouvoir dans `CM.Pouvoirs`, son événement dans `06e_domicile.js`, un portrait `jo_<id>.webp`, deux cases sur la planche des objets et un son `pv_<id>`.
+- Héros : fiches, réglages et longueur des jauges plateau par plateau dans `src/05e_joueurs.js` (`D.JOUEURS`, `D.SEUILS`, `D.CIBLE_HEROS`), règles, jauge et pouvoirs dans `src/06d_pouvoirs.js`, événements dans `src/06e_domicile.js`, les cinq héros de la 5.4 dans `src/06f_cinq.js`, effets dans `src/07h_pouvoirs.js`, sons dans `src/01h_sfx_joueurs.js`, écran de choix, médaillon, trophées et déblocages dans `src/12_joueurs.js`. Portraits et objets des événements : `tools/art/planches/joueurs.mjs`, rendus par `tools/art/joueurs.py` (`fete` pour les objets seuls). La ligne du Bandit est calculée avec la vraie physique, dans un monde à part (`G.predire`) ; les ondes du DJ tombent sur l'horloge de la musique (`CM.battement`). Ajouter un héros = une fiche dans `D.JOUEURS`, son pouvoir dans `CM.Pouvoirs`, son événement dans `06e_domicile.js`, un portrait `jo_<id>.webp`, deux cases sur la planche des objets et un son `pv_<id>`.
 - Plein écran, guide d'installation et progression à emporter : `src/11_ecran.js`. Icône : `tools/art/icone` (dessin 3D fait avec Blender, puis `compose.py`), déclinée par `make_icons.py`.
 - Page d'accueil : `src/08h_accueil.js`, illustrations `tools/art/planches/accueil.mjs` rendues par `tools/art/accueil.py`. Descente sous la machine : `src/08g_descente.js`.
 - Univers graphiques : palette et matières dans `src/05c_skins.js`, couches fixes dans `src/07c_render_v2.js`, jouets animés dans `src/07d_univers.js`, `src/07f_univers_v4.js` et `src/07g_univers_dessous.js`. Passages secrets, trésors et boss secrets : `src/04f_secrets.js` (entrée de chaque machine dans `D.SECRETS`, dessous dans `D.DESSOUS`, trésors dans `D.TRESORS`). Boutique : calculs dans `src/06b_fiche.js`, écran dans `src/08e_boutique.js`. Boss : règles dans `src/04c_boss_v3.js`, dessin dans `src/07e_boss_v3.js`, emplacements des trappes dans `E.modPos.figs` de chaque table. Multibilles et extra balls : `src/04d_multibilles.js`, `src/04e_multi_v4.js` et `src/04g_multi_dessous.js` (une recette par table, textes affichés dans `D.REGLES`). Afficheurs de score : `src/08d_afficheurs.js`. Phénomènes : `src/07b_render_ext.js`. Musique : `src/01c_music_v2.js`.
