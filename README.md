@@ -1,4 +1,4 @@
-# Comète — Flipper roguelike · bêta 5.4
+# Comète — Flipper roguelike · bêta 5.4.1
 
 > Le jeu est une **bêta** : il ne s'appellera « version » que lorsque tout aura été essayé, une course complète comprise (`D.BETA` dans `src/05b_content.js`).
 
@@ -47,6 +47,10 @@ La course en cours et la progression sont conservées, quelle que soit la versio
 | Secousse | Coup sec à la tablette, ou glissement rapide vers le haut (attention au TILT) | ↑ |
 | Pouvoir du héros | Rien à toucher : il part tout seul | — |
 | Pause | Bouton ❚❚ | Échap |
+
+## Correction de la bêta 5.4.1
+
+- Une manche coupée avant une mise à jour reprend à la bonne bille, avec son score, ses étoiles, la jauge du héros et son objectif d'origine. Avant, elle repartait à zéro quand la mise à jour changeait les objectifs.
 
 ## Nouveautés de la bêta 5.4 — « Onze héros, et ce qu'on prend aux boss »
 
