@@ -1,4 +1,4 @@
-# Comète — Flipper roguelike · bêta 5.4.1
+# Comète — Flipper roguelike · bêta 5.5
 
 > Le jeu est une **bêta** : il ne s'appellera « version » que lorsque tout aura été essayé, une course complète comprise (`D.BETA` dans `src/05b_content.js`).
 
@@ -48,6 +48,14 @@ La course en cours et la progression sont conservées, quelle que soit la versio
 | Pouvoir du héros | Rien à toucher : il part tout seul | — |
 | Pause | Bouton ❚❚ | Échap |
 
+## Nouveautés de la bêta 5.5
+
+- **Écran blanc en pleine partie** : corrigé. Le jeu créait et jetait environ deux cents petits nœuds sonores par seconde ; le moteur de Safari a un défaut qui fait tomber la page quand l'un d'eux est jeté au mauvais moment. Les bruitages se jouent maintenant avec un jeu de voix fixe, réutilisé (`Audio.voix` dans `src/01_audio.js`) : plus rien n'est jeté.
+- **Si la page est coupée malgré tout**, le jeu rouvre directement la manche, en pause, avec son score et sa bille (`src/14_retour.js`).
+- **Musiques** : chaque plateau a son thème, 22 en tout. Un thème, c'est quatre accompagnements, une respiration, cinq mélodies sur deux grilles d'accords et une couche de multibille ; le jeu les enchaîne sur la mesure sans rejouer deux fois de suite la même chose. Cinq boss dont la boucle durait moins d'une minute sont refaits de la même façon.
+- **Le Chien** : ses prises comptent ×2 à ×5, il déterre des os, fonce à chaque coup de flipper et relance une bille perdue dans une rampe.
+- **L'Astronaute** : son vol est refait. La bille enchaîne les choses à toucher sans s'arrêter, et c'est toi qui la lances : une mire bleue à gauche, une mire orange à droite, tu tapes d'un côté et elle fonce dessus, points doublés. Vol un peu plus court, 7 secondes.
+
 ## Correction de la bêta 5.4.1
 
 - Une manche coupée avant une mise à jour reprend à la bonne bille, avec son score, ses étoiles, la jauge du héros et son objectif d'origine. Avant, elle repartait à zéro quand la mise à jour changeait les objectifs.
@@ -60,7 +68,7 @@ Il y en a maintenant un par machine. Les cinq arrivants se débloquent en jouant
 
 | Héros | Ce qui remplit sa jauge | Son pouvoir | Pour l'avoir |
 |---|---|---|---|
-| Le Chien | Tape la bille avec tes flippers : il adore qu’on la lance. | **Va chercher !** : Pendant 8 secondes, il court toucher à ta place les cibles, les lettres et les bumpers. Si ta bille tombe, il te la rapporte. Chaque grand tir ajoute 1,5 seconde. | Terminer une course, gagnée ou perdue |
+| Le Chien | Tape la bille avec tes flippers : il adore qu’on la lance. | **Va chercher !** : Pendant 8 secondes, il court toucher tout ce qui rapporte, et ses prises comptent ×2, ×3, jusqu’à ×5. Toutes les cinq prises, il déterre un os. Si ta bille tombe, il te la relance dans une rampe. Chaque coup de flipper le fait foncer, chaque grand tir ajoute 1,5 seconde. | Terminer une course, gagnée ou perdue |
 | La Pilote | Fais monter le compte-tours : tourniquet, rampes et orbites. | **Pied au plancher** : Pendant 9 secondes, ce que tu touches fait passer les vitesses : tes points comptent ×2, ×3, et jusqu’à ×6. Aucune bille ne se perd. Chaque grand tir ajoute 2 secondes. Si tu ne touches plus rien, elle rétrograde. | Lancer le multibille de Turbo |
 | Le Capitaine | Passe dans les couloirs : en haut, sur les côtés, près des flippers. | **Marée haute** : La mer monte pendant 10 secondes : la bille rebondit sur l’eau, et des vagues la portent vers ce qui rapporte. Chaque vague rapporte plus que la précédente, et chaque couloir fait durer la marée. | Lancer le multibille du Tourbillon |
 | Le Martien | Garde la bille dans le haut du plateau : chaque seconde compte. | **Enlèvement** : Une soucoupe suit ta bille. Trois fois, quand elle redescend, son rayon l’aspire et la relâche tout en haut. Tes points comptent double. Le rayon touche tout ce qu’il croise. | Lancer le multibille du Vaisseau-mère |
@@ -68,7 +76,7 @@ Il y en a maintenant un par machine. Les cinq arrivants se débloquent en jouant
 
 | Héros | Famille | Chaque relique | À trois, SUPER | Chez lui | Événement | Trophée |
 |---|---|---|---|---|---|---|
-| Le Chien | Gardien | +1,5 s de course | un deuxième chien court avec lui | Comète | *La chasse aux os* : attrape 20 os avec lui | Gamelle d’or : il part courir au début de chaque manche |
+| Le Chien | Gardien | +1,5 s de course | un deuxième chien court avec lui | Comète | *La chasse aux os* : attrape 28 os avec lui | Gamelle d’or : il part courir au début de chaque manche |
 | La Pilote | Trajectoire | +1,5 s à fond | jusqu’à ×9 | Turbo | *Le tour chronométré* : passe les 7 balises, dans l’ordre | Coupe d’or : pied au plancher au début de chaque bille |
 | Le Capitaine | Fortune | +1,5 s de marée | les vagues jettent aussi des ✦ | Tourbillon | *Le trésor englouti* : ouvre les 7 coffres | Ancre d’or : la marée monte au début de chaque manche |
 | Le Martien | Gravité | +1 enlèvement | points ×4 au lieu de ×2 | Vaisseau-mère | *Le vol des vaches* : fais enlever 12 vaches | Soucoupe d’or : la soucoupe arrive au début de chaque manche |
@@ -164,7 +172,7 @@ Au départ d'une course, on choisit son héros. **Rien à toucher pendant la par
 
 | Héros | Ce qui remplit sa jauge | Son pouvoir | Pour l'avoir |
 |---|---|---|---|
-| L'Astronaute | Les grands tirs : rampes, orbites, trous | **Apesanteur** : la bille flotte 8 secondes, ne peut pas se perdre, et les points comptent triple. Chaque grand tir ajoute 2 secondes | Au départ |
+| L'Astronaute | Les grands tirs : rampes, orbites, trous | **Apesanteur** : la bille vole 7 secondes et ne peut pas se perdre. Taper à gauche ou à droite la fait foncer sur la mire de ce côté, et les points doublent. Chaque grand tir ajoute 0,7 seconde | Au départ |
 | Le Bandit | Les cibles | **Plein midi** : quand la bille revient sur un flipper, le temps ralentit et une ligne montre où elle va partir ; un tir qui passe à moins de 7° d'une rampe y est ramené. Dans le mille, points ×3, puis ×4, ×5… Trois tirs, et ceux qui réussissent ne sont pas décomptés (six au plus) | Au départ |
 | La Faucheuse | Les âmes qui flottent : passer dedans | **Sursis** : une vie d'avance. La dernière bille tombe, elle la repose sur un flipper. Dans une même manche, chaque vie demande deux âmes de plus que la précédente | Au départ |
 | Le Clown | Les rebonds sur les bumpers et les slings | **Jonglage** : une bille de plus pendant 8 secondes, aucune ne se perd. Chaque rebond fait durer le numéro | Lancer le multibille du Carrousel |
@@ -177,7 +185,7 @@ Chaque héros a sa famille. La boutique en propose plus souvent, et montre sur l
 
 | Héros | Famille | Chaque relique | À trois, le pouvoir devient SUPER |
 |---|---|---|---|
-| L'Astronaute | Gravité | +1,5 s de vol | points ×5 |
+| L'Astronaute | Gravité | +1,5 s de vol | points ×4 quand tu la lances, ×2 sinon |
 | Le Bandit | Fortune | +1 tir | tirs réussis ×5 |
 | La Faucheuse | Gardien | 1 âme de moins à trouver | deux vies d'avance |
 | Le Clown | Fournaise | +1,5 s de jonglage | deux billes de plus |
@@ -190,7 +198,7 @@ Chaque héros a son plateau. Là, la jauge pleine lance **son événement** : le
 
 | Héros | Plateau | Événement | Trophée |
 |---|---|---|---|
-| L'Astronaute | Station Zéro | *Sortie dans l'espace* : 5 satellites à récupérer | Casque d'or : chaque bille commence en apesanteur |
+| L'Astronaute | Station Zéro | *Sortie dans l'espace* : 10 satellites à attraper en fonçant dessus | Casque d'or : chaque bille commence en apesanteur |
 | Le Bandit | Far West | *Le duel de midi* : toucher 6 fois le hors-la-loi, qui tire s'il en a le temps | Étoile de shérif : midi sonne au début de chaque bille |
 | La Faucheuse | Manoir | *La ronde de minuit* : 8 âmes à attraper | Faux d'or : une vie d'avance au début de chaque manche |
 | Le Clown | Carrousel | *Lâcher de ballons* : 30 ballons à crever | Nez d'or : un numéro au début de chaque manche |
@@ -533,7 +541,7 @@ Chaque route mène à l'une des deux tables du monde ; le boss se joue sur l'aut
 - 15 musiques originales : écran titre, boutique, un thème par monde (avec une couche « multibille » calée sur la mesure), un thème par boss.
 - Chaque boss a sa signature sonore : apparition, alerte, attaque, coup reçu, défaite.
 - Mixage pensé pour les haut-parleurs de l'iPad (graves déplacés vers la zone audible, compression, limiteur) ; les effets restent accordés à la musique en cours.
-- Les musiques se chargent à la demande ; en attendant (ou hors ligne), la musique générative de la v1 prend le relais.
+- Les musiques se chargent à la demande ; en attendant, celle d'avant continue ; un thème introuvable est remplacé par celui de Comète.
 
 ## Nouveautés v1.2 — une table par monde
 
@@ -576,7 +584,7 @@ Chaque route mène à l'une des deux tables du monde ; le boss se joue sur l'aut
 
 ## Technique
 
-- `index.html` (HTML + CSS + JavaScript, ~1,1 Mo) et un dossier `assets` (~42 Mo : illustrations, jouets, figurines et motifs en WebP, 40 musiques (couches de multibille comprises) et 10 banques de sons en MP3 ; 20 Mo préchargés, le reste à la première écoute), sans dépendance externe.
+- `index.html` (HTML + CSS + JavaScript, ~1,1 Mo) et un dossier `assets` (~71 Mo : illustrations, jouets, figurines et motifs en WebP, 34 musiques et 10 banques de sons en MP3 ; 20 Mo préchargés, le reste à la première écoute), sans dépendance externe.
 - Physique 2D maison : pas fixe de 1 ms (1 000 Hz), flippers dynamiques (inertie finie, cône arrondi), restitution dépendante de la vitesse d'impact, rampes sur des couches dédiées (tracé « tortue » générique), pente de la table calibrée à partir des valeurs réelles (inclinaison ~6,5°, bille 27 mm).
 - Rendu Canvas 2D (`src/07_render.js`) : une couche fixe par table, mise en cache et posée pixel pour pixel, puis uniquement ce qui bouge en sprites pré-rendus ; canevas limité à la table ; secousse et assombrissement en CSS ; qualité adaptative sans reconstruction (réglage Auto).
 - Audio : musiques et sons de boss rendus hors ligne (synthèse Python numpy/scipy, encodage MP3), bouclage sans couture, chargement à la demande ; effets synthétisés en direct (Web Audio) et accordés à la piste en cours.

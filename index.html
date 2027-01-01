@@ -15,14 +15,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icone-180.png">
 <link rel="apple-touch-icon" sizes="512x512" href="icone-512.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
-<link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash-2048x2732.png">
-<link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="splash-2732x2048.png">
-<link rel="apple-touch-startup-image" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash-2064x2752.png">
-<link rel="apple-touch-startup-image" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="splash-2752x2064.png">
-<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash-1668x2388.png">
-<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="splash-2388x1668.png">
-<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash-1668x2420.png">
-<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="splash-2420x1668.png">
+
 <title>Comète — Flipper roguelike</title>
 <meta name="claude:search" content="Comète est un jeu de flipper roguelike au style néon cosmique, jouable au doigt sur iPad ou au clavier. On enchaîne des manches à score imposé sur une table avec rampe, orbites, bumpers, cibles et trou noir, puis on achète reliques, améliorations et charmes entre les manches avant d'affronter des boss. Genre : pinball, flipper, roguelite façon Balatro.">
 <style>
@@ -1179,51 +1172,44 @@ button.tcard:active{transform:scale(.98)}
     }
 
     // ------------------------------------------------------------ briques de synthèse
-    out(pan, verb) {
-      const ctx = this.ctx;
-      const g = ctx.createGain();
-      let node = g;
-      if (pan && ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, pan)); g.connect(p); node = p; }
-      node.connect(this.sfxBus);
-      if (verb) { const s = ctx.createGain(); s.gain.value = verb; node.connect(s); s.connect(this.verbIn); }
-      return g;
+    // Des voix toutes câblées, sources comprises, qui resservent d'un bruitage à l'autre : rien n'est créé ni jeté pendant la partie.
+    // Avant, chaque bruitage créait puis jetait ses nœuds (deux cents par seconde). Dans le moteur de Safari, un nœud jeté juste après le
+    // changement d'un branchement fait tomber la page (« crashDueToCheckedPtrToDeadObject » dans handleDirtyAudioSummingJunctions) :
+    // écran blanc, puis l'accueil. RÈGLE : un nœud qui reçoit un branchement (volume, filtre, position, fréquence modulée) n'est jamais jeté.
+    voix(genre, fin, cable) {
+      const t = this.ctx.currentTime, R = this.reserve || (this.reserve = {}), q = this.enCours || (this.enCours = []);
+      if (!(t - (this.triT || 0) < 0.1)) { this.triT = t; let n = 0; for (const V of q) { if (V.fin < t) { if (V.lache) V.lache.disconnect(); (R[V.genre] || (R[V.genre] = [])).push(V); } else q[n++] = V; } q.length = n; }
+      const L = R[genre], V = L && L.length ? L.pop() : cable(this.ctx); V.genre = genre; V.fin = fin; q.push(V); return V;
     }
+    osc(type) { const o = this.ctx.createOscillator(); o.type = type; o.start(); return o; }
+    out(pan, verb) {
+      const sp = pan && this.ctx.createStereoPanner; // aucun bruitage ne dure plus de quatre secondes
+      const V = this.voix('voie' + (sp ? 1 : 0) + (verb ? 1 : 0), this.ctx.currentTime + 5, (c) => {
+        const g = c.createGain(), V = { g }; let node = g;
+        if (sp) { V.p = c.createStereoPanner(); g.connect(V.p); node = V.p; }
+        node.connect(this.sfxBus);
+        if (verb) { V.s = c.createGain(); node.connect(V.s); V.s.connect(this.verbIn); }
+        return V;
+      });
+      if (V.p) V.p.pan.value = Math.max(-1, Math.min(1, pan)); if (V.s) V.s.gain.value = verb; return V.g;
+    }
+    // un filtre entre plusieurs briques et la sortie (il reste à celui qui l'a pris jusqu'à `dur` secondes plus tard)
+    filtre(type, q, dest, dur = 5) { const V = this.voix('filtre', this.ctx.currentTime + dur, (c) => { const f = c.createBiquadFilter(); return { f, lache: f }; }); V.f.type = type; V.f.Q.value = q; V.f.frequency.cancelScheduledValues(0); V.f.connect(dest); return V.f; }
+    env(p, t, peak, att, dur) { p.cancelScheduledValues(0); p.setValueAtTime(0.0001, t); p.exponentialRampToValueAtTime(peak, t + att); p.exponentialRampToValueAtTime(0.0001, t + dur); }
+    glisse(p, f0, f1, t, dur) { p.cancelScheduledValues(0); p.setValueAtTime(f0, t); if (f1 && f1 !== f0) p.exponentialRampToValueAtTime(Math.max(20, f1), t + dur); }
     tone(type, f0, f1, t, dur, peak, dest, att = 0.002) {
-      const ctx = this.ctx;
-      const o = ctx.createOscillator(); o.type = type;
-      o.frequency.setValueAtTime(f0, t);
-      if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
-      const g = ctx.createGain();
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(peak, t + att);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      o.connect(g); g.connect(dest);
-      o.start(t); o.stop(t + dur + 0.05);
-      return o;
+      const V = this.voix('ton', t + dur + 0.1, (c) => { const o = this.osc('sine'), g = c.createGain(); g.gain.value = 0; o.connect(g); return { o, g, lache: g }; });
+      V.o.type = type; this.glisse(V.o.frequency, f0, f1, t, dur); this.env(V.g.gain, t, peak, att, dur); V.g.connect(dest);
     }
     noise(t, dur, type, f0, f1, q, peak, dest) {
-      const ctx = this.ctx;
-      const s = ctx.createBufferSource(); s.buffer = this.noiseBuf; s.loop = dur > 0.4; // le tampon dure 2 s : un souffle long doit pouvoir le reprendre
-      const f = ctx.createBiquadFilter(); f.type = type; f.Q.value = q;
-      f.frequency.setValueAtTime(f0, t);
-      if (f1 && f1 !== f0) f.frequency.exponentialRampToValueAtTime(f1, t + dur);
-      const g = ctx.createGain();
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(peak, t + 0.003);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      s.connect(f); f.connect(g); g.connect(dest);
-      s.start(t, Math.random() * 1.5); s.stop(t + dur + 0.05);
+      const V = this.voix('souffle', t + dur + 0.1, (c) => { const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); g.gain.value = 0; s.buffer = this.noiseBuf; s.loop = true; s.connect(f); f.connect(g); s.start(0, Math.random() * 1.5); return { s, f, g, lache: g }; });
+      V.f.type = type; V.f.Q.value = q; this.glisse(V.f.frequency, f0, f1, t, dur); this.env(V.g.gain, t, peak, 0.003, dur); V.g.connect(dest);
     }
     bell(m, t, dur, peak, dest) {
-      const ctx = this.ctx, f = mtof(m);
-      const car = ctx.createOscillator(); car.type = 'sine'; car.frequency.value = f;
-      const mod = ctx.createOscillator(); mod.type = 'sine'; mod.frequency.value = Math.min(f * 3.5, 20000);
-      const mg = ctx.createGain(); mg.gain.setValueAtTime(f * 2.2, t); mg.gain.exponentialRampToValueAtTime(f * 0.05, t + dur);
-      mod.connect(mg); mg.connect(car.frequency);
-      const g = ctx.createGain();
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      car.connect(g); g.connect(dest);
-      car.start(t); mod.start(t); car.stop(t + dur + 0.05); mod.stop(t + dur + 0.05);
+      const f = mtof(m), V = this.voix('cloche', t + dur + 0.1, (c) => { const car = this.osc('sine'), mod = this.osc('sine'), mg = c.createGain(), g = c.createGain(); g.gain.value = 0; mod.connect(mg); mg.connect(car.frequency); car.connect(g); return { car, mod, mg, g, lache: g }; });
+      V.car.frequency.cancelScheduledValues(0); V.car.frequency.setValueAtTime(f, t); V.mod.frequency.cancelScheduledValues(0); V.mod.frequency.setValueAtTime(Math.min(f * 3.5, 20000), t);
+      V.mg.gain.cancelScheduledValues(0); V.mg.gain.setValueAtTime(f * 2.2, t); V.mg.gain.exponentialRampToValueAtTime(f * 0.05, t + dur);
+      this.env(V.g.gain, t, peak, 0.004, dur); V.g.connect(dest);
     }
     chordNotes() { return this.music ? this.music.chordNotes() : [57, 60, 64, 67]; }
     note(i, oct = 0) { i = Math.floor(i) || 0; const c = this.chordNotes(); // un multiplicateur de ×2,5 donne la même note que ×2
@@ -1395,7 +1381,7 @@ button.tcard:active{transform:scale(.98)}
     },
     drain(A, t) {
       const o = A.out(0, 0.35);
-      const s = A.ctx.createBiquadFilter(); s.type = 'lowpass'; s.frequency.value = 1400; s.connect(o);
+      const s = A.filtre('lowpass', 1, o); s.frequency.setValueAtTime(1400, t);
       A.tone('sawtooth', 420, 55, t, 1.0, 0.13, s, 0.01);
       A.tone('sine', 90, 30, t + 0.1, 0.8, 0.35, o);
       A.duckMusic(0.35, 1.2);
@@ -1406,9 +1392,8 @@ button.tcard:active{transform:scale(.98)}
     },
     jackpot(A, t) {
       const o = A.out(0, 0.5);
-      const f = A.ctx.createBiquadFilter(); f.type = 'lowpass'; f.Q.value = 3;
+      const f = A.filtre('lowpass', 3, o);
       f.frequency.setValueAtTime(400, t); f.frequency.exponentialRampToValueAtTime(7000, t + 0.3);
-      f.connect(o);
       const c = A.chordNotes();
       [...c, c[0] + 12].forEach((m) => { A.tone('sawtooth', mtof(m), 0, t, 1.4, 0.05, f, 0.01); A.tone('sawtooth', mtof(m) * 1.006, 0, t, 1.4, 0.04, f, 0.01); });
       A.noise(t, 1.2, 'highpass', 6000, 3000, 0.7, 0.12, o);
@@ -1892,12 +1877,13 @@ button.tcard:active{transform:scale(.98)}
     },
     // vache : une dent de scie qui glisse à travers deux formants
     meuh(A, t, ok = 0) {
-      const o = A.out(0, 0.2), c = A.ctx, d = ok ? 0.75 : 1.15, k = ok ? 1.28 : 1, os = c.createOscillator(), g = c.createGain();
-      os.type = 'sawtooth'; os.frequency.setValueAtTime(112 * k, t); os.frequency.linearRampToValueAtTime(158 * k, t + d * 0.28); os.frequency.linearRampToValueAtTime(138 * k, t + d * 0.7); os.frequency.linearRampToValueAtTime(96 * k, t + d);
-      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.5, t + 0.12); g.gain.setValueAtTime(0.5, t + d * 0.65); g.gain.linearRampToValueAtTime(0.0001, t + d);
-      os.connect(g);
-      for (const [f0, f1, q, v] of [[260, 520, 4, 1], [700, 980, 6, 0.55], [2100, 2300, 8, 0.12]]) { const b = c.createBiquadFilter(), v2 = c.createGain(); b.type = 'bandpass'; b.Q.value = q; b.frequency.setValueAtTime(f0, t); b.frequency.linearRampToValueAtTime(f1, t + d * 0.35); v2.gain.value = v; g.connect(b); b.connect(v2); v2.connect(o); }
-      os.start(t); os.stop(t + d + 0.05);
+      const o = A.out(0, 0.2), d = ok ? 0.75 : 1.15, k = ok ? 1.28 : 1, V = A.voix('meuh', t + d + 0.1, (c) => {
+        const os = A.osc('sawtooth'), g = c.createGain(), s = c.createGain(), B = []; g.gain.value = 0; os.connect(g);
+        for (const [q, v] of [[4, 1], [6, 0.55], [8, 0.12]]) { const b = c.createBiquadFilter(), v2 = c.createGain(); b.type = 'bandpass'; b.Q.value = q; v2.gain.value = v; g.connect(b); b.connect(v2); v2.connect(s); B.push(b); } return { os, g, B, lache: s };
+      }), f = V.os.frequency, g = V.g.gain;
+      f.cancelScheduledValues(0); f.setValueAtTime(112 * k, t); f.linearRampToValueAtTime(158 * k, t + d * 0.28); f.linearRampToValueAtTime(138 * k, t + d * 0.7); f.linearRampToValueAtTime(96 * k, t + d);
+      g.cancelScheduledValues(0); g.setValueAtTime(0.0001, t); g.linearRampToValueAtTime(0.5, t + 0.12); g.setValueAtTime(0.5, t + d * 0.65); g.linearRampToValueAtTime(0.0001, t + d);
+      [[260, 520], [700, 980], [2100, 2300]].forEach(([f0, f1], i) => { const p = V.B[i].frequency; p.cancelScheduledValues(0); p.setValueAtTime(f0, t); p.linearRampToValueAtTime(f1, t + d * 0.35); }); V.lache.connect(o);
     },
     kraken(A, t) {
       const o = A.out(0, 0.6);
@@ -1907,11 +1893,9 @@ button.tcard:active{transform:scale(.98)}
       A.duckMusic(0.55, 2);
     },
     invasion(A, t) {
-      const o = A.out(0, 0.5), c = A.ctx, os = c.createOscillator(), l = c.createOscillator(), lg = c.createGain(), g = c.createGain();
-      os.type = 'sine'; os.frequency.setValueAtTime(420, t); os.frequency.exponentialRampToValueAtTime(1250, t + 0.7); os.frequency.exponentialRampToValueAtTime(520, t + 1.7);
-      l.frequency.value = 7; lg.gain.value = 26; l.connect(lg); lg.connect(os.frequency);
-      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.16, t + 0.1); g.gain.setValueAtTime(0.16, t + 1.3); g.gain.linearRampToValueAtTime(0.0001, t + 1.75);
-      os.connect(g); g.connect(o); os.start(t); l.start(t); os.stop(t + 1.8); l.stop(t + 1.8);
+      const o = A.out(0, 0.5), V = A.voix('invasion', t + 1.9, (c) => { const os = A.osc('sine'), l = A.osc('sine'), lg = c.createGain(), g = c.createGain(); g.gain.value = 0; l.frequency.value = 7; lg.gain.value = 26; l.connect(lg); lg.connect(os.frequency); os.connect(g); return { os, g, lache: g }; }), f = V.os.frequency, g = V.g.gain;
+      f.cancelScheduledValues(0); f.setValueAtTime(420, t); f.exponentialRampToValueAtTime(1250, t + 0.7); f.exponentialRampToValueAtTime(520, t + 1.7);
+      g.cancelScheduledValues(0); g.setValueAtTime(0.0001, t); g.linearRampToValueAtTime(0.16, t + 0.1); g.setValueAtTime(0.16, t + 1.3); g.linearRampToValueAtTime(0.0001, t + 1.75); V.g.connect(o);
       for (let k = 0; k < 4; k++) A.tone('square', k % 2 ? 330 : 440, 0, t + 0.15 + k * 0.3, 0.16, 0.035, o, 0.01);
       A.duckMusic(0.55, 1.9);
     },
@@ -1948,10 +1932,12 @@ button.tcard:active{transform:scale(.98)}
 
 // ===== 01c_music_v2.js =====
 /* COMÈTE v2 — musiques enregistrées et sons de boss.
-   - pistes AAC chargées à la demande (fetch + decodeAudioData), bouclage sans couture
-     entre les points du manifeste, fondu enchaîné entre pistes, cache limité à 4 pistes ;
+   - pistes chargées à la demande (fetch + decodeAudioData), bouclage sans couture
+     entre les points du manifeste, fondu enchaîné entre pistes ;
+   - v5.5, plateaux : le thème est une boîte de morceaux de huit mesures (tools/audio/moteur.py) que « Suite » enchaîne
+     dans un ordre qui change et qui suit la partie ; seuls les morceaux utiles sont décodés ;
    - couche « multibille » calée sur la mesure du thème en cours ;
-   - en attendant qu'une piste soit prête, la musique générative v1 joue : jamais de silence ;
+   - si une piste ne se charge pas, la musique générative v1 joue ;
    - les effets sonores restent accordés : l'accord courant est lu dans la piste ;
    - banque de sons par boss (apparition, alerte, attaque, coup, défaite) ;
    - chaîne de sortie pensée pour l'iPad : passe-haut, compresseur, reprise après interruption. */
@@ -1965,43 +1951,45 @@ button.tcard:active{transform:scale(.98)}
       this.lp = this.ctx.createBiquadFilter(); this.lp.type = 'lowpass'; this.lp.frequency.value = 20000; this.lp.Q.value = 0.5;
       this.out = this.ctx.createGain(); this.out.gain.value = 0.95;
       this.out.connect(this.lp); this.lp.connect(A.duck);
-      this.buffers = new Map(); this.loading = new Map(); this.order = [];
+      this.buffers = new Map(); this.loading = new Map(); this.order = []; this.brut = new Map(); // brut : boîtes de morceaux encore compressées
       this.cur = null; this.stem = null; this.paused = false; this.base = 20000;
     }
     meta(id) { return CM.MUSIC ? CM.MUSIC[id] : null; }
     has(id) { return !!this.meta(id); }
-    ready(id) { return this.buffers.has(id); }
+    ready(id) { return this.buffers.has(id) || this.brut.has(id); }
     load(id) {
       if (this.buffers.has(id)) return Promise.resolve(this.buffers.get(id));
       if (this.loading.has(id)) return this.loading.get(id);
       const m = this.meta(id);
+      if (m && m.parts) return this.loadSuite(id, m);
       if (!m || typeof fetch === 'undefined') return Promise.reject(new Error('piste inconnue ' + id));
       const p = fetch(ASSET + m.file)
         .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
         .then((ab) => new Promise((res, rej) => this.ctx.decodeAudioData(ab, res, rej)))
-        .then((buf) => { const lb = this.makeLoop(buf, m); this.loading.delete(id); this.buffers.set(id, lb); this.touch(id); return lb; })
+        .then((buf) => { this.couture(buf, m); this.loading.delete(id); this.buffers.set(id, buf); this.touch(id); return buf; })
         .catch((e) => { this.loading.delete(id); throw e; });
       this.loading.set(id, p);
       return p;
     }
-    // Extrait la boucle [loopStart, loopEnd[ dans un tampon à part, avec un fondu de 25 ms entre son début et
-    // la suite naturelle de sa fin : la couture est continue quel que soit le décalage ou le bruit du décodeur.
-    makeLoop(buf, m) {
-      const sr = buf.sampleRate, a = Math.round(m.loopStart * sr);
-      const n = Math.min(Math.round((m.loopEnd - m.loopStart) * sr), buf.length - a - 1);
-      const F = Math.min(1024, buf.length - a - n);
-      const out = this.ctx.createBuffer(buf.numberOfChannels, n, sr);
-      for (let c = 0; c < buf.numberOfChannels; c++) {
-        const src = buf.getChannelData(c), dst = out.getChannelData(c);
-        dst.set(src.subarray(a, a + n));
-        for (let i = 0; i < F; i++) { const w = i / F; dst[i] = src[a + n + i] * (1 - w) + src[a + i] * w; }
-      }
-      return out;
+    // boucle [loopStart, loopEnd[ jouée sur place : son début est fondu sur 25 ms avec la suite naturelle de sa fin, sans recopier la piste (elle pèse 40 Mo)
+    couture(buf, m) {
+      const sr = buf.sampleRate, a = Math.round(m.loopStart * sr), n = Math.min(Math.round((m.loopEnd - m.loopStart) * sr), buf.length - a - 1), F = Math.min(1024, buf.length - a - n);
+      for (let c = 0; c < buf.numberOfChannels; c++) { const x = buf.getChannelData(c); for (let i = 0; i < F; i++) { const w = i / F; x[a + i] = x[a + n + i] * (1 - w) + x[a + i] * w; } }
+      buf.boucle = [a / sr, (a + n) / sr];
     }
+    // les morceaux d'un plateau restent compressés en mémoire (moins de 2 Mo) ; chacun est décodé juste avant de jouer
+    loadSuite(id, m) {
+      if (this.brut.has(id)) return Promise.resolve(id);
+      const p = fetch(ASSET + m.file).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
+        .then((ab) => { this.loading.delete(id); this.brut.set(id, ab); const L = [...this.brut.keys()].filter((k) => k !== id && !(this.cur && this.cur.id === k)); while (this.brut.size > 5 && L.length) this.brut.delete(L.shift()); return id; })
+        .catch((e) => { this.loading.delete(id); throw e; });
+      this.loading.set(id, p); return p;
+    }
+    decode(ab, m, k) { const [a, n] = m.parts[k]; return new Promise((res, rej) => this.ctx.decodeAudioData(ab.slice(a, a + n), res, rej)); }
     touch(id) {
       this.order = this.order.filter((x) => x !== id); this.order.push(id);
       const keep = new Set([this.cur && this.cur.id, this.stem && this.stem.id, id]);
-      while (this.order.length > 4) {
+      while (this.order.length > 2) { // une piste décodée pèse 40 Mo : celle qui joue, et la suivante
         const victim = this.order.find((x) => !keep.has(x));
         if (!victim) break;
         this.order = this.order.filter((x) => x !== victim);
@@ -2012,17 +2000,20 @@ button.tcard:active{transform:scale(.98)}
     startSource(id, gain0, when) {
       const m = this.meta(id), buf = this.buffers.get(id);
       const src = this.ctx.createBufferSource();
-      src.buffer = buf; src.loop = true;
-      const g = this.ctx.createGain(); g.gain.value = gain0;
+      src.buffer = buf; src.loop = true; src.loopStart = buf.boucle[0]; src.loopEnd = buf.boucle[1];
+      const V = this.A.voix('piste', Infinity, (c) => { const g = c.createGain(); return { g, lache: g }; }), g = V.g; // un réglage qui ressert (voir « voix » dans 01_audio.js)
+      g.gain.cancelScheduledValues(0); g.gain.value = gain0;
       src.connect(g); g.connect(this.out);
-      return { id, src, g, m, len: buf.duration, t0: when };
+      return { id, src, g, V, m, a: buf.boucle[0], len: buf.boucle[1] - buf.boucle[0], t0: when };
     }
     fadeOut(v, t, d) {
       if (!v) return;
+      if (v.suite) { v.suite.arrete(t, d); return; }
       v.g.gain.cancelScheduledValues(t);
       v.g.gain.setValueAtTime(v.g.gain.value, t);
       v.g.gain.linearRampToValueAtTime(0, t + d);
       try { v.src.stop(t + d + 0.05); } catch (e) { /* déjà arrêtée */ }
+      v.V.fin = t + d + 0.5;
     }
     // joue la piste `id` (fondu enchaîné) ; renvoie false si elle n'est pas encore décodée
     setTrack(id, fade = 1.4) {
@@ -2031,8 +2022,9 @@ button.tcard:active{transform:scale(.98)}
       const t = this.ctx.currentTime + 0.03;
       this.setStem(false);
       this.fadeOut(this.cur, t, fade);
+      if (this.brut.has(id)) { this.cur = new Suite(this, id, t, fade).v; return true; }
       const v = this.startSource(id, 0, t);
-      v.src.start(t, 0);
+      v.src.start(t, v.a);
       v.g.gain.setValueAtTime(0, t);
       v.g.gain.linearRampToValueAtTime(1, t + fade * 0.8);
       this.cur = v;
@@ -2044,6 +2036,7 @@ button.tcard:active{transform:scale(.98)}
     setStem(on) {
       this.wantStem = on;
       const t = this.ctx.currentTime;
+      if (this.cur && this.cur.suite) { this.cur.suite.multi(on); return; }
       if (!on) { if (this.stem) { this.fadeOut(this.stem, t, 0.8); this.stem = null; } return; }
       const c = this.cur;
       if (!c || this.stem) return;
@@ -2054,7 +2047,7 @@ button.tcard:active{transform:scale(.98)}
       const tb = c.t0 + Math.ceil((t + 0.06 - c.t0) / bar) * bar;
       const v = this.startSource(sid, 0, tb);
       const pos = ((tb - c.t0) % c.len + c.len) % c.len;
-      v.src.start(tb, pos % v.len);
+      v.src.start(tb, v.a + (pos % v.len));
       v.g.gain.setValueAtTime(0, tb);
       v.g.gain.linearRampToValueAtTime(1, tb + 0.25);
       this.stem = v;
@@ -2075,7 +2068,7 @@ button.tcard:active{transform:scale(.98)}
     }
     // accord courant de la piste (pour accorder les effets sonores)
     chordNotes() {
-      const c = this.cur;
+      const c = this.cur; if (c && c.suite) return c.suite.accord();
       if (!c || !c.m.prog) return null;
       const pos = ((this.ctx.currentTime - c.t0) % c.len + c.len) % c.len;
       const bar = Math.floor(pos / (240 / c.m.bpm));
@@ -2083,6 +2076,53 @@ button.tcard:active{transform:scale(.98)}
       return iv.slice(0, 4).map((v) => c.m.key + v);
     }
   }
+
+  /* L'enchaînement des morceaux d'un plateau. Toutes les huit mesures, un accompagnement et une mélodie (ou aucune) sont choisis :
+     jamais deux fois la même paire de suite, le thème revient toutes les deux minutes environ, un pont change les accords, une respiration
+     remonte vers le plein. Chaque morceau a une marge avant (pre) et laisse sonner sa fin : le suivant part pile sur la mesure. */
+  const FORMES = ['1121R', '11221', '1212R', '11211R', '12211', '1122R'];
+  class Suite {
+    constructor(mv, id, t, fade) {
+      this.mv = mv; this.ctx = mv.ctx; this.m = mv.meta(id); this.boss = /^boss_/.test(id); this.ab = mv.brut.get(id); this.dur = this.m.bars * this.m.bar; this.k = 0; this.vu = {}; this.paires = []; this.forme = '1121R'; this.i = 0; this.mort = false; this.poses = []; this.dec = new Map();
+      const piste = () => { const V = mv.A.voix('piste', Infinity, (c) => { const g = c.createGain(); return { g, lache: g }; }); V.g.gain.cancelScheduledValues(0); return V; };
+      this.V = piste(); this.S = piste(); this.C = piste(); this.M = piste(); this.S.g.gain.value = 1; this.C.g.gain.value = 0.82; this.M.g.gain.value = 0; for (const q of [this.S, this.C, this.M]) q.g.connect(this.V.g); this.V.g.connect(mv.out);
+      const g = this.V.g.gain; g.setValueAtTime(0.0001, t); this.fade = fade; this.v = { id, m: this.m, suite: this, g: this.V.g, V: this.V, t0: t, len: this.dur }; this.T = null;
+      this.h = setInterval(() => this.avance(), 300); this.avance();
+    }
+    rnd() { return Math.random(); }
+    choisis() { // ce qui suit : accompagnement et mélodie
+      const a = this.mv.ambiance ? this.mv.ambiance() || {} : {}; if (this.i >= this.forme.length) { this.i = 0; const L = FORMES.filter((f) => f !== this.forme); this.forme = L[Math.floor(this.rnd() * L.length)]; }
+      let f = this.forme[this.i++]; if (f === 'R' && (a.multi || a.k > 0.75 || this.boss)) f = '1'; if (a.attente && this.k > 1 && f === '1' && this.der !== 's5') f = 'R'; // la bille attend : on respire ; l'objectif approche, ou un boss : on ne lâche rien
+      const age = (x) => (this.vu[x] == null ? 12 : this.k - this.vu[x]), S = f === 'R' ? ['s5'] : f === '2' ? ['s3', 's4'] : ['s1', 's2'], C = f === 'R' ? ['', 'c1'] : f === '2' ? ['d1', 'd2', ''] : ['c1', 'c2', 'c3', '']; let m = null, best = -1;
+      for (const s of S) for (const c of C) {
+        if (f === 'R' && c && age(c) < 6) continue; const q = s + c; if (this.paires.includes(q)) continue;
+        const w = (age(s) + 0.5) * (c ? Math.pow(age(c), 1.5) * (c === 'c1' || c === 'd1' ? 1.25 : 1) : 0.8 * Math.pow(age('0'), 1.6)) * (0.55 + 0.9 * this.rnd()); if (w > best) { best = w; m = [s, c]; }
+      }
+      if (this.k === 0) m = ['s1', 'c1']; m = m || [S[0], '']; this.vu[m[0]] = this.k; this.vu[m[1] || '0'] = this.k; this.der = m[0]; this.paires.push(m[0] + m[1]); if (this.paires.length > 7) this.paires.shift(); return m;
+    }
+    son(k) { let p = this.dec.get(k); if (!p) { p = this.mv.decode(this.ab, this.m, k).then((b) => (p.b = b)); p.catch(() => {}); this.dec.set(k, p); } return p; }
+    avance() {
+      if (this.mort) return; const now = this.ctx.currentTime;
+      if (!this.suiv) { const [s, c] = this.choisis(); this.suiv = { s, c, ks: c ? [s, c] : [s] }; }
+      const n = this.suiv; if (this.T == null || this.T - now < 7) for (const k of n.ks) this.son(k); if (this.veut) this.son('m');
+      if (n.ks.every((k) => this.son(k).b) && (this.T == null || this.T - now < 2.5)) {
+        const T = this.T == null ? now + 0.1 : this.T; if (this.T == null) { this.v.t0 = T; const g = this.V.g.gain; g.setValueAtTime(0.0001, T - 0.05); g.linearRampToValueAtTime(1, T + this.fade * 0.6); }
+        const P = { T, g: n.s === 's3' || n.s === 's4' ? 2 : 1, src: [], ks: n.ks }; this.poses.push(P); this.pose(P, n.s, this.S); if (n.c) this.pose(P, n.c, this.C); if (this.veut && this.son('m').b) this.pose(P, 'm', this.M); this.T = T + this.dur; this.suiv = null; this.k++;
+        const reste = new Set(['m']); for (const q of this.poses) if (q.T + this.dur > now) for (const k of q.ks) reste.add(k); for (const k of this.dec.keys()) if (!reste.has(k)) this.dec.delete(k); // les morceaux finis libèrent leur mémoire
+      }
+      while (this.poses.length > 3) this.poses.shift(); const a = this.actuel(); if (a) this.v.t0 = a.T;
+    }
+    pose(P, k, V) { const src = this.ctx.createBufferSource(), d = P.T - this.m.pre, t = Math.max(d, this.ctx.currentTime + 0.02); src.buffer = this.son(k).b; src.connect(V.g); src.start(t, t - d); P.src.push(src); if (k === 'm') P.m = src; return src; }
+    actuel() { const t = this.ctx.currentTime; let a = null; for (const P of this.poses) if (P.T <= t + 0.02) a = P; return a || this.poses[0] || null; }
+    accord() { const P = this.actuel(); if (!P) return null; const b = (this.ctx.currentTime - P.T) / this.m.bar, B = this.m['h' + P.g][Math.max(0, Math.min(this.m.bars - 1, Math.floor(b)))], c = B[Math.min(B.length - 1, Math.floor((b - Math.floor(b)) * B.length))]; return c.slice(0, 4).map((v) => this.m.key + v); }
+    multi(on) {
+      if (this.veut === on) return; this.veut = on; const t = this.ctx.currentTime, g = this.M.g.gain;
+      if (!on) { g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0, t + 0.8); for (const P of this.poses) if (P.m) { try { P.m.stop(t + 0.9); } catch (e) { /* déjà finie */ } P.m = null; } return; }
+      this.son('m').then(() => { if (!this.veut || this.mort) return; const u = this.ctx.currentTime; g.cancelScheduledValues(u); g.setValueAtTime(g.value, u); g.linearRampToValueAtTime(1, u + 0.3); for (const P of this.poses) if (!P.m && P.T + this.dur > u + 0.3) this.pose(P, 'm', this.M); }).catch(() => {});
+    }
+    arrete(t, d) { if (this.mort) return; this.mort = true; clearInterval(this.h); const g = this.V.g.gain; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0, t + d); for (const P of this.poses) for (const s of P.src) { try { s.stop(t + d + 0.05); } catch (e) { /* déjà finie */ } } this.dec.clear(); this.poses = []; for (const V of [this.V, this.S, this.C, this.M]) V.fin = t + d + 0.5; }
+  }
+  CM.Suite = Suite;
 
   class BossBank {
     constructor(A) { this.A = A; this.ctx = A.ctx; this.bufs = new Map(); this.loading = new Map(); this.active = null; }
@@ -2102,9 +2142,8 @@ button.tcard:active{transform:scale(.98)}
       if (!buf || !m || !m.parts[part]) return false;
       const [st, d] = m.parts[part];
       const src = this.ctx.createBufferSource(); src.buffer = buf;
-      const g = this.ctx.createGain(); g.gain.value = gain;
-      src.connect(g); g.connect(this.A.sfxBus);
-      const send = this.ctx.createGain(); send.gain.value = part === 'hit' ? 0.12 : 0.25; g.connect(send); send.connect(this.A.verbIn);
+      const V = this.A.voix('banque', this.ctx.currentTime + d + 0.3, (c) => { const g = c.createGain(), s = c.createGain(); g.connect(s); return { g, s, lache: g }; }), g = V.g; // il ressert
+      g.gain.value = gain; V.s.gain.value = part === 'hit' ? 0.12 : 0.25; g.connect(V.s); V.s.connect(this.A.verbIn); src.connect(g); g.connect(this.A.sfxBus);
       src.start(this.ctx.currentTime + 0.005, st, d);
       if (part !== 'hit') this.A.duckMusic(part === 'warn' ? 0.3 : 0.55, d * 0.8);
       return true;
@@ -2154,3268 +2193,53 @@ button.tcard:active{transform:scale(.98)}
   AP.setBoss = function (id) { if (this.bossBank) this.bossBank.setBoss(id); };
   AP.preloadMusic = function (ids) { if (this.mv2) this.mv2.preload(ids); };
 
-  // la musique générative ne calcule plus rien quand une piste enregistrée a pris le relais
+  // la musique générative ne joue plus que si une piste n'a pas pu se charger : elle crée et jette des nœuds sans arrêt, et Safari ne le supporte pas (voir « voix »)
   const MusicV1 = CM.Audio.Music;
   if (MusicV1) {
     const sched0 = MusicV1.prototype.schedule;
-    MusicV1.prototype.schedule = function (s, t) { if (this.mode === 'off') return; sched0.call(this, s, t); };
+    MusicV1.prototype.schedule = function (s, t) { if (this.mode === 'off' || !(this.A.mv2 && this.A.mv2.secours)) return; sched0.call(this, s, t); };
   }
   CM.MusicV2 = MusicV2;
 })();
 
 // ===== 01d_music_manifest.js =====
-/* COMÈTE v2 — manifeste des musiques (généré par tools/audio/music.py) */
+/* COMÈTE — manifeste des musiques (écrit par tools/audio/manifeste.py) : pistes à boucle, et thèmes de plateau en morceaux */
 globalThis.CM = globalThis.CM || {};
 CM.MUSIC = {
- "boss_astre": {
-  "bars": 32,
-  "bpm": 140,
-  "cb": 1,
-  "file": "mus_boss_astre.mp3",
-  "key": 55,
-  "loopEnd": 55.357143,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    0,
-    3,
-    7,
-    10
-   ],
-   [
-    -4,
-    0,
-    3,
-    7
-   ],
-   [
-    -9,
-    -5,
-    -2,
-    2
-   ],
-   [
-    -2,
-    2,
-    5,
-    9
-   ],
-   [
-    -7,
-    -4,
-    0,
-    3
-   ],
-   [
-    -4,
-    0,
-    3,
-    7
-   ],
-   [
-    -5,
-    -1,
-    2,
-    5
-   ],
-   [
-    -5,
-    -1,
-    2,
-    5
-   ]
-  ]
- },
- "boss_avare": {
-  "bars": 48,
-  "bpm": 112,
-  "cb": 1,
-  "file": "mus_boss_avare.mp3",
-  "key": 48,
-  "loopEnd": 103.357143,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    -4,
-    0,
-    3
-   ],
-   [
-    -7,
-    -4,
-    0
-   ],
-   [
-    -5,
-    -1,
-    2,
-    5
-   ],
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    -4,
-    0,
-    3
-   ],
-   [
-    -7,
-    -4,
-    0
-   ],
-   [
-    -5,
-    -1,
-    2,
-    5
-   ],
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    -4,
-    0,
-    3
-   ],
-   [
-    -7,
-    -4,
-    0
-   ],
-   [
-    -5,
-    -1,
-    2,
-    5
-   ],
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    -4,
-    0,
-    3
-   ],
-   [
-    -7,
-    -4,
-    0
-   ],
-   [
-    -5,
-    -1,
-    2,
-    5
-   ],
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    -4,
-    0,
-    3
-   ],
-   [
-    -7,
-    -4,
-    0
-   ],
-   [
-    -5,
-    -1,
-    2,
-    5
-   ],
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    -4,
-    0,
-    3
-   ],
-   [
-    -7,
-    -4,
-    0
-   ],
-   [
-    -5,
-    -1,
-    2,
-    5
-   ],
-   [
-    3,
-    7,
-    10
-   ],
-   [
-    -2,
-    2,
-    5
-   ],
-   [
-    -4,
-    0,
-    3
-   ],
-   [
-    -5,
-    -1,
-    2,
-    5
-   ],
-   [
-    3,
-    7,
-    10
-   ],
-   [
-    -2,
-    2,
-    5
-   ],
-   [
-    -4,
-    0,
-    3
-   ],
-   [
-    -5,
-    -1,
-    2,
-    5
-   ],
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    -4,
-    0,
-    3
-   ],
-   [
-    -7,
-    -4,
-    0
-   ],
-   [
-    -5,
-    -1,
-    2,
-    5
-   ],
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    -4,
-    0,
-    3
-   ],
-   [
-    -7,
-    -4,
-    0
-   ],
-   [
-    -5,
-    -1,
-    2,
-    5
-   ],
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    -4,
-    0,
-    3
-   ],
-   [
-    -7,
-    -4,
-    0
-   ],
-   [
-    -5,
-    -1,
-    2,
-    5
-   ],
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    -4,
-    0,
-    3
-   ],
-   [
-    -7,
-    -4,
-    0
-   ],
-   [
-    -5,
-    -1,
-    2,
-    5
-   ]
-  ]
- },
- "boss_colosse": {
-  "bars": 40,
-  "bpm": 88,
-  "cb": 1,
-  "file": "mus_boss_colosse.mp3",
-  "key": 50,
-  "loopEnd": 109.590907,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    0,
-    7,
-    12
-   ],
-   [
-    -4,
-    3,
-    8
-   ],
-   [
-    -2,
-    5,
-    10
-   ],
-   [
-    0,
-    7,
-    12
-   ],
-   [
-    0,
-    7,
-    12
-   ],
-   [
-    -4,
-    3,
-    8
-   ],
-   [
-    -2,
-    5,
-    10
-   ],
-   [
-    0,
-    7,
-    12
-   ],
-   [
-    0,
-    7,
-    12
-   ],
-   [
-    -4,
-    3,
-    8
-   ],
-   [
-    -2,
-    5,
-    10
-   ],
-   [
-    0,
-    7,
-    12
-   ],
-   [
-    0,
-    7,
-    12
-   ],
-   [
-    -4,
-    3,
-    8
-   ],
-   [
-    -2,
-    5,
-    10
-   ],
-   [
-    0,
-    7,
-    12
-   ],
-   [
-    0,
-    7,
-    12
-   ],
-   [
-    1,
-    8,
-    13
-   ],
-   [
-    0,
-    7,
-    12
-   ],
-   [
-    -2,
-    5,
-    10
-   ],
-   [
-    0,
-    7,
-    12
-   ],
-   [
-    1,
-    8,
-    13
-   ],
-   [
-    -4,
-    3,
-    8
-   ],
-   [
-    -5,
-    2,
-    7
-   ],
-   [
-    0,
-    7,
-    12
-   ],
-   [
-    -4,
-    3,
-    8
-   ],
-   [
-    -2,
-    5,
-    10
-   ],
-   [
-    0,
-    7,
-    12
-   ],
-   [
-    0,
-    7,
-    12
-   ],
-   [
-    -4,
-    3,
-    8
-   ],
-   [
-    -2,
-    5,
-    10
-   ],
-   [
-    0,
-    7,
-    12
-   ],
-   [
-    2,
-    9,
-    14
-   ],
-   [
-    -2,
-    5,
-    10
-   ],
-   [
-    0,
-    7,
-    12
-   ],
-   [
-    2,
-    9,
-    14
-   ],
-   [
-    2,
-    9,
-    14
-   ],
-   [
-    -2,
-    5,
-    10
-   ],
-   [
-    0,
-    7,
-    12
-   ],
-   [
-    2,
-    9,
-    14
-   ]
-  ]
- },
- "boss_courtjus": {
-  "bars": 24,
-  "bpm": 146,
-  "cb": 1,
-  "file": "mus_boss_courtjus.mp3",
-  "key": 51,
-  "loopEnd": 39.952063,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    1,
-    5,
-    8
-   ],
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    -2,
-    1,
-    5
-   ]
-  ]
- },
- "boss_devoreur": {
-  "bars": 48,
-  "bpm": 122,
-  "cb": 1,
-  "file": "mus_boss_devoreur.mp3",
-  "key": 53,
-  "loopEnd": 94.926236,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    -4,
-    0,
-    3
-   ],
-   [
-    -2,
-    2,
-    5
-   ],
-   [
-    -5,
-    -1,
-    2
-   ],
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    -4,
-    0,
-    3
-   ],
-   [
-    -2,
-    2,
-    5
-   ],
-   [
-    -5,
-    -1,
-    2
-   ],
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    -4,
-    0,
-    3
-   ],
-   [
-    -2,
-    2,
-    5
-   ],
-   [
-    -5,
-    -1,
-    2
-   ],
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    -4,
-    0,
-    3
-   ],
-   [
-    -2,
-    2,
-    5
-   ],
-   [
-    -5,
-    -1,
-    2
-   ],
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    -4,
-    0,
-    3
-   ],
-   [
-    -2,
-    2,
-    5
-   ],
-   [
-    -5,
-    -1,
-    2
-   ],
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    -4,
-    0,
-    3
-   ],
-   [
-    -2,
-    2,
-    5
-   ],
-   [
-    -5,
-    -1,
-    2
-   ],
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    1,
-    5,
-    8
-   ],
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    -2,
-    2,
-    5
-   ],
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    1,
-    5,
-    8
-   ],
-   [
-    -4,
-    0,
-    3
-   ],
-   [
-    -5,
-    -1,
-    2
-   ],
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    -4,
-    0,
-    3
-   ],
-   [
-    -2,
-    2,
-    5
-   ],
-   [
-    -5,
-    -1,
-    2
-   ],
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    -4,
-    0,
-    3
-   ],
-   [
-    -2,
-    2,
-    5
-   ],
-   [
-    -5,
-    -1,
-    2
-   ],
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    -4,
-    0,
-    3
-   ],
-   [
-    -2,
-    2,
-    5
-   ],
-   [
-    -5,
-    -1,
-    2
-   ],
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    -4,
-    0,
-    3
-   ],
-   [
-    -2,
-    2,
-    5
-   ],
-   [
-    -5,
-    -1,
-    2
-   ]
-  ]
- },
- "boss_eclipse_b": {
-  "bars": 32,
-  "bpm": 70,
-  "cb": 1,
-  "file": "mus_boss_eclipse_b.mp3",
-  "key": 47,
-  "loopEnd": 110.214286,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    0,
-    3,
-    7,
-    10
-   ],
-   [
-    -4,
-    0,
-    3,
-    7
-   ],
-   [
-    -7,
-    -4,
-    0,
-    3
-   ],
-   [
-    -5,
-    -1,
-    2,
-    6
-   ],
-   [
-    0,
-    3,
-    7,
-    10
-   ],
-   [
-    -4,
-    0,
-    3,
-    7
-   ],
-   [
-    -7,
-    -4,
-    0,
-    3
-   ],
-   [
-    -5,
-    -1,
-    2,
-    6
-   ],
-   [
-    0,
-    3,
-    7,
-    10
-   ],
-   [
-    -4,
-    0,
-    3,
-    7
-   ],
-   [
-    -7,
-    -4,
-    0,
-    3
-   ],
-   [
-    -5,
-    -1,
-    2,
-    6
-   ],
-   [
-    0,
-    3,
-    7,
-    10
-   ],
-   [
-    -4,
-    0,
-    3,
-    7
-   ],
-   [
-    -7,
-    -4,
-    0,
-    3
-   ],
-   [
-    -5,
-    -1,
-    2,
-    6
-   ],
-   [
-    3,
-    7,
-    10,
-    14
-   ],
-   [
-    -2,
-    2,
-    5,
-    9
-   ],
-   [
-    -4,
-    0,
-    3,
-    7
-   ],
-   [
-    -5,
-    -1,
-    2,
-    5
-   ],
-   [
-    3,
-    7,
-    10,
-    14
-   ],
-   [
-    -2,
-    2,
-    5,
-    9
-   ],
-   [
-    -4,
-    0,
-    3,
-    7
-   ],
-   [
-    -5,
-    -1,
-    2,
-    5
-   ],
-   [
-    0,
-    3,
-    7,
-    10
-   ],
-   [
-    -4,
-    0,
-    3,
-    7
-   ],
-   [
-    -7,
-    -4,
-    0,
-    3
-   ],
-   [
-    -5,
-    -1,
-    2,
-    6
-   ],
-   [
-    0,
-    3,
-    7,
-    10
-   ],
-   [
-    -4,
-    0,
-    3,
-    7
-   ],
-   [
-    -7,
-    -4,
-    0,
-    3
-   ],
-   [
-    -5,
-    -1,
-    2,
-    6
-   ]
-  ]
- },
- "boss_fileuse": {
-  "bars": 24,
-  "bpm": 132,
-  "cb": 1,
-  "file": "mus_boss_fileuse.mp3",
-  "key": 50,
-  "loopEnd": 44.136372,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    -5,
-    -1,
-    2
-   ],
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    -4,
-    0,
-    3
-   ],
-   [
-    -7,
-    -4,
-    0
-   ],
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    -5,
-    -1,
-    2,
-    5
-   ],
-   [
-    0,
-    3,
-    7
-   ]
-  ]
- },
- "boss_pesanteur": {
-  "bars": 32,
-  "bpm": 76,
-  "cb": 1,
-  "file": "mus_boss_pesanteur.mp3",
-  "key": 49,
-  "loopEnd": 101.55263,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    0,
-    7,
-    12,
-    15
-   ],
-   [
-    0,
-    7,
-    12,
-    15
-   ],
-   [
-    -4,
-    3,
-    8,
-    12
-   ],
-   [
-    -5,
-    2,
-    7,
-    11
-   ],
-   [
-    0,
-    7,
-    12,
-    15
-   ],
-   [
-    0,
-    7,
-    12,
-    15
-   ],
-   [
-    -4,
-    3,
-    8,
-    12
-   ],
-   [
-    -5,
-    2,
-    7,
-    11
-   ],
-   [
-    0,
-    7,
-    12,
-    15
-   ],
-   [
-    0,
-    7,
-    12,
-    15
-   ],
-   [
-    -4,
-    3,
-    8,
-    12
-   ],
-   [
-    -5,
-    2,
-    7,
-    11
-   ],
-   [
-    0,
-    7,
-    12,
-    15
-   ],
-   [
-    0,
-    7,
-    12,
-    15
-   ],
-   [
-    -4,
-    3,
-    8,
-    12
-   ],
-   [
-    -5,
-    2,
-    7,
-    11
-   ],
-   [
-    -4,
-    3,
-    8,
-    12
-   ],
-   [
-    -2,
-    5,
-    10,
-    14
-   ],
-   [
-    0,
-    7,
-    12,
-    15
-   ],
-   [
-    0,
-    7,
-    12,
-    15
-   ],
-   [
-    -4,
-    3,
-    8,
-    12
-   ],
-   [
-    -2,
-    5,
-    10,
-    14
-   ],
-   [
-    -5,
-    2,
-    7,
-    11
-   ],
-   [
-    -5,
-    2,
-    7,
-    11
-   ],
-   [
-    0,
-    7,
-    12,
-    15
-   ],
-   [
-    0,
-    7,
-    12,
-    15
-   ],
-   [
-    -4,
-    3,
-    8,
-    12
-   ],
-   [
-    -5,
-    2,
-    7,
-    11
-   ],
-   [
-    0,
-    7,
-    12,
-    15
-   ],
-   [
-    0,
-    7,
-    12,
-    15
-   ],
-   [
-    -4,
-    3,
-    8,
-    12
-   ],
-   [
-    -5,
-    2,
-    7,
-    11
-   ]
-  ]
- },
- "boss_tempete": {
-  "bars": 24,
-  "bpm": 134,
-  "cb": 1,
-  "file": "mus_boss_tempete.mp3",
-  "key": 52,
-  "loopEnd": 43.485079,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    -4,
-    0,
-    3
-   ],
-   [
-    -2,
-    2,
-    5
-   ],
-   [
-    -5,
-    -1,
-    2
-   ]
-  ]
- },
- "boss_tictac": {
-  "bars": 24,
-  "bpm": 138,
-  "cb": 1,
-  "file": "mus_boss_tictac.mp3",
-  "key": 45,
-  "loopEnd": 42.239138,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    0,
-    3,
-    8
-   ],
-   [
-    0,
-    3,
-    9
-   ],
-   [
-    0,
-    3,
-    8
-   ],
-   [
-    -4,
-    0,
-    3
-   ],
-   [
-    -2,
-    2,
-    5
-   ],
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    -5,
-    -1,
-    2
-   ]
-  ]
- },
- "shop": {
-  "bars": 48,
-  "bpm": 94,
-  "cb": 1,
-  "file": "mus_shop.mp3",
-  "key": 50,
-  "loopEnd": 123.053197,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    4,
-    7,
-    11,
-    14
-   ],
-   [
-    -1,
-    2,
-    7,
-    9
-   ],
-   [
-    -5,
-    2,
-    7,
-    11
-   ],
-   [
-    -3,
-    4,
-    7,
-    10
-   ],
-   [
-    4,
-    7,
-    11,
-    14
-   ],
-   [
-    -1,
-    2,
-    7,
-    9
-   ],
-   [
-    -5,
-    2,
-    7,
-    11
-   ],
-   [
-    -3,
-    4,
-    7,
-    10
-   ],
-   [
-    4,
-    7,
-    11,
-    14
-   ],
-   [
-    -1,
-    2,
-    7,
-    9
-   ],
-   [
-    -5,
-    2,
-    7,
-    11
-   ],
-   [
-    -3,
-    4,
-    7,
-    10
-   ],
-   [
-    4,
-    7,
-    11,
-    14
-   ],
-   [
-    -1,
-    2,
-    7,
-    9
-   ],
-   [
-    -5,
-    2,
-    7,
-    11
-   ],
-   [
-    -3,
-    4,
-    7,
-    10
-   ],
-   [
-    5,
-    9,
-    12,
-    16
-   ],
-   [
-    -5,
-    -1,
-    5,
-    9
-   ],
-   [
-    4,
-    7,
-    11,
-    14
-   ],
-   [
-    -3,
-    0,
-    4,
-    7
-   ],
-   [
-    2,
-    5,
-    9,
-    16
-   ],
-   [
-    -5,
-    5,
-    11,
-    16
-   ],
-   [
-    0,
-    4,
-    11,
-    14
-   ],
-   [
-    -1,
-    3,
-    9,
-    12
-   ],
-   [
-    4,
-    7,
-    11,
-    14
-   ],
-   [
-    -1,
-    2,
-    7,
-    9
-   ],
-   [
-    -5,
-    2,
-    7,
-    11
-   ],
-   [
-    -3,
-    4,
-    7,
-    10
-   ],
-   [
-    4,
-    7,
-    11,
-    14
-   ],
-   [
-    -1,
-    2,
-    7,
-    9
-   ],
-   [
-    -5,
-    2,
-    7,
-    11
-   ],
-   [
-    -3,
-    4,
-    7,
-    10
-   ],
-   [
-    4,
-    7,
-    11,
-    14
-   ],
-   [
-    -1,
-    2,
-    7,
-    9
-   ],
-   [
-    -5,
-    2,
-    7,
-    11
-   ],
-   [
-    -3,
-    4,
-    7,
-    10
-   ],
-   [
-    5,
-    9,
-    12,
-    16
-   ],
-   [
-    -5,
-    -1,
-    5,
-    9
-   ],
-   [
-    4,
-    7,
-    11,
-    14
-   ],
-   [
-    -3,
-    0,
-    4,
-    7
-   ],
-   [
-    2,
-    5,
-    9,
-    16
-   ],
-   [
-    -5,
-    5,
-    11,
-    16
-   ],
-   [
-    0,
-    4,
-    11,
-    14
-   ],
-   [
-    -1,
-    3,
-    9,
-    12
-   ],
-   [
-    4,
-    7,
-    11,
-    14
-   ],
-   [
-    -1,
-    2,
-    7,
-    9
-   ],
-   [
-    -5,
-    2,
-    7,
-    11
-   ],
-   [
-    -3,
-    4,
-    7,
-    10
-   ]
-  ]
- },
- "t_dessous": {
-  "bars": 48,
-  "bpm": 106,
-  "cb": 1,
-  "file": "mus_t_dessous.mp3",
-  "key": 48,
-  "loopEnd": 109.179252,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    5,
-    9,
-    12
-   ],
-   [
-    -2,
-    2,
-    5
-   ],
-   [
-    -5,
-    -1,
-    2
-   ],
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    5,
-    9,
-    12
-   ],
-   [
-    -2,
-    2,
-    5
-   ],
-   [
-    -5,
-    -1,
-    2
-   ],
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    5,
-    9,
-    12
-   ],
-   [
-    -2,
-    2,
-    5
-   ],
-   [
-    -5,
-    -1,
-    2
-   ],
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    5,
-    9,
-    12
-   ],
-   [
-    -2,
-    2,
-    5
-   ],
-   [
-    -5,
-    -1,
-    2
-   ],
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    5,
-    9,
-    12
-   ],
-   [
-    -2,
-    2,
-    5
-   ],
-   [
-    -5,
-    -1,
-    2
-   ],
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    5,
-    9,
-    12
-   ],
-   [
-    -2,
-    2,
-    5
-   ],
-   [
-    -5,
-    -1,
-    2
-   ],
-   [
-    3,
-    7,
-    10
-   ],
-   [
-    -4,
-    0,
-    3
-   ],
-   [
-    3,
-    7,
-    10
-   ],
-   [
-    -2,
-    2,
-    5
-   ],
-   [
-    3,
-    7,
-    10
-   ],
-   [
-    -4,
-    0,
-    3
-   ],
-   [
-    -2,
-    2,
-    5
-   ],
-   [
-    3,
-    7,
-    10
-   ],
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    5,
-    9,
-    12
-   ],
-   [
-    -2,
-    2,
-    5
-   ],
-   [
-    -5,
-    -1,
-    2
-   ],
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    5,
-    9,
-    12
-   ],
-   [
-    -2,
-    2,
-    5
-   ],
-   [
-    -5,
-    -1,
-    2
-   ],
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    5,
-    9,
-    12
-   ],
-   [
-    -2,
-    2,
-    5
-   ],
-   [
-    -5,
-    -1,
-    2
-   ],
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    5,
-    9,
-    12
-   ],
-   [
-    -2,
-    2,
-    5
-   ],
-   [
-    -5,
-    -1,
-    2
-   ]
-  ]
- },
- "t_dessous_mb": {
-  "bars": 8,
-  "bpm": 106,
-  "cb": 1,
-  "file": "mus_t_dessous_mb.mp3",
-  "key": 48,
-  "loopEnd": 18.613197,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    5,
-    8,
-    12
-   ],
-   [
-    -2,
-    2,
-    5
-   ],
-   [
-    -5,
-    -1,
-    2
-   ]
-  ]
- },
- "t_donjon": {
-  "bars": 32,
-  "bpm": 102,
-  "cb": 1,
-  "file": "mus_t_donjon.mp3",
-  "key": 50,
-  "loopEnd": 75.794127,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    0,
-    7,
-    12,
-    15
-   ],
-   [
-    -2,
-    5,
-    10,
-    14
-   ],
-   [
-    3,
-    10,
-    15,
-    19
-   ],
-   [
-    -4,
-    3,
-    8,
-    12
-   ]
-  ]
- },
- "t_donjon_mb": {
-  "bars": 8,
-  "bpm": 102,
-  "cb": 1,
-  "file": "mus_t_donjon_mb.mp3",
-  "key": 50,
-  "loopEnd": 19.323537,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    0,
-    7,
-    12,
-    15
-   ],
-   [
-    -2,
-    5,
-    10,
-    14
-   ],
-   [
-    3,
-    10,
-    15,
-    19
-   ],
-   [
-    -4,
-    3,
-    8,
-    12
-   ]
-  ]
- },
- "t_espace": {
-  "bars": 32,
-  "bpm": 118,
-  "cb": 1,
-  "file": "mus_t_espace.mp3",
-  "key": 57,
-  "loopEnd": 65.584739,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    0,
-    3,
-    7,
-    10
-   ],
-   [
-    0,
-    3,
-    7,
-    10
-   ],
-   [
-    -4,
-    0,
-    3,
-    7
-   ],
-   [
-    -2,
-    2,
-    5,
-    9
-   ]
-  ]
- },
- "t_espace_mb": {
-  "bars": 8,
-  "bpm": 118,
-  "cb": 1,
-  "file": "mus_t_espace_mb.mp3",
-  "key": 57,
-  "loopEnd": 16.771179,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    0,
-    3,
-    7,
-    10
-   ],
-   [
-    0,
-    3,
-    7,
-    10
-   ],
-   [
-    -4,
-    0,
-    3,
-    7
-   ],
-   [
-    -2,
-    2,
-    5,
-    9
-   ]
-  ]
- },
- "t_faceb": {
-  "bars": 32,
-  "bpm": 106,
-  "cb": 1,
-  "file": "mus_t_faceb.mp3",
-  "key": 53,
-  "loopEnd": 72.952834,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    0,
-    4,
-    7,
-    11
-   ],
-   [
-    -3,
-    0,
-    4,
-    7
-   ],
-   [
-    2,
-    5,
-    9,
-    12
-   ],
-   [
-    -5,
-    -1,
-    2,
-    5
-   ]
-  ]
- },
- "t_faceb_mb": {
-  "bars": 8,
-  "bpm": 106,
-  "cb": 1,
-  "file": "mus_t_faceb_mb.mp3",
-  "key": 53,
-  "loopEnd": 18.613197,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    0,
-    4,
-    7,
-    11
-   ],
-   [
-    -3,
-    0,
-    4,
-    7
-   ],
-   [
-    2,
-    5,
-    9,
-    12
-   ],
-   [
-    -5,
-    -1,
-    2,
-    5
-   ]
-  ]
- },
- "t_fosse": {
-  "bars": 24,
-  "bpm": 80,
-  "cb": 2,
-  "file": "mus_t_fosse.mp3",
-  "key": 50,
-  "loopEnd": 72.5,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    0,
-    3,
-    7,
-    10
-   ],
-   [
-    -4,
-    0,
-    3,
-    7
-   ],
-   [
-    -7,
-    -4,
-    0,
-    3
-   ],
-   [
-    -2,
-    2,
-    5,
-    9
-   ]
-  ]
- },
- "t_fosse_mb": {
-  "bars": 8,
-  "bpm": 80,
-  "cb": 2,
-  "file": "mus_t_fosse_mb.mp3",
-  "key": 50,
-  "loopEnd": 24.5,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    0,
-    3,
-    7,
-    10
-   ],
-   [
-    -4,
-    0,
-    3,
-    7
-   ],
-   [
-    -7,
-    -4,
-    0,
-    3
-   ],
-   [
-    -2,
-    2,
-    5,
-    9
-   ]
-  ]
- },
- "t_labo": {
-  "bars": 32,
-  "bpm": 118,
-  "cb": 1,
-  "file": "mus_t_labo.mp3",
-  "key": 52,
-  "loopEnd": 65.584739,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    0,
-    4,
-    7
-   ],
-   [
-    1,
-    5,
-    8
-   ],
-   [
-    0,
-    4,
-    7
-   ],
-   [
-    -2,
-    1,
-    5
-   ]
-  ]
- },
- "t_labo_mb": {
-  "bars": 8,
-  "bpm": 118,
-  "cb": 1,
-  "file": "mus_t_labo_mb.mp3",
-  "key": 52,
-  "loopEnd": 16.771179,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    0,
-    4,
-    7
-   ],
-   [
-    1,
-    5,
-    8
-   ],
-   [
-    0,
-    4,
-    7
-   ],
-   [
-    -2,
-    1,
-    5
-   ]
-  ]
- },
- "t_lune": {
-  "bars": 24,
-  "bpm": 96,
-  "cb": 1,
-  "file": "mus_t_lune.mp3",
-  "key": 45,
-  "loopEnd": 60.5,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    0,
-    7,
-    12,
-    15
-   ],
-   [
-    -2,
-    5,
-    10,
-    14
-   ],
-   [
-    0,
-    7,
-    12,
-    15
-   ],
-   [
-    3,
-    10,
-    15,
-    19
-   ],
-   [
-    5,
-    9,
-    12,
-    17
-   ],
-   [
-    3,
-    7,
-    10,
-    15
-   ],
-   [
-    -2,
-    5,
-    10,
-    14
-   ],
-   [
-    0,
-    7,
-    12
-   ]
-  ]
- },
- "t_lune_mb": {
-  "bars": 8,
-  "bpm": 96,
-  "cb": 1,
-  "file": "mus_t_lune_mb.mp3",
-  "key": 45,
-  "loopEnd": 20.5,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    0,
-    7,
-    12,
-    15
-   ],
-   [
-    -2,
-    5,
-    10,
-    14
-   ],
-   [
-    0,
-    7,
-    12,
-    15
-   ],
-   [
-    3,
-    10,
-    15,
-    19
-   ],
-   [
-    5,
-    9,
-    12,
-    17
-   ],
-   [
-    3,
-    7,
-    10,
-    15
-   ],
-   [
-    -2,
-    5,
-    10,
-    14
-   ],
-   [
-    0,
-    7,
-    12
-   ]
-  ]
- },
- "t_manoir": {
-  "bars": 32,
-  "bpm": 98,
-  "cb": 1,
-  "file": "mus_t_manoir.mp3",
-  "key": 50,
-  "loopEnd": 78.867347,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    -1,
-    2,
-    5,
-    8
-   ],
-   [
-    -4,
-    0,
-    3
-   ],
-   [
-    -5,
-    -1,
-    2,
-    5
-   ]
-  ]
- },
- "t_manoir_mb": {
-  "bars": 8,
-  "bpm": 98,
-  "cb": 1,
-  "file": "mus_t_manoir_mb.mp3",
-  "key": 50,
-  "loopEnd": 20.091837,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    -1,
-    2,
-    5,
-    8
-   ],
-   [
-    -4,
-    0,
-    3
-   ],
-   [
-    -5,
-    -1,
-    2,
-    5
-   ]
-  ]
- },
- "t_orgue": {
-  "bars": 32,
-  "bpm": 116,
-  "cb": 1,
-  "file": "mus_t_orgue.mp3",
-  "key": 53,
-  "loopEnd": 66.706893,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    0,
-    4,
-    7
-   ],
-   [
-    -5,
-    -1,
-    2,
-    5
-   ],
-   [
-    -5,
-    -1,
-    2,
-    5
-   ],
-   [
-    0,
-    4,
-    7
-   ],
-   [
-    5,
-    9,
-    12
-   ],
-   [
-    0,
-    4,
-    7
-   ],
-   [
-    2,
-    5,
-    9
-   ],
-   [
-    -5,
-    -1,
-    2,
-    5
-   ]
-  ]
- },
- "t_orgue_mb": {
-  "bars": 8,
-  "bpm": 116,
-  "cb": 1,
-  "file": "mus_t_orgue_mb.mp3",
-  "key": 53,
-  "loopEnd": 17.051723,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    0,
-    4,
-    7
-   ],
-   [
-    -5,
-    -1,
-    2,
-    5
-   ],
-   [
-    -5,
-    -1,
-    2,
-    5
-   ],
-   [
-    0,
-    4,
-    7
-   ],
-   [
-    5,
-    9,
-    12
-   ],
-   [
-    0,
-    4,
-    7
-   ],
-   [
-    2,
-    5,
-    9
-   ],
-   [
-    -5,
-    -1,
-    2,
-    5
-   ]
-  ]
- },
- "t_turbo": {
-  "bars": 32,
-  "bpm": 126,
-  "cb": 1,
-  "file": "mus_t_turbo.mp3",
-  "key": 52,
-  "loopEnd": 61.452381,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    0,
-    3,
-    7,
-    10
-   ],
-   [
-    -4,
-    0,
-    3,
-    7
-   ],
-   [
-    3,
-    7,
-    10,
-    14
-   ],
-   [
-    -2,
-    2,
-    5,
-    9
-   ]
-  ]
- },
- "t_turbo_mb": {
-  "bars": 8,
-  "bpm": 126,
-  "cb": 1,
-  "file": "mus_t_turbo_mb.mp3",
-  "key": 52,
-  "loopEnd": 15.738095,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    0,
-    3,
-    7,
-    10
-   ],
-   [
-    -4,
-    0,
-    3,
-    7
-   ],
-   [
-    3,
-    7,
-    10,
-    14
-   ],
-   [
-    -2,
-    2,
-    5,
-    9
-   ]
-  ]
- },
- "t_western": {
-  "bars": 32,
-  "bpm": 112,
-  "cb": 1,
-  "file": "mus_t_western.mp3",
-  "key": 50,
-  "loopEnd": 69.071429,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    -2,
-    2,
-    5
-   ],
-   [
-    -5,
-    -1,
-    2
-   ],
-   [
-    -4,
-    0,
-    3
-   ],
-   [
-    -2,
-    2,
-    5
-   ],
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    -5,
-    -1,
-    2
-   ]
-  ]
- },
- "t_western_mb": {
-  "bars": 8,
-  "bpm": 112,
-  "cb": 1,
-  "file": "mus_t_western_mb.mp3",
-  "key": 50,
-  "loopEnd": 17.642857,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    -2,
-    2,
-    5
-   ],
-   [
-    -5,
-    -1,
-    2
-   ],
-   [
-    -4,
-    0,
-    3
-   ],
-   [
-    -2,
-    2,
-    5
-   ],
-   [
-    0,
-    3,
-    7
-   ],
-   [
-    -5,
-    -1,
-    2
-   ]
-  ]
- },
- "title": {
-  "bars": 48,
-  "bpm": 118,
-  "cb": 1,
-  "file": "mus_title.mp3",
-  "key": 50,
-  "loopEnd": 98.12712,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    0,
-    3,
-    7,
-    10
-   ],
-   [
-    0,
-    3,
-    7,
-    10
-   ],
-   [
-    -4,
-    0,
-    3,
-    7
-   ],
-   [
-    -2,
-    2,
-    5,
-    10
-   ],
-   [
-    0,
-    3,
-    7,
-    10
-   ],
-   [
-    0,
-    3,
-    7,
-    10
-   ],
-   [
-    -4,
-    0,
-    3,
-    7
-   ],
-   [
-    -2,
-    2,
-    5,
-    10
-   ],
-   [
-    0,
-    3,
-    7,
-    10
-   ],
-   [
-    0,
-    3,
-    7,
-    10
-   ],
-   [
-    -4,
-    0,
-    3,
-    7
-   ],
-   [
-    -2,
-    2,
-    5,
-    10
-   ],
-   [
-    -7,
-    -4,
-    0,
-    3
-   ],
-   [
-    -5,
-    -2,
-    2,
-    5
-   ],
-   [
-    -4,
-    0,
-    3,
-    7
-   ],
-   [
-    -2,
-    2,
-    5,
-    10
-   ],
-   [
-    -4,
-    0,
-    3,
-    7
-   ],
-   [
-    -2,
-    2,
-    5,
-    10
-   ],
-   [
-    0,
-    3,
-    7,
-    10
-   ],
-   [
-    3,
-    7,
-    10,
-    15
-   ],
-   [
-    -4,
-    0,
-    3,
-    7
-   ],
-   [
-    -2,
-    2,
-    5,
-    10
-   ],
-   [
-    0,
-    3,
-    7,
-    10
-   ],
-   [
-    0,
-    3,
-    7,
-    10
-   ],
-   [
-    0,
-    3,
-    7,
-    10
-   ],
-   [
-    -4,
-    0,
-    3,
-    7
-   ],
-   [
-    3,
-    7,
-    10,
-    15
-   ],
-   [
-    -2,
-    2,
-    5,
-    10
-   ],
-   [
-    0,
-    3,
-    7,
-    10
-   ],
-   [
-    -4,
-    0,
-    3,
-    7
-   ],
-   [
-    -2,
-    2,
-    5,
-    10
-   ],
-   [
-    -5,
-    -1,
-    2,
-    5
-   ],
-   [
-    -7,
-    -4,
-    0,
-    3
-   ],
-   [
-    -5,
-    -2,
-    2,
-    5
-   ],
-   [
-    -4,
-    0,
-    3,
-    7
-   ],
-   [
-    -2,
-    2,
-    5,
-    10
-   ],
-   [
-    -4,
-    0,
-    3,
-    7
-   ],
-   [
-    -2,
-    2,
-    5,
-    10
-   ],
-   [
-    0,
-    3,
-    7,
-    10
-   ],
-   [
-    3,
-    7,
-    10,
-    15
-   ],
-   [
-    -4,
-    0,
-    3,
-    7
-   ],
-   [
-    -2,
-    2,
-    5,
-    10
-   ],
-   [
-    0,
-    3,
-    7,
-    10
-   ],
-   [
-    0,
-    3,
-    7,
-    10
-   ],
-   [
-    -4,
-    0,
-    3,
-    7
-   ],
-   [
-    -2,
-    2,
-    5,
-    10
-   ],
-   [
-    0,
-    3,
-    7,
-    10
-   ],
-   [
-    -5,
-    -1,
-    2,
-    5
-   ]
-  ]
- },
- "w0": {
-  "bars": 32,
-  "bpm": 104,
-  "cb": 1,
-  "file": "mus_w0.mp3",
-  "key": 57,
-  "loopEnd": 74.346145,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    0,
-    3,
-    7,
-    10
-   ],
-   [
-    -4,
-    0,
-    3,
-    7
-   ],
-   [
-    -9,
-    -5,
-    -2,
-    2
-   ],
-   [
-    -2,
-    2,
-    5,
-    9
-   ]
-  ]
- },
- "w0_mb": {
-  "bars": 8,
-  "bpm": 104,
-  "cb": 1,
-  "file": "mus_w0_mb.mp3",
-  "key": 57,
-  "loopEnd": 18.961542,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    0,
-    3,
-    7,
-    10
-   ],
-   [
-    -4,
-    0,
-    3,
-    7
-   ],
-   [
-    -9,
-    -5,
-    -2,
-    2
-   ],
-   [
-    -2,
-    2,
-    5,
-    9
-   ]
-  ]
- },
- "w1": {
-  "bars": 32,
-  "bpm": 110,
-  "cb": 1,
-  "file": "mus_w1.mp3",
-  "key": 52,
-  "loopEnd": 70.318186,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    0,
-    3,
-    7,
-    10
-   ],
-   [
-    -4,
-    0,
-    3,
-    7
-   ],
-   [
-    -7,
-    -3,
-    0,
-    3
-   ],
-   [
-    -2,
-    2,
-    5,
-    9
-   ]
-  ]
- },
- "w1_mb": {
-  "bars": 8,
-  "bpm": 110,
-  "cb": 1,
-  "file": "mus_w1_mb.mp3",
-  "key": 52,
-  "loopEnd": 17.954535,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    0,
-    3,
-    7,
-    10
-   ],
-   [
-    -4,
-    0,
-    3,
-    7
-   ],
-   [
-    -7,
-    -3,
-    0,
-    3
-   ],
-   [
-    -2,
-    2,
-    5,
-    9
-   ]
-  ]
- },
- "w2": {
-  "bars": 32,
-  "bpm": 116,
-  "cb": 1,
-  "file": "mus_w2.mp3",
-  "key": 54,
-  "loopEnd": 66.706893,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    0,
-    3,
-    7,
-    10
-   ],
-   [
-    -2,
-    2,
-    5,
-    9
-   ],
-   [
-    -4,
-    0,
-    3,
-    7
-   ],
-   [
-    -5,
-    -1,
-    2,
-    5
-   ]
-  ]
- },
- "w2_mb": {
-  "bars": 8,
-  "bpm": 116,
-  "cb": 1,
-  "file": "mus_w2_mb.mp3",
-  "key": 54,
-  "loopEnd": 17.051723,
-  "loopStart": 0.5,
-  "prog": [
-   [
-    0,
-    3,
-    7,
-    10
-   ],
-   [
-    -2,
-    2,
-    5,
-    9
-   ],
-   [
-    -4,
-    0,
-    3,
-    7
-   ],
-   [
-    -5,
-    -1,
-    2,
-    5
-   ]
-  ]
- }
+"boss_astre":{"file":"mus_pl_boss_astre.mp3","bpm":140,"bars":8,"bar":1.714286,"pre":0.12,"key":55,"h1":[[[0,3,7,10]],[[-4,0,3,7]],[[3,7,10]],[[-2,2,5]],[[5,8,12]],[[-4,0,3]],[[-5,-1,5,8]],[[-5,-1,2,5]]],"h2":[[[0,3,7]],[[1,5,8]],[[0,3,7]],[[-5,-1,2]],[[-4,0,3]],[[5,8,12]],[[-5,-1,2]],[[-5,-1,2]]],"parts":{"s1":[0,182772],"s2":[182772,186012],"s3":[368784,156672],"s4":[525456,170712],"s5":[696168,157968],"c1":[854136,133488],"c2":[987624,128664],"c3":[1116288,143388],"d1":[1259676,149544],"d2":[1409220,137124],"m":[1546344,110880]}},
+"boss_avare":{"bars":48,"bpm":112,"cb":1,"file":"mus_boss_avare.mp3","key":48,"loopEnd":103.357143,"loopStart":0.5,"prog":[[0,3,7],[-4,0,3],[-7,-4,0],[-5,-1,2,5],[0,3,7],[-4,0,3],[-7,-4,0],[-5,-1,2,5],[0,3,7],[-4,0,3],[-7,-4,0],[-5,-1,2,5],[0,3,7],[-4,0,3],[-7,-4,0],[-5,-1,2,5],[0,3,7],[-4,0,3],[-7,-4,0],[-5,-1,2,5],[0,3,7],[-4,0,3],[-7,-4,0],[-5,-1,2,5],[3,7,10],[-2,2,5],[-4,0,3],[-5,-1,2,5],[3,7,10],[-2,2,5],[-4,0,3],[-5,-1,2,5],[0,3,7],[-4,0,3],[-7,-4,0],[-5,-1,2,5],[0,3,7],[-4,0,3],[-7,-4,0],[-5,-1,2,5],[0,3,7],[-4,0,3],[-7,-4,0],[-5,-1,2,5],[0,3,7],[-4,0,3],[-7,-4,0],[-5,-1,2,5]]},
+"boss_colosse":{"bars":40,"bpm":88,"cb":1,"file":"mus_boss_colosse.mp3","key":50,"loopEnd":109.590907,"loopStart":0.5,"prog":[[0,7,12],[-4,3,8],[-2,5,10],[0,7,12],[0,7,12],[-4,3,8],[-2,5,10],[0,7,12],[0,7,12],[-4,3,8],[-2,5,10],[0,7,12],[0,7,12],[-4,3,8],[-2,5,10],[0,7,12],[0,7,12],[1,8,13],[0,7,12],[-2,5,10],[0,7,12],[1,8,13],[-4,3,8],[-5,2,7],[0,7,12],[-4,3,8],[-2,5,10],[0,7,12],[0,7,12],[-4,3,8],[-2,5,10],[0,7,12],[2,9,14],[-2,5,10],[0,7,12],[2,9,14],[2,9,14],[-2,5,10],[0,7,12],[2,9,14]]},
+"boss_courtjus":{"file":"mus_pl_boss_courtjus.mp3","bpm":146,"bars":8,"bar":1.643836,"pre":0.12,"key":51,"h1":[[[0,3,7]],[[1,5,8]],[[0,3,7]],[[-2,1,5]],[[0,3,7]],[[1,5,8]],[[0,3,7]],[[-2,1,5]]],"h2":[[[5,8,12]],[[0,3,7]],[[1,5,8]],[[1,5,8]],[[5,8,12]],[[0,3,7]],[[-2,1,5]],[[-4,0,3]]],"parts":{"s1":[0,161496],"s2":[161496,157032],"s3":[318528,159624],"s4":[478152,174096],"s5":[652248,173844],"c1":[826092,132444],"c2":[958536,130860],"c3":[1089396,112860],"d1":[1202256,134100],"d2":[1336356,158292],"m":[1494648,106848]}},
+"boss_devoreur":{"bars":48,"bpm":122,"cb":1,"file":"mus_boss_devoreur.mp3","key":53,"loopEnd":94.926236,"loopStart":0.5,"prog":[[0,3,7],[-4,0,3],[-2,2,5],[-5,-1,2],[0,3,7],[-4,0,3],[-2,2,5],[-5,-1,2],[0,3,7],[-4,0,3],[-2,2,5],[-5,-1,2],[0,3,7],[-4,0,3],[-2,2,5],[-5,-1,2],[0,3,7],[-4,0,3],[-2,2,5],[-5,-1,2],[0,3,7],[-4,0,3],[-2,2,5],[-5,-1,2],[0,3,7],[1,5,8],[0,3,7],[-2,2,5],[0,3,7],[1,5,8],[-4,0,3],[-5,-1,2],[0,3,7],[-4,0,3],[-2,2,5],[-5,-1,2],[0,3,7],[-4,0,3],[-2,2,5],[-5,-1,2],[0,3,7],[-4,0,3],[-2,2,5],[-5,-1,2],[0,3,7],[-4,0,3],[-2,2,5],[-5,-1,2]]},
+"boss_eclipse_b":{"bars":32,"bpm":70,"cb":1,"file":"mus_boss_eclipse_b.mp3","key":47,"loopEnd":110.214286,"loopStart":0.5,"prog":[[0,3,7,10],[-4,0,3,7],[-7,-4,0,3],[-5,-1,2,6],[0,3,7,10],[-4,0,3,7],[-7,-4,0,3],[-5,-1,2,6],[0,3,7,10],[-4,0,3,7],[-7,-4,0,3],[-5,-1,2,6],[0,3,7,10],[-4,0,3,7],[-7,-4,0,3],[-5,-1,2,6],[3,7,10,14],[-2,2,5,9],[-4,0,3,7],[-5,-1,2,5],[3,7,10,14],[-2,2,5,9],[-4,0,3,7],[-5,-1,2,5],[0,3,7,10],[-4,0,3,7],[-7,-4,0,3],[-5,-1,2,6],[0,3,7,10],[-4,0,3,7],[-7,-4,0,3],[-5,-1,2,6]]},
+"boss_fileuse":{"file":"mus_pl_boss_fileuse.mp3","bpm":138,"bars":8,"bar":1.73913,"pre":0.12,"key":50,"h1":[[[0,3,7]],[[-5,-1,2,5]],[[0,3,7]],[[-4,0,3]],[[5,8,12]],[[0,3,7]],[[-5,-1,2,5]],[[0,3,7]]],"h2":[[[5,8,12]],[[0,3,7]],[[-2,2,5]],[[3,7,10]],[[5,8,12]],[[0,3,7]],[[-5,-1,2,5]],[[-5,-1,2,5]]],"parts":{"s1":[0,199188],"s2":[199188,194112],"s3":[393300,189864],"s4":[583164,192024],"s5":[775188,182160],"c1":[957348,141120],"c2":[1098468,132480],"c3":[1230948,107964],"d1":[1338912,131616],"d2":[1470528,138708],"m":[1609236,112140]}},
+"boss_pesanteur":{"bars":32,"bpm":76,"cb":1,"file":"mus_boss_pesanteur.mp3","key":49,"loopEnd":101.55263,"loopStart":0.5,"prog":[[0,7,12,15],[0,7,12,15],[-4,3,8,12],[-5,2,7,11],[0,7,12,15],[0,7,12,15],[-4,3,8,12],[-5,2,7,11],[0,7,12,15],[0,7,12,15],[-4,3,8,12],[-5,2,7,11],[0,7,12,15],[0,7,12,15],[-4,3,8,12],[-5,2,7,11],[-4,3,8,12],[-2,5,10,14],[0,7,12,15],[0,7,12,15],[-4,3,8,12],[-2,5,10,14],[-5,2,7,11],[-5,2,7,11],[0,7,12,15],[0,7,12,15],[-4,3,8,12],[-5,2,7,11],[0,7,12,15],[0,7,12,15],[-4,3,8,12],[-5,2,7,11]]},
+"boss_tempete":{"file":"mus_pl_boss_tempete.mp3","bpm":136,"bars":8,"bar":1.764706,"pre":0.12,"key":52,"h1":[[[0,3,7]],[[-4,0,3]],[[-2,2,5]],[[-5,-1,2]],[[0,3,7]],[[-4,0,3]],[[-2,2,5]],[[-5,-1,2]]],"h2":[[[5,8,12]],[[0,3,7]],[[-4,0,3]],[[-5,-1,2]],[[5,8,12]],[[0,3,7]],[[2,5,8,12]],[[-5,-1,2]]],"parts":{"s1":[0,175608],"s2":[175608,180972],"s3":[356580,162720],"s4":[519300,190116],"s5":[709416,168120],"c1":[877536,146988],"c2":[1024524,141516],"c3":[1166040,136656],"d1":[1302696,164016],"d2":[1466712,139716],"m":[1606428,113652]}},
+"boss_tictac":{"file":"mus_pl_boss_tictac.mp3","bpm":138,"bars":8,"bar":1.73913,"pre":0.12,"key":45,"h1":[[[0,3,7]],[[-4,0,3]],[[0,3,7,9]],[[-4,0,3]],[[-4,0,3]],[[-2,2,5]],[[0,3,7]],[[-5,-1,2]]],"h2":[[[3,7,10]],[[-2,2,5]],[[-4,0,3]],[[0,3,7]],[[3,7,10]],[[-2,2,5]],[[2,5,8,12]],[[-5,-1,2]]],"parts":{"s1":[0,170784],"s2":[170784,170496],"s3":[341280,164268],"s4":[505548,180756],"s5":[686304,174888],"c1":[861192,140652],"c2":[1001844,138312],"c3":[1140156,122508],"d1":[1262664,173340],"d2":[1436004,116640],"m":[1552644,112140]}},
+"shop":{"bars":48,"bpm":94,"cb":1,"file":"mus_shop.mp3","key":50,"loopEnd":123.053197,"loopStart":0.5,"prog":[[4,7,11,14],[-1,2,7,9],[-5,2,7,11],[-3,4,7,10],[4,7,11,14],[-1,2,7,9],[-5,2,7,11],[-3,4,7,10],[4,7,11,14],[-1,2,7,9],[-5,2,7,11],[-3,4,7,10],[4,7,11,14],[-1,2,7,9],[-5,2,7,11],[-3,4,7,10],[5,9,12,16],[-5,-1,5,9],[4,7,11,14],[-3,0,4,7],[2,5,9,16],[-5,5,11,16],[0,4,11,14],[-1,3,9,12],[4,7,11,14],[-1,2,7,9],[-5,2,7,11],[-3,4,7,10],[4,7,11,14],[-1,2,7,9],[-5,2,7,11],[-3,4,7,10],[4,7,11,14],[-1,2,7,9],[-5,2,7,11],[-3,4,7,10],[5,9,12,16],[-5,-1,5,9],[4,7,11,14],[-3,0,4,7],[2,5,9,16],[-5,5,11,16],[0,4,11,14],[-1,3,9,12],[4,7,11,14],[-1,2,7,9],[-5,2,7,11],[-3,4,7,10]]},
+"t_carrousel":{"file":"mus_pl_carrousel.mp3","bpm":120,"bars":8,"bar":2.0,"pre":0.12,"key":55,"h1":[[[0,4,7]],[[-3,1,4,7]],[[2,6,9,12]],[[-5,-1,2,5]],[[0,4,7]],[[0,4,7,10],[5,9,12]],[[5,8,12],[0,4,7]],[[-5,-1,2,5]]],"h2":[[[5,9,12]],[[-5,-1,2,5]],[[4,7,11]],[[-3,1,4,7]],[[2,5,9]],[[-5,-1,2,5]],[[0,4,7]],[[-5,-1,2,5]]],"parts":{"s1":[0,187920],"s2":[187920,205992],"s3":[393912,193248],"s4":[587160,200196],"s5":[787356,202392],"c1":[989748,143136],"c2":[1132884,173196],"c3":[1306080,168948],"d1":[1475028,150552],"d2":[1625580,121932],"m":[1747512,126756]}},
+"t_champ":{"file":"mus_pl_champ.mp3","bpm":114,"bars":8,"bar":2.105263,"pre":0.12,"key":55,"h1":[[[0,3,7,10]],[[0,3,7,10]],[[-2,2,5]],[[-2,2,5]],[[-4,0,3,7]],[[-4,0,3,7]],[[5,8,12,15]],[[-5,-1,2,5]]],"h2":[[[3,7,10,14]],[[-2,2,5]],[[5,8,12,15]],[[0,3,7,10]],[[3,7,10,14]],[[-2,2,5]],[[-4,0,3,7]],[[-5,-1,2,5]]],"parts":{"s1":[0,198252],"s2":[198252,198864],"s3":[397116,196020],"s4":[593136,215172],"s5":[808308,184680],"c1":[992988,165060],"c2":[1158048,143316],"c3":[1301364,145872],"d1":[1447236,149256],"d2":[1596492,144180],"m":[1740672,132552]}},
+"t_comete":{"file":"mus_pl_comete.mp3","bpm":108,"bars":8,"bar":2.222222,"pre":0.12,"key":57,"h1":[[[0,3,7,10]],[[-4,0,3,7]],[[3,7,10]],[[-2,2,5]],[[0,3,7,10]],[[-4,0,3,7]],[[5,8,12,15]],[[-5,0,2],[-5,-1,2]]],"h2":[[[-4,0,3,7]],[[-2,2,5]],[[0,3,7,10]],[[3,7,10]],[[-4,0,3,7]],[[-2,2,5]],[[-5,0,2]],[[-5,-1,2]]],"parts":{"s1":[0,206640],"s2":[206640,204840],"s3":[411480,243576],"s4":[655056,228168],"s5":[883224,214092],"c1":[1097316,165420],"c2":[1262736,190224],"c3":[1452960,104364],"d1":[1557324,194976],"d2":[1752300,158652],"m":[1910952,139104]}},
+"t_crypte":{"file":"mus_pl_crypte.mp3","bpm":112,"bars":8,"bar":2.142857,"pre":0.12,"key":50,"h1":[[[0,3,7]],[[0,3,7]],[[-5,-1,2,5]],[[-5,-1,2,5]],[[5,8,12]],[[0,3,7]],[[2,5,8,12],[-5,-1,2,5]],[[0,3,7]]],"h2":[[[5,8,12]],[[5,8,12]],[[0,3,7]],[[0,3,7]],[[-4,0,3]],[[-4,0,3]],[[-5,-1,2,5]],[[-5,-1,2,5]]],"parts":{"s1":[0,224568],"s2":[224568,222048],"s3":[446616,252792],"s4":[699408,210240],"s5":[909648,205596],"c1":[1115244,166896],"c2":[1282140,178956],"c3":[1461096,173052],"d1":[1634148,164880],"d2":[1799028,77220],"m":[1876248,134820]}},
+"t_dessous":{"file":"mus_pl_dessous.mp3","bpm":110,"bars":8,"bar":2.181818,"pre":0.12,"key":48,"h1":[[[0,3,7]],[[5,9,12]],[[-2,2,5]],[[-5,-1,2]],[[0,3,7]],[[5,9,12]],[[-2,2,5]],[[-5,-1,2]]],"h2":[[[3,7,10]],[[-2,2,5]],[[0,3,7]],[[-5,-1,2]],[[3,7,10]],[[-2,2,5]],[[-4,0,3]],[[-5,-1,2]]],"parts":{"s1":[0,231192],"s2":[231192,215784],"s3":[446976,190044],"s4":[637020,225576],"s5":[862596,187884],"c1":[1050480,173052],"c2":[1223532,189108],"c3":[1412640,145872],"d1":[1558512,136188],"d2":[1694700,151776],"m":[1846476,136836]}},
+"t_donjon":{"file":"mus_pl_donjon.mp3","bpm":106,"bars":8,"bar":2.264151,"pre":0.12,"key":50,"h1":[[[0,3,7]],[[-2,2,5]],[[3,7,10]],[[-4,0,3]],[[0,3,7]],[[-2,2,5]],[[-4,0,3]],[[-5,0,2],[-5,-1,2]]],"h2":[[[-4,0,3]],[[-2,2,5]],[[0,3,7]],[[5,9,12]],[[-4,0,3]],[[-2,2,5]],[[-5,-2,2]],[[-5,-1,2]]],"parts":{"s1":[0,223344],"s2":[223344,226800],"s3":[450144,225576],"s4":[675720,228816],"s5":[904536,195192],"c1":[1099728,151596],"c2":[1251324,140508],"c3":[1391832,171756],"d1":[1563588,177624],"d2":[1741212,139536],"m":[1880748,141624]}},
+"t_espace":{"file":"mus_pl_espace.mp3","bpm":120,"bars":8,"bar":2.0,"pre":0.12,"key":57,"h1":[[[0,3,7,10]],[[0,3,7,10]],[[-4,0,3,7]],[[-2,2,5]],[[0,3,7,10]],[[0,3,7,10]],[[-4,0,3,7]],[[-2,2,5]]],"h2":[[[5,8,12,15]],[[0,3,7,10]],[[-4,0,3,7]],[[-2,2,5]],[[5,8,12,15]],[[0,3,7,10]],[[3,7,10,14]],[[-5,-2,2,5]]],"parts":{"s1":[0,216360],"s2":[216360,206748],"s3":[423108,220932],"s4":[644040,204480],"s5":[848520,193680],"c1":[1042200,139212],"c2":[1181412,171756],"c3":[1353168,143784],"d1":[1496952,163692],"d2":[1660644,144252],"m":[1804896,126756]}},
+"t_faceb":{"file":"mus_pl_faceb.mp3","bpm":108,"bars":8,"bar":2.222222,"pre":0.12,"key":53,"h1":[[[0,4,7,11]],[[-3,0,4,7]],[[2,5,9,12]],[[-5,0,2],[-5,-1,2,5]],[[0,4,7,11]],[[-3,0,4,7]],[[2,5,9,12]],[[-5,0,2],[-5,-1,2,5]]],"h2":[[[5,9,12,16]],[[4,7,11,14]],[[2,5,9,12]],[[0,4,7,11]],[[5,9,12,16]],[[4,7,11,14]],[[2,5,9,12]],[[-5,0,2],[-5,-1,2,5]]],"parts":{"s1":[0,218016],"s2":[218016,219888],"s3":[437904,235260],"s4":[673164,224532],"s5":[897696,190044],"c1":[1087740,155376],"c2":[1243116,160776],"c3":[1403892,136908],"d1":[1540800,190836],"d2":[1731636,160704],"m":[1892340,139104]}},
+"t_fosse":{"file":"mus_pl_fosse.mp3","bpm":88,"bars":8,"bar":2.727273,"pre":0.12,"key":50,"h1":[[[0,3,7,10]],[[0,3,7,10]],[[-4,0,3,7]],[[-4,0,3,7]],[[5,8,12,15]],[[5,8,12,15]],[[-2,2,5]],[[-2,2,5]]],"h2":[[[3,7,10,14]],[[-2,2,5]],[[0,3,7,10]],[[-4,0,3,7]],[[3,7,10,14]],[[-2,2,5]],[[5,8,12,15]],[[-5,0,2],[-5,-1,2]]],"parts":{"s1":[0,265536],"s2":[265536,264168],"s3":[529704,264312],"s4":[794016,273348],"s5":[1067364,258876],"c1":[1326240,95940],"c2":[1422180,201024],"c3":[1623204,168876],"d1":[1792080,241128],"d2":[2033208,175500],"m":[2208708,167580]}},
+"t_garage":{"file":"mus_pl_garage.mp3","bpm":126,"bars":8,"bar":1.904762,"pre":0.12,"key":52,"h1":[[[0,7]],[[0,7]],[[3,10]],[[5,12]],[[0,7]],[[0,7]],[[-2,5]],[[-5,-1,2]]],"h2":[[[5,9,12]],[[5,9,12]],[[0,7]],[[0,7]],[[3,10]],[[5,12]],[[-5,0,2]],[[-5,-1,2]]],"parts":{"s1":[0,186732],"s2":[186732,191808],"s3":[378540,188424],"s4":[566964,196056],"s5":[763020,170964],"c1":[933984,145476],"c2":[1079460,133092],"c3":[1212552,147312],"d1":[1359864,154188],"d2":[1514052,137268],"m":[1651320,121464]}},
+"t_labo":{"file":"mus_pl_labo.mp3","bpm":122,"bars":8,"bar":1.967213,"pre":0.12,"key":52,"h1":[[[0,4,7]],[[1,5,8]],[[0,4,7]],[[-2,1,5]],[[0,4,7]],[[1,5,8]],[[-2,1,5]],[[0,4,7]]],"h2":[[[5,8,12]],[[0,4,7]],[[5,8,12]],[[0,4,7]],[[-4,0,3]],[[1,5,8]],[[-2,1,5]],[[0,4,7]]],"parts":{"s1":[0,205560],"s2":[205560,216540],"s3":[422100,194040],"s4":[616140,217404],"s5":[833544,194616],"c1":[1028160,73836],"c2":[1101996,138672],"c3":[1240668,130248],"d1":[1370916,137268],"d2":[1508184,71532],"m":[1579716,124992]}},
+"t_lune":{"file":"mus_pl_lune.mp3","bpm":102,"bars":8,"bar":2.352941,"pre":0.12,"key":45,"h1":[[[0,3,7]],[[-2,2,5]],[[0,3,7]],[[3,7,10]],[[5,9,12]],[[3,7,10]],[[-2,2,5]],[[0,3,7]]],"h2":[[[-4,0,3]],[[-2,2,5]],[[0,3,7]],[[0,3,7]],[[-4,0,3]],[[-2,2,5]],[[5,9,12]],[[-5,-2,2]]],"parts":{"s1":[0,269820],"s2":[269820,265356],"s3":[535176,274680],"s4":[809856,266076],"s5":[1075932,226440],"c1":[1302372,163692],"c2":[1466064,153288],"c3":[1619352,173016],"d1":[1792368,182844],"d2":[1975212,147636],"m":[2122848,146412]}},
+"t_manoir":{"file":"mus_pl_manoir.mp3","bpm":104,"bars":8,"bar":2.307692,"pre":0.12,"key":50,"h1":[[[0,3,7]],[[-1,2,5,8]],[[-4,0,3]],[[-5,-1,2,5]],[[0,3,7]],[[5,8,12,14]],[[2,5,8,12]],[[-5,-1,5,8]]],"h2":[[[5,8,12]],[[0,3,7]],[[-5,-1,2,5]],[[0,3,7]],[[5,8,12]],[[-2,2,5]],[[-4,0,3]],[[-5,-1,2,5]]],"parts":{"s1":[0,256968],"s2":[256968,250056],"s3":[507024,249228],"s4":[756252,232632],"s5":[988884,202716],"c1":[1191600,82512],"c2":[1274112,187236],"c3":[1461348,140328],"d1":[1601676,186444],"d2":[1788120,194760],"m":[1982880,143892]}},
+"t_mine":{"file":"mus_pl_mine.mp3","bpm":132,"bars":8,"bar":1.818182,"pre":0.12,"key":50,"h1":[[[0,4,7]],[[0,4,7]],[[5,9,12]],[[0,4,7]],[[0,4,7]],[[0,4,7]],[[-5,-1,2,5]],[[0,4,7]]],"h2":[[[-3,0,4]],[[5,9,12]],[[0,4,7]],[[-5,-1,2,5]],[[-3,0,4]],[[5,9,12]],[[-5,-1,2,5]],[[-5,-1,2,5]]],"parts":{"s1":[0,199872],"s2":[199872,199836],"s3":[399708,199368],"s4":[599076,187668],"s5":[786744,168588],"c1":[955332,143280],"c2":[1098612,139176],"c3":[1237788,135396],"d1":[1373184,139968],"d2":[1513152,138240],"m":[1651392,116676]}},
+"t_orgue":{"file":"mus_pl_orgue.mp3","bpm":122,"bars":8,"bar":1.967213,"pre":0.12,"key":53,"h1":[[[0,4,7]],[[-5,-1,2,5]],[[-5,-1,2,5]],[[0,4,7]],[[5,9,12]],[[0,4,7]],[[2,5,9]],[[-5,-1,2,5]]],"h2":[[[5,9,12]],[[5,9,12]],[[0,4,7]],[[0,4,7]],[[-5,-1,2,5]],[[-5,-1,2,5]],[[0,4,7]],[[0,4,7,10]]],"parts":{"s1":[0,217476],"s2":[217476,196272],"s3":[413748,197028],"s4":[610776,190440],"s5":[801216,172080],"c1":[973296,171792],"c2":[1145088,142884],"c3":[1287972,133308],"d1":[1421280,148860],"d2":[1570140,128160],"m":[1698300,124992]}},
+"t_oubliettes":{"file":"mus_pl_oubliettes.mp3","bpm":96,"bars":8,"bar":2.5,"pre":0.12,"key":48,"h1":[[[0,3,7]],[[1,5,8]],[[0,3,7]],[[-2,1,5]],[[0,3,7]],[[1,5,8]],[[-4,0,3]],[[-5,-1,2,5]]],"h2":[[[5,8,12]],[[0,3,7]],[[1,5,8]],[[0,3,7]],[[5,8,12]],[[0,3,7]],[[-4,0,3]],[[-5,-1,2,5]]],"parts":{"s1":[0,244044],"s2":[244044,243936],"s3":[487980,245196],"s4":[733176,266004],"s5":[999180,212868],"c1":[1212048,162432],"c2":[1374480,204300],"c3":[1578780,164340],"d1":[1743120,210168],"d2":[1953288,170820],"m":[2124108,154728]}},
+"t_reacteur":{"file":"mus_pl_reacteur.mp3","bpm":130,"bars":8,"bar":1.846154,"pre":0.12,"key":45,"h1":[[[0,3,7,10]],[[0,3,7,10]],[[1,5,8]],[[1,5,8]],[[0,3,7,10]],[[0,3,7,10]],[[-2,2,5]],[[-5,-2,2,5]]],"h2":[[[-4,0,3,7]],[[-4,0,3,7]],[[-2,2,5]],[[-2,2,5]],[[5,8,12,15]],[[5,8,12,15]],[[-5,0,2]],[[-5,-1,2]]],"parts":{"s1":[0,182844],"s2":[182844,183960],"s3":[366804,199944],"s4":[566748,184824],"s5":[751572,165816],"c1":[917388,139284],"c2":[1056672,135000],"c3":[1191672,130032],"d1":[1321704,134460],"d2":[1456164,141300],"m":[1597464,118188]}},
+"t_singularite":{"file":"mus_pl_singularite.mp3","bpm":120,"bars":8,"bar":2.0,"pre":0.12,"key":54,"h1":[[[0,3,7,10]],[[-2,2,5]],[[-4,0,3]],[[-5,-1,2,5]],[[0,3,7,10]],[[-2,2,5]],[[-4,0,3],[-2,2,5]],[[0,3,7]]],"h2":[[[3,7,10]],[[-2,2,5]],[[-4,0,3]],[[-4,0,3]],[[3,7,10]],[[-2,2,5]],[[5,8,12]],[[-5,-1,2]]],"parts":{"s1":[0,214920],"s2":[214920,196236],"s3":[411156,212364],"s4":[623520,183168],"s5":[806688,194580],"c1":[1001268,176976],"c2":[1178244,162360],"c3":[1340604,138492],"d1":[1479096,166500],"d2":[1645596,147564],"m":[1793160,126756]}},
+"t_tourbillon":{"file":"mus_pl_tourbillon.mp3","bpm":118,"bars":8,"bar":2.033898,"pre":0.12,"key":52,"h1":[[[0,3,7]],[[0,3,7]],[[-2,2,5]],[[-2,2,5]],[[-4,0,3]],[[3,7,10]],[[-2,2,5]],[[0,3,7]]],"h2":[[[-4,0,3]],[[-2,2,5]],[[0,3,7]],[[0,3,7]],[[-4,0,3]],[[-2,2,5]],[[5,8,12]],[[-5,-1,2]]],"parts":{"s1":[0,208296],"s2":[208296,203976],"s3":[412272,216396],"s4":[628668,207324],"s5":[835992,194472],"c1":[1030464,151740],"c2":[1182204,152172],"c3":[1334376,161316],"d1":[1495692,179352],"d2":[1675044,147744],"m":[1822788,128772]}},
+"t_turbo":{"file":"mus_pl_turbo.mp3","bpm":128,"bars":8,"bar":1.875,"pre":0.12,"key":52,"h1":[[[0,3,7]],[[-4,0,3]],[[3,7,10]],[[-2,2,5]],[[0,3,7]],[[-4,0,3]],[[-2,2,5]],[[-5,0,2],[-5,-1,2]]],"h2":[[[-4,0,3]],[[-2,2,5]],[[0,3,7]],[[0,3,7]],[[-4,0,3]],[[-2,2,5]],[[3,7,10]],[[-5,-1,2]]],"parts":{"s1":[0,177660],"s2":[177660,189792],"s3":[367452,183096],"s4":[550548,188892],"s5":[739440,187380],"c1":[926820,149040],"c2":[1075860,147996],"c3":[1223856,146700],"d1":[1370556,143208],"d2":[1513764,149832],"m":[1663596,119700]}},
+"t_vaisseau":{"file":"mus_pl_vaisseau.mp3","bpm":124,"bars":8,"bar":1.935484,"pre":0.12,"key":48,"h1":[[[0,3,7]],[[0,3,7]],[[-4,-1,3]],[[-4,-1,3]],[[0,3,7]],[[0,3,7]],[[1,5,8]],[[-5,-1,2,5]]],"h2":[[[5,8,12]],[[1,5,8]],[[0,3,7]],[[-4,0,3]],[[5,8,12]],[[1,5,8]],[[3,7,10]],[[-5,-1,2,5]]],"parts":{"s1":[0,197100],"s2":[197100,199944],"s3":[397044,197244],"s4":[594288,206028],"s5":[800316,204084],"c1":[1004400,145836],"c2":[1150236,70560],"c3":[1220796,134424],"d1":[1355220,142452],"d2":[1497672,70560],"m":[1568232,123228]}},
+"t_western":{"file":"mus_pl_western.mp3","bpm":116,"bars":8,"bar":2.068966,"pre":0.12,"key":50,"h1":[[[0,3,7]],[[0,3,7]],[[-2,2,5]],[[-5,-1,2]],[[-4,0,3]],[[-2,2,5]],[[0,3,7]],[[-5,-1,2]]],"h2":[[[3,7,10]],[[-2,2,5]],[[0,3,7]],[[-4,0,3]],[[3,7,10]],[[-2,2,5]],[[-4,0,3]],[[-5,-1,2]]],"parts":{"s1":[0,238140],"s2":[238140,255456],"s3":[493596,240732],"s4":[734328,239004],"s5":[973332,213192],"c1":[1186524,92772],"c2":[1279296,149940],"c3":[1429236,142056],"d1":[1571292,157464],"d2":[1728756,144108],"m":[1872864,130536]}},
+"title":{"bars":48,"bpm":118,"cb":1,"file":"mus_title.mp3","key":50,"loopEnd":98.12712,"loopStart":0.5,"prog":[[0,3,7,10],[0,3,7,10],[-4,0,3,7],[-2,2,5,10],[0,3,7,10],[0,3,7,10],[-4,0,3,7],[-2,2,5,10],[0,3,7,10],[0,3,7,10],[-4,0,3,7],[-2,2,5,10],[-7,-4,0,3],[-5,-2,2,5],[-4,0,3,7],[-2,2,5,10],[-4,0,3,7],[-2,2,5,10],[0,3,7,10],[3,7,10,15],[-4,0,3,7],[-2,2,5,10],[0,3,7,10],[0,3,7,10],[0,3,7,10],[-4,0,3,7],[3,7,10,15],[-2,2,5,10],[0,3,7,10],[-4,0,3,7],[-2,2,5,10],[-5,-1,2,5],[-7,-4,0,3],[-5,-2,2,5],[-4,0,3,7],[-2,2,5,10],[-4,0,3,7],[-2,2,5,10],[0,3,7,10],[3,7,10,15],[-4,0,3,7],[-2,2,5,10],[0,3,7,10],[0,3,7,10],[-4,0,3,7],[-2,2,5,10],[0,3,7,10],[-5,-1,2,5]]}
 };
 
 // ===== 01e_boss_sfx_manifest.js =====
@@ -5897,6 +2721,8 @@ CM.BOSS_SFX = {
     pvFin(A, t) { const o = A.out(0, 0.35); A.tone('sine', mtof(A.note(4, 1)), mtof(A.note(0, 1)), t, 0.32, 0.07, o, 0.01); A.noise(t, 0.28, 'lowpass', 2200, 400, 0.8, 0.06, o); },
     // tir visé réussi : le plomb qui siffle sur la tôle
     pvMille(A, t, n = 1) { const o = A.out(0.1, 0.5); A.noise(t, 0.04, 'highpass', 2600, 5200, 0.9, 0.26, o); A.tone('sine', 3300, 1500, t + 0.01, 0.5, 0.075, o, 0.002); A.tone('sine', 4950, 2300, t + 0.01, 0.34, 0.035, o, 0.002); A.bell(A.note(3 + Math.min(6, n), 1) + 12, t + 0.02, 0.9, 0.12, o); },
+    // un élan choisi par le joueur : un coup de gaz, bref
+    pvJet(A, t) { const o = A.out(0, 0.3); A.noise(t, 0.2, 'bandpass', 900, 3400, 0.9, 0.17, o); A.tone('sine', 190, 470, t, 0.16, 0.11, o, 0.006); },
     // l'Astronaute : tout se soulève, nappe qui s'ouvre, petites étoiles
     pv_astro(A, t) {
       const o = A.out(0, 0.85); A.tone('sine', 62, 260, t, 0.9, 0.24, o, 0.05); A.noise(t, 1.1, 'bandpass', 260, 3200, 1.1, 0.12, o);
@@ -9949,11 +6775,11 @@ CM.BOSS_SFX = {
   };
   // anciennes reliques v1.0 → équivalents v1.1 (reprise des sauvegardes)
   D.RELIC_MIGRATE = { ressort: 'etincelle', lentille: 'lentilleg', chaine: 'maillon', echo: 'viseur', coeur: 'astrolabe' };
-  D.VERSION = '5.4.1';
+  D.VERSION = '5.5.0';
   // le jeu s'appelle une bêta tant que tout n'a pas été essayé, une course complète comprise (décision de Loïc du 30/12/2026) ; ensuite, passer à false
   D.BETA = true;
   D.ETIQUETTE = (D.BETA ? 'bêta ' : 'v') + D.VERSION.replace(/\.0$/, '');
-  D.QUOI = 'cinq nouveaux héros, des objets à prendre aux boss, et une manche coupée reprend où elle en était';
+  D.QUOI = 'une musique par plateau, qui change au fil de la partie, les pouvoirs de l’Astronaute et du Chien refaits, et plus d’écran blanc en pleine manche';
 })();
 
 // ===== 05f_reliques.js =====
@@ -10314,12 +7140,12 @@ CM.BOSS_SFX = {
   // elle : accords des textes (« chez elle »)
   // cle : ce qui le débloque (exploit : nom envoyé par le jeu) ; indice : ce que l'écran en dit
   D.JOUEURS = [
-    { id: 'astro', nom: 'L’Astronaute', pouvoir: 'Apesanteur', ic: 'float', icq: 'ramp', col: '#59d5ff', fond: ['#2f6fe0', '#141a5c'], duree: 8, mul: 3, supMul: 5, cible: 1.25,
-      quoi: 'grand', un: 'grand tir', des: 'grands tirs', annonce: 'Elle file vers ce qui rapporte, points ×3',
-      quand: 'Réussis des grands tirs : rampes, orbites et trous.', dit: 'La bille flotte pendant 8 secondes et file toute seule vers ce qui rapporte : rampe, trou, cible, lettre. Elle ne peut pas se perdre, et tes points comptent triple.', suite: 'En vol, chaque grand tir ajoute 2 secondes.',
-      fam: 'grav', plus: '+1,5 s de vol', plusDuree: 1.5, sup: 'points ×5 en vol',
+    { id: 'astro', nom: 'L’Astronaute', pouvoir: 'Apesanteur', ic: 'float', icq: 'ramp', col: '#59d5ff', fond: ['#2f6fe0', '#141a5c'], duree: 7, mul: 2, supMul: 4, seul: 1, supSeul: 2, prol: 0.7, maxi: 10, cible: 1.3,
+      quoi: 'grand', un: 'grand tir', des: 'grands tirs', annonce: 'Tape à gauche ou à droite : elle fonce',
+      quand: 'Réussis des grands tirs : rampes, orbites et trous.', dit: 'La bille vole 7 secondes et ne peut pas se perdre. Une mire à gauche, une mire à droite : tape d’un côté, elle fonce dessus et les points doublent.', suite: 'En vol, chaque grand tir ajoute 0,7 seconde.',
+      fam: 'grav', plus: '+1,5 s de vol', plusDuree: 1.5, sup: 'points ×4 en vol',
       chez: 'espace', mot: 'Station Zéro : ici, c’est la maison.', trophee: { nom: 'Casque d’or', le: 'le casque d’or', ic: 'casque', dit: 'Chaque bille commence en apesanteur.' },
-      fete: { nom: 'Sortie dans l’espace', but: 'Récupère les 5 satellites', quoi: 'satellite', n: 5, T: 26 } },
+      fete: { nom: 'Sortie dans l’espace', but: 'Tape du côté du satellite : fonce dessus', quoi: 'satellite', n: 10, T: 17, elan: 1 } },
     { id: 'bandit', nom: 'Le Bandit', pouvoir: 'Plein midi', ic: 'crosshair', icq: 'target', col: '#ffb347', fond: ['#e8662c', '#5b1530'], coups: 3, max: 6, mul: 3, supMul: 5, accroche: 7, cible: 1.6,
       quoi: 'cible', un: 'cible', des: 'cibles', annonce: 'Tape quand la ligne est bonne',
       quand: 'Touche des cibles, et midi sonne.', dit: 'La bille revient sur tes flippers ? Le temps ralentit et une ligne montre où elle va partir. Un tir presque bon file dans la rampe.', suite: 'Touche ce que la ligne montre : points ×3, et tu tires encore.',
@@ -10354,12 +7180,12 @@ CM.BOSS_SFX = {
       fete: { nom: 'Le grand concert', but: 'Allume les 8 projecteurs avec tes ondes', quoi: 'projecteur', n: 8, T: 17, garde: 1 },
       cle: 'secret', indice: 'On entend sa musique sous une machine. Trouve un plateau caché.', cache: true },
     // ---- les cinq de la 5.4 (règles : 06f_cinq.js ; dessins : 07j_cinq.js)
-    { id: 'chien', nom: 'Le Chien', pouvoir: 'Va chercher !', ic: 'bone', icq: 'flip', col: '#ffe0a0', fond: ['#f2a32c', '#8a3410'], duree: 8, cible: 1.6, cours: 380, pause: 0.65,
-      quoi: 'lance', un: 'lancer', des: 'lancers', annonce: 'Il court toucher ce qui rapporte',
-      quand: 'Tape la bille avec tes flippers : il adore qu’on la lance.', dit: 'Pendant 8 secondes, il court toucher à ta place les cibles, les lettres et les bumpers. Si ta bille tombe, il te la rapporte.', suite: 'Chaque grand tir ajoute 1,5 seconde.',
+    { id: 'chien', nom: 'Le Chien', pouvoir: 'Va chercher !', ic: 'bone', icq: 'flip', col: '#ffe0a0', fond: ['#f2a32c', '#8a3410'], duree: 8, cible: 2, cours: 430, pause: 0.5, serieMax: 5, parRang: 4, elan: 1.1, osTous: 5, osPart: 0.02, eclatsMax: 2,
+      quoi: 'lance', un: 'lancer', des: 'lancers', annonce: 'Tire : il fonce, et ses prises montent',
+      quand: 'Tape la bille avec tes flippers : il adore qu’on la lance.', dit: 'Pendant 8 secondes, il court toucher tout ce qui rapporte, et ses prises comptent ×2, ×3, jusqu’à ×5. Toutes les cinq prises, il déterre un os. Si ta bille tombe, il te la relance dans une rampe.', suite: 'Chaque coup de flipper le fait foncer, chaque grand tir ajoute 1,5 seconde.',
       fam: 'garde', plus: '+1,5 s de course', plusDuree: 1.5, sup: 'un deuxième chien court avec lui',
       chez: 'comete', mot: 'Comète : sa niche est dans la fusée.', trophee: { nom: 'Gamelle d’or', le: 'la gamelle d’or', ic: 'bone', dit: 'Il part courir au début de chaque manche.', une: 1 },
-      fete: { nom: 'La chasse aux os', but: 'Attrape 20 os avec lui', quoi: 'os', n: 20, T: 16 },
+      fete: { nom: 'La chasse aux os', but: 'Attrape 28 os avec lui', quoi: 'os', n: 28, T: 16 },
       cle: 'course', indice: 'Il attend que tu rentres. Termine une course, gagnée ou perdue.' },
     { id: 'pilote', nom: 'La Pilote', elle: 1, pouvoir: 'Pied au plancher', ic: 'rpm', icq: 'spin', col: '#ff8a6a', fond: ['#e0342c', '#3a0a26'], duree: 9, cible: 1.15, vitMax: 6, supVit: 9, tient: 1.5,
       quoi: 'tour', un: 'tour', des: 'tours', annonce: 'Enchaîne : ×2, ×3… jusqu’à ×6',
@@ -13747,8 +10573,8 @@ CM.BOSS_SFX = {
     if (!this.mods.rampClosed) for (const r of E.ramps) L.push([r.geo.M0[0], r.geo.M0[1] + 6, 1.9, 'r' + r.i, 'rampe', r.geo.d1[0], r.geo.d1[1]]);
     for (const q of this.w.sensors) if (q.tag === 'orbit') L.push([(q.ax + q.bx) / 2, (q.ay + q.by) / 2, 1.3, 'o' + q.ref, 'orbite', 0, -1]);
     E.lanes.forEach((l, i) => { if (!this.lanes[i]) L.push([l.x, l.y, 0.9, 'l' + i, 'lettre']); });
-    E.standups.forEach((q, i) => { if (!q.lit && q.c && q.c.active !== false) L.push([q.x + q.nx * 6, q.y + q.ny * 6, 1.1, 's' + i, 'cible']); });
-    E.drops.forEach((q, i) => { if (!q.down && q.c && q.c.active !== false) L.push([q.x + q.nx * 6, q.y + q.ny * 6, 1.2, 'd' + i, 'cible']); });
+    E.standups.forEach((q, i) => { if (!q.lit && q.c && q.c.active !== false) L.push([q.x + q.nx * 6, q.y + q.ny * 6, 1.1, 's' + i, 'cible', null, null, q.nx, q.ny]); });
+    E.drops.forEach((q, i) => { if (!q.down && q.c && q.c.active !== false) L.push([q.x + q.nx * 6, q.y + q.ny * 6, 1.2, 'd' + i, 'cible', null, null, q.nx, q.ny]); });
     if (s && s.ks && s.vu > 0.9) s.ks.forEach((k, i) => { if (!s.pris[i]) L.push([k.x, k.y, 1.5, 'm' + i, 'objet']); }); else if (s && s.k && (s.live || (s.vu > 0.9 && s.repos <= 0))) L.push([s.k.x, s.k.y, 1.5, 'm', 'objet']);
     return L;
   };
@@ -13766,23 +10592,67 @@ CM.BOSS_SFX = {
   // ------------------------------------------------------------------ les six pouvoirs
   // refus : raison d'attendre ; debut ; avant (avant la physique) ; pendant (après) ; suite (une réussite pendant le pouvoir) ; veille : même sans pouvoir en cours ; plein : jauge pleine ; fin
   const X = (CM.Pouvoirs = {
+    // En vol, la bille file d'une chose à toucher à la suivante, sans s'arrêter ; les flippers choisissent : un appui à gauche ou à droite, elle fonce de ce côté.
+    // (Retours de Loïc : « attirée par ce qui rapporte », 30/12/2026 ; « on a l'impression qu'elle cherche où aller, et de rien pouvoir faire », 01/01/2027.)
     astro: {
-      debut(g, v) { v.but = new Map(); v.vu = {}; },
-      pendant(g, v, dt) { v.k += ((v.t < v.T - 0.6 ? 1 : 0) - v.k) * (1 - Math.exp(-dt * 6)); g.w.gMul = 1 - 0.7 * v.k; g.protege(dt); if (dt > 0) this.attire(g, v, dt); },
-      // en vol, la bille est attirée par ce qui rapporte le plus près d'elle (demande de Loïc) ; une fois touché, elle passe au suivant
-      attire(g, v, dt) {
-        const L = g.interets(), R = 250; for (const c in v.vu) if ((v.vu[c] -= dt) <= 0) delete v.vu[c];
+      debut(g, v) { const p = g.presse || {}; v.but = new Map(); v.vu = {}; v.elan = 0; v.L0 = !!p.L; v.R0 = !!p.R; v.appuis = 0; for (const b of g.w.balls) { b.choix = null; b.repos = 0.25; } },
+      mul(g, v) { const J = g.joueur; return v.elan > 0 || v.fete ? (g.sup ? J.supMul : J.mul) : g.sup ? J.supSeul : J.seul; }, // un élan choisi par le joueur vaut plus
+      pendant(g, v, dt) {
+        v.k += ((v.t < v.T - 0.4 ? 1 : 0) - v.k) * (1 - Math.exp(-dt * 8)); g.w.gMul = 1 - 0.75 * v.k; g.protege(dt);
+        const p = g.presse || {}, L = !!p.L && !v.L0, R = !!p.R && !v.R0; v.L0 = !!p.L; v.R0 = !!p.R; if (!(dt > 0)) { if (L) v.attend = -1; else if (R) v.attend = 1; return; }
+        const cote = L ? -1 : R ? 1 : v.attend || 0; v.attend = 0; v.elan = Math.max(0, v.elan - dt); for (const c in v.vu) if ((v.vu[c] -= dt) <= 0) delete v.vu[c];
+        const buts = g.interets(); g.E.bumpers.forEach((q, i) => { if (!(q.dead > 0) && !(q.mobile && q.c && !q.c.active)) buts.push([q.x, q.y, 0.3, 'B' + i, 'bumper']); });
+        if (g.fete) for (const q of g.fete.L) if (!q.pris && q.k > 0.4) buts.push([q.x, q.y, 9, 'S' + q.i, 'satellite']);
         for (const id of v.but.keys()) if (!g.w.balls.some((b) => b.id === id && libre(b))) v.but.delete(id);
-        for (const b of g.w.balls) {
-          if (!libre(b) || b.mask !== P.MASK_PF) { const m = v.but.get(b.id); if (b.captured) v.vu.trou = 99; if (m) { v.vu[m.c] = 4; v.but.delete(b.id); if (b.captured) v.vu.trou = 99; } continue; }
-          let m = v.but.get(b.id), q = m && L.find((z) => z[3] === m.c); if (m && (!q || v.vu[m.c] || (m.t += dt) > 2.4)) { v.vu[m.c] = q && m.t > 2.4 ? 1.6 : 0.6; v.but.delete(b.id); m = q = null; } // pris, ou impossible à atteindre : au suivant
-          if (!m) { if ((b.cherche = (b.cherche || 0) - dt) > 0) continue; b.cherche = 0.08; let n = 0; for (const z of L) { if (v.vu[z[3]]) continue; const d = Math.hypot(z[0] - b.x, z[1] - b.y), a = z[2] / (d + 110); if (d < R * (z[5] != null ? 1.5 : 1) && a > n && !(z[5] != null && b.y < z[1] - 6) && !g.mur(b.x, b.y, z[0], z[1])) { n = a; q = z; } } if (!q) continue; m = { c: q[3], t: 0, k: 0 }; v.but.set(b.id, m); g.sfx('pvPlus', 0.3, 'grand'); }
-          const dx = q[0] - b.x, dy = q[1] - b.y, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d; m.x = q[0]; m.y = q[1]; m.quoi = q[4]; m.k = Math.min(1, m.k + dt * 5); if (d > R * 1.8) { v.but.delete(b.id); continue; }
-          if (q[5] != null && d < 34) { const w = b.vx * q[5] + b.vy * q[6]; if (w < 900) { b.vx += (q[5] * 900 - b.vx) * Math.min(1, dt * 14); b.vy += (q[6] * 900 - b.vy) * Math.min(1, dt * 14); } continue; } // au pied d'une rampe : aspirée dedans
-          const w = -b.vx * uy + b.vy * ux, a = 1500 * v.k * m.k, f = w * Math.min(1, dt * 3.2 * v.k); b.vx += ux * a * dt + uy * f; b.vy += uy * a * dt - ux * f; // tirée vers le but, et freinée quand elle tourne autour
-        }
+        for (const b of g.w.balls) this.vole(g, v, b, buts, cote, dt);
       },
-      suite(g, v, kind, s, x, y) { if (GRAND[kind]) g.prolonge(2, 22, x, y); },
+      // la voie est-elle libre, sur toute la largeur de la bille ?
+      voie(g, b, x, y) {
+        const dx = x - b.x, dy = y - b.y, d = Math.hypot(dx, dy) || 1, nx = (-dy / d) * (b.r - 1), ny = (dx / d) * (b.r - 1); if (g.mur(b.x, b.y, x, y) || g.mur(b.x + nx, b.y + ny, x + nx, y + ny) || g.mur(b.x - nx, b.y - ny, x - nx, y - ny)) return false;
+        for (const c of g.w.colliders) { if (c.type !== 1 || !c.active || !(c.mask & P.MASK_PF) || c.tag === 'bumper') continue; const u = ((c.x - b.x) * dx + (c.y - b.y) * dy) / d; if (u > 4 && u < d - 22 && Math.abs((c.x - b.x) * dy - (c.y - b.y) * dx) / d < c.r + b.r - 2) return false; }
+        return true;
+      },
+      // le meilleur but de chaque côté, et (m) celui où elle va toute seule : surtout du petit, les grands tirs se choisissent ; un but déjà montré le reste tant qu'il est bon : pas de mire qui saute
+      choisir(g, v, b, buts) {
+        const av = b.choix || {}, c = { L: null, R: null, m: null }, n = { L: 0, R: 0, m: 0 }, E = [];
+        for (const z of buts) {
+          if (v.vu[z[3]]) continue; const dx = z[0] - b.x, dy = z[1] - b.y, d = Math.hypot(dx, dy); if (d < 20 || d > 760) continue;
+          if (z[5] != null && dx * z[5] + dy * z[6] < 0.5 * d) continue; if (z[7] != null && -dx * z[7] - dy * z[8] < 0.25 * d) continue; // une rampe se prend de face, une cible aussi
+          E.push([z, dx, z[2] / (d + 160)]);
+        }
+        E.sort((p, q) => q[2] - p[2]); let essais = 0;
+        for (const [z, dx, a] of E) {
+          const grand = z[4] === 'rampe' || z[4] === 'orbite' || z[4] === 'trou', sat = z[4] === 'satellite', L = dx < 26, R = dx > -26, aL = a * (av.L && av.L[3] === z[3] ? 1.5 : 1) * (dx > 0 ? 0.3 : 1), aR = a * (av.R && av.R[3] === z[3] ? 1.5 : 1) * (dx < 0 ? 0.3 : 1); // presque à la verticale : pour les deux côtés, mais chacun préfère ce qui est vraiment du sien
+          const am = sat ? 0 : a * (grand ? 0.45 : 1); if (!(am > n.m || (L && aL > n.L) || (R && aR > n.R))) continue; if (essais++ > 14) break; if (!this.voie(g, b, z[0], z[1])) continue;
+          if (am > n.m) { n.m = am; c.m = z; } if (L && aL > n.L) { n.L = aL; c.L = z; } if (R && aR > n.R) { n.R = aR; c.R = z; }
+        }
+        return c;
+      },
+      part(g, v, b, z, vif) { const d = Math.hypot(z[0] - b.x, z[1] - b.y), V = vif ? 1050 : 700; v.but.set(b.id, { c: z[3], quoi: z[4], x: z[0], y: z[1], t: 0, max: (d / V) * 1.7 + 0.22, d: 1e9, s: 0, k: 0, V, vif, p: 0 }); b.repos = 0; },
+      // rien à portée : elle part vers le plus dégagé, de préférence vers le haut et vers ce qui reste à prendre
+      ailleurs(g, v, b, cote) {
+        let m = null, n = -1; const a0 = g.rng() * U.TAU; for (let i = 0; i < 12; i++) { const a = a0 + (i * U.TAU) / 12, x = Math.cos(a), y = Math.sin(a); if (cote && x * cote < 0.1) continue; let d = 60; while (d < 300 && this.voie(g, b, b.x + x * (d + 60), b.y + y * (d + 60))) d += 60; const w = d * (1.3 - 0.5 * y) * (0.8 + 0.4 * g.rng()); if (w > n) { n = w; m = [x, y, d]; } }
+        if (!m) return; const V = cote ? 950 : 720; b.vx = m[0] * V; b.vy = m[1] * V; b.repos = Math.min(0.32, (m[2] / V) * 0.8);
+      },
+      vole(g, v, b, buts, cote, dt) {
+        let m = v.but.get(b.id);
+        if (!libre(b) || b.mask !== P.MASK_PF) { if (b.captured) v.vu.trou = 99; if (m) { v.vu[m.c] = Math.max(v.vu[m.c] || 0, 4); v.but.delete(b.id); } b.choix = null; b.repos = 0.12; if (!b.captured && !b.captive && !b.inShooter && b.alive && b.speed > 15 && b.speed < 620) { const w = 620 / b.speed; b.vx *= w; b.vy *= w; } return; } // sur une rampe, presque sans poids, elle montait et redescendait sans fin : elle la finit
+        if (!b.choix || (b.vue = (b.vue || 0) - dt) <= 0) { b.vue = 0.07; b.choix = this.choisir(g, v, b, buts); }
+        if (cote && b.y < 1000) { // le joueur a choisi : elle fonce
+          const z = (cote < 0 ? b.choix.L : b.choix.R) || null; v.elan = 0.95; v.appuis++; g.sfx('pvJet'); g.fx('burst', b.x, b.y, { color: 'a' }); if (z) { this.part(g, v, b, z, true); m = v.but.get(b.id); } else { v.but.delete(b.id); m = null; this.ailleurs(g, v, b, cote); }
+        }
+        if (!m) { if ((b.repos = (b.repos || 0) - dt) > 0 && b.y < 860) return; const z = b.choix.m; if (!z) { this.ailleurs(g, v, b, 0); return; } this.part(g, v, b, z, false); m = v.but.get(b.id); }
+        const q = buts.find((z) => z[3] === m.c); if (!q || (m.quoi !== 'rampe' && m.quoi !== 'orbite' && v.vu[m.c])) { v.but.delete(b.id); b.repos = 0.14; b.vue = 0; return; } // touché : au suivant
+        const dx = q[0] - b.x, dy = q[1] - b.y, d = Math.hypot(dx, dy) || 1; m.x = q[0]; m.y = q[1]; m.k = Math.min(1, m.k + dt * 8); m.t += dt;
+        if (d < m.d - 2) { m.d = d; m.s = 0; } else m.s += dt;
+        if ((m.quoi === 'cible' || m.quoi === 'lettre') && d < b.r + 9 && (m.p += dt) > 0.03) { g.tape(q); v.vu[m.c] = 1.2; v.but.delete(b.id); b.repos = 0.14; b.vue = 0; if (q[7] != null) { const w = b.vx * q[7] + b.vy * q[8]; if (w < 420) { b.vx += (420 - w) * q[7]; b.vy += (420 - w) * q[8]; } } return; } // touchée trop doucement pour compter : elle compte quand même
+        if (m.quoi === 'bumper' && d < b.r + 46 && m.s > 0.02) { v.vu[m.c] = 1.1; v.but.delete(b.id); b.repos = 0.16; b.vue = 0; return; }
+        if (q[5] != null && d < 36) { b.vx = q[5] * 1050; b.vy = q[6] * 1050; v.vu[m.c] = 3; v.but.delete(b.id); b.repos = 0.5; return; } // au pied d'une rampe ou d'une orbite : dedans, et on la laisse monter
+        if (m.t > m.max || m.s > 0.16) { v.vu[m.c] = 1.4; v.but.delete(b.id); b.repos = 0; b.vue = 0; return; } // la route est barrée : ailleurs, tout de suite
+        const f = 1 - Math.exp(-dt * (m.vif ? 22 : 13)); b.vx += ((dx / d) * m.V - b.vx) * f; b.vy += ((dy / d) * m.V - b.vy) * f;
+      },
+      fin(g) { for (const b of g.w.balls) b.choix = null; },
+      suite(g, v, kind, s, x, y) { if (GRAND[kind]) g.prolonge(g.joueur.prol, g.joueur.maxi, x, y); },
     },
     bandit: {
       debut(g, v) { const J = g.joueur; v.coups = v.fete ? 99 : v.reste || J.coups + J.plusCoups * g.nFam; v.serie = v.tirs = v.n = v.lentT = 0; v.tir = null; g.w.accroche = v.fete || g.mods.rampClosed || !J.accroche ? null : { L: g.E.ramps.map((r) => r.geo.M0), tol: J.accroche, k: 0.9 }; },
@@ -13967,8 +10837,19 @@ CM.BOSS_SFX = {
   });
   const loin = (g, x, y, d) => g.libres().every((b) => (b.x - x) ** 2 + (b.y - y) ** 2 > d * d);
   const F = (CM.Fetes = {
-    // cinq satellites tournent au-dessus des flippers, la bille flotte
-    astro: { debut(g, f) { for (let i = 0; i < f.N; i++) f.L.push({ i, r: 25, x: 306, y: 715, k: 0 }); this.pas(g, f, 0); }, pas(g, f) { for (const q of f.L) if (!q.pris) { const a = f.temps * 0.55 + (q.i * U.TAU) / f.N; q.x = 306 + 176 * Math.cos(a); q.y = 712 + 98 * Math.sin(a); q.a = a; } } },
+    // un satellite à la fois, toujours à portée de la bille : s'il reste caché deux secondes, il reparaît ailleurs. Seule une bille lancée par le joueur l'attrape
+    astro: {
+      debut(g, f) { f.i = 0; this.sort(g, f); },
+      sort(g, f) {
+        const b = g.libres()[0]; if (!b) return; const A = CM.Pouvoirs.astro; let x = 0, y = 0, ok = false;
+        for (let i = 0; i < 90 && !ok; i++) { const a = g.rng() * U.TAU, d = (i < 45 ? 170 : 70) + g.rng() * (i < 45 ? 230 : 100); x = b.x + d * Math.cos(a); y = b.y + d * Math.sin(a); ok = x > 70 && x < 540 && y > 120 && y < 850 && g.E.bumpers.every((q) => (q.x - x) ** 2 + (q.y - y) ** 2 > 4900) && (i < 70 ? A.voie(g, b, x, y) : !g.mur(b.x, b.y, x, y)); } // bille à l'étroit : plus près, puis sans exiger toute la largeur
+        if (ok) f.L.push({ i: f.i++, r: 27, x, y, x0: x, y0: y, k: 0, a: g.rng() * 6, loin: 0 });
+      },
+      pas(g, f, dt) {
+        const V = f.L.filter((q) => !q.pris), b = g.libres()[0]; if (!V.length && f.n < f.N && (f.pause = (f.pause || 0.3) - dt) <= 0) { f.pause = 0; this.sort(g, f); }
+        for (const q of V) { q.a += dt * 0.7; q.x = q.x0 + 8 * Math.cos(q.a); q.y = q.y0 + 8 * Math.sin(q.a); if (b && !CM.Pouvoirs.astro.voie(g, b, q.x, q.y)) { if ((q.loin += dt) > 2) { f.L.splice(f.L.indexOf(q), 1); g.fx('vanish', q.x, q.y); } } else q.loin = 0; }
+      },
+    },
     // le hors-la-loi se montre, puis dégaine : il faut le toucher avant
     bandit: {
       debut(g, f) { f.i = -1; f.pause = 0.5; },
@@ -14006,7 +10887,7 @@ CM.BOSS_SFX = {
   G.majFete = function (dt) {
     const f = this.fete; if (this.state === 'bonus' || this.state === 'over' || this.tilted) { this.finFete(false); return; }
     const L = this.libres(); this.mbSave = Math.max(this.mbSave, 1.2); if (L.length) { f.t -= dt; f.temps += dt; F[f.id].pas(this, f, dt); }
-    for (let i = f.L.length - 1; i >= 0; i--) { const q = f.L[i]; q.k = Math.min(1, q.k + dt * 3); if (q.pris) { q.fin += dt; if (q.fin > 0.7 && !f.d.garde) f.L.splice(i, 1); continue; } if (q.k > 0.5) for (const b of L) if ((b.x - q.x) ** 2 + (b.y - q.y) ** 2 < (q.r + b.r) ** 2) { this.prendre(q); break; } }
+    for (let i = f.L.length - 1; i >= 0; i--) { const q = f.L[i]; q.k = Math.min(1, q.k + dt * 3); if (q.pris) { q.fin += dt; if (q.fin > 0.7 && !f.d.garde) f.L.splice(i, 1); continue; } if (q.k > 0.5 && !(f.d.elan && !(this.pv && this.pv.elan > 0))) for (const b of L) if ((b.x - q.x) ** 2 + (b.y - q.y) ** 2 < (q.r + b.r) ** 2) { this.prendre(q); break; } }
     if (this.fete !== f) return; if (f.n >= f.N) this.finFete(true); else if (f.t <= 0) this.finFete(false);
   };
   G.prendre = function (q) {
@@ -14043,27 +10924,52 @@ CM.BOSS_SFX = {
   G.hook = function () { hook0.call(this); const f0 = this.w.onFlipper; this.w.onFlipper = (f, b, imp) => { const q = this.joueur; if (q && q.quoi === 'lance' && f.omega * f.dir > 5 && imp > 330 && this.time - (this.lanceT == null ? -9 : this.lanceT) > 0.3) { this.lanceT = this.time; this.compter(b.x, b.y); } f0(f, b, imp); }; };
 
   // ------------------------------------------------------------------ le Chien
+  // refait après le retour de Loïc du 31/12/2026 (« un peu moyen par rapport à d'autres ») : ses prises valent de plus en plus, il fonce à chaque
+  // coup de flipper, il déterre des os, et il relance la bille perdue droit dans une rampe
   X.chien = {
-    debut(g, v) { v.vu = {}; v.chiens = []; const n = g.sup ? 2 : 1; for (let i = 0; i < n; i++) v.chiens.push({ i, x: i ? 520 : 92, y: 905, s: i ? -1 : 1, ph: 0, but: null, t: 0, pause: 0.12 * i }); },
+    debut(g, v) { v.vu = {}; v.chiens = []; v.prises = 0; v.elan = 0; v.os = []; v.ecl = 0; const n = g.sup ? 2 : 1; for (let i = 0; i < n; i++) v.chiens.push({ i, x: i ? 520 : 92, y: 905, s: i ? -1 : 1, ph: 0, but: null, t: 0, pause: 0.12 * i }); },
+    mul: (g, v) => v.mm || 1, // ne vaut que pendant ses prises
+    rang: (g, v) => Math.min(g.joueur.serieMax, 1 + Math.floor(v.prises / g.joueur.parRang)),
     pendant(g, v, dt) {
-      if (!(dt > 0)) return; const q = g.joueur, k = v.fete ? 0.55 : 1; for (const c in v.vu) if ((v.vu[c] -= dt) <= 0) delete v.vu[c]; let L = null; const pris = v.chiens.map((c) => c.but && c.but[3]);
+      if (!(dt > 0)) return; const q = g.joueur, e = v.elan > 0 ? 1 : 0, k = v.fete ? 0.55 : 1 + 0.6 * e; v.elan = Math.max(0, v.elan - dt); for (const o of v.os) o.t += dt; if (v.os.length && v.os[0].t > 1.1) v.os.shift();
+      for (const c in v.vu) if ((v.vu[c] -= dt) <= 0) delete v.vu[c]; let L = null; const pris = v.chiens.map((c) => c.but && c.but[3]);
       for (const c of v.chiens) {
-        c.saut = Math.max(0, (c.saut || 0) - dt * 4); if (c.pause > 0) { c.pause -= dt; continue; } L = L || touchables(g);
+        c.saut = Math.max(0, (c.saut || 0) - dt * (4 + 3 * e)); if (c.pause > 0) { c.pause -= dt * (1 + 2 * e); continue; } L = L || touchables(g);
         let z = c.but && L.find((m) => m[3] === c.but[3]); if (z && v.vu[z[3]]) z = null;
         if (!z) { let n = 0; for (const m of L) { if (v.vu[m[3]] || pris.includes(m[3])) continue; const a = m[2] / (Math.hypot(m[0] - c.x, m[1] - c.y) + 130); if (a > n) { n = a; z = m; } } c.but = z; if (!z) continue; pris[c.i] = z[3]; }
         const dx = z[0] - c.x, dy = z[1] - c.y, d = Math.hypot(dx, dy), pas = q.cours * k * dt; c.ph += dt * 11 * k; if (Math.abs(dx) > 6) c.s = dx > 0 ? 1 : -1;
         if (d > Math.max(16, pas)) { c.x += (dx / d) * pas; c.y += (dy / d) * pas; continue; }
-        c.x = z[0]; c.y = z[1]; c.but = null; c.saut = 1; c.pause = v.fete ? 0.55 : q.pause; v.vu[z[3]] = z[4] === 'bumper' ? 1.6 : z[4] === 'boss' ? 1.2 : 3; if (g.state === 'play' && g.tape(z)) { g.sfx('ouaf', v.n = (v.n || 0) + 1); g.fx('sparks', z[0], z[1], { color: 'gold', n: 7, speed: 260 }); }
+        c.x = z[0]; c.y = z[1]; c.but = null; c.saut = 1; c.pause = v.fete ? 0.55 : q.pause; v.vu[z[3]] = z[4] === 'bumper' ? 1.6 : z[4] === 'boss' ? 1.2 : 3; if (g.state !== 'play') continue;
+        const r0 = this.rang(g, v); let ok = false; v.mm = v.fete ? 1 : r0; try { ok = g.tape(z); } finally { v.mm = 0; } if (!ok) continue;
+        g.sfx('ouaf', v.n = (v.n || 0) + 1); g.fx('sparks', z[0], z[1], { color: 'gold', n: 7 + 2 * r0, speed: 260 }); if (v.fete) continue; v.prises++;
+        const r1 = this.rang(g, v); if (r1 > r0) { v.fort = g.time; g.emit('pouvoir', 'suite', q); } if (v.prises % q.osTous === 0) this.deterre(g, v, z[0], z[1]);
       }
     },
-    suite(g, v, kind, s, x, y) { if (GRAND[kind]) g.prolonge(1.5, 20, x, y); },
+    // un os toutes les cinq prises : un éclat, puis un morceau de l'objectif, à tour de rôle
+    deterre(g, v, x, y) {
+      const q = g.joueur, n = v.os0 = (v.os0 || 0) + 1, or = n % 2 === 0 || v.ecl >= q.eclatsMax; v.os.push({ x, y, t: 0, or, i: n }); g.sfx('pvPlus', 1, 'grand'); g.fx('burst', x, y, { color: 'gold' });
+      if (!or) { v.ecl++; g.addCoins(1, x, y - 40); return; }
+      const p = Math.max(100, D.roundScore(g.target * q.osPart)); g.score += p; g.popup(x, y - 46, 'OS EN OR +' + U.fmt(p), 'gold'); g.checkTarget();
+    },
+    suite(g, v, kind, s, x, y) { if (GRAND[kind] && !v.mm) g.prolonge(1.5, 20, x, y); },
+    txt: (g, v) => '×' + X.chien.rang(g, v),
   };
-  // la bille tombe pendant qu'il court : il la rapporte dans sa gueule, et la relance
+  // un coup de flipper pendant qu'il court : il fonce
+  const hook1 = G.hook;
+  G.hook = function () { hook1.call(this); const f0 = this.w.onFlipper; this.w.onFlipper = (f, b, imp) => { const v = this.pv; if (v && v.id === 'chien' && !v.fete && f.omega * f.dir > 5 && imp > 330) { if (!(v.elan > 0)) this.sfx('ouaf', 2); v.elan = this.joueur.elan; } f0(f, b, imp); }; };
+  // la bille tombe pendant qu'il court : il la rapporte dans sa gueule, et la relance dans la rampe la mieux placée
+  const VL = 2350;
+  G.versRampe = function (x, y) {
+    if (this.mods.rampClosed) return null; let m = null, n = 0.8;
+    for (const r of this.E.ramps) { const X1 = r.geo.M0[0] - 10 * r.geo.d1[0], Y1 = r.geo.M0[1] - 10 * r.geo.d1[1], dx = X1 - x, dy = Y1 - y, d = Math.hypot(dx, dy), a = (dx * r.geo.d1[0] + dy * r.geo.d1[1]) / d; if (dy > -120 || a < n || this.mur(x, y, X1, Y1)) continue; n = a; const t = d / VL; m = { vx: dx / t, vy: dy / t - 0.5 * this.w.gravity * (this.w.gMul || 1) * t }; }
+    return m;
+  };
   const drain0 = G.onDrain;
   G.onDrain = function (b) {
     if (!(this.pv && this.pv.id === 'chien') || b.captive || this.tilted || this.cashingOut || this.state !== 'play') return drain0.call(this, b);
-    const x0 = U.clamp(b.x, 60, 552), xf = T.CX + (x0 < T.CX ? 34 : -34); let t = 0; b.alive = true; b.vx = b.vy = 0; b.mask = P.MASK_PF; b.rampIdx = null; b.bas = false; b.y = b.py = 1070; this.sfx('ouaf', 3); this.fx('drain', x0, 1060, {});
-    b.captured = { kind: 'rapporte', garde: true, t: 0, hold: 9, x0, y0: 1070, pas: (dt) => { t += dt; const u = Math.min(1, t / 0.75), e = doux(u); b.px = b.x; b.py = b.y; b.x = x0 + (T.CX - x0) * Math.min(1, e * 2) + (xf - T.CX) * Math.max(0, e * 2 - 1); b.y = 1070 - 250 * e; if (u >= 1) { b.captured = null; b.vx = (xf - T.CX) * 3; b.vy = -1180; b.loinT = 0; b.flipped = true; b.shot = null; this.sfx('kick'); this.fx('ring', b.x, b.y, { color: 'gold', r: 50 }); } } };
+    const x0 = U.clamp(b.x, 60, 552), w = [34, -34, 70, -70, 0].map((q) => T.CX + (x0 < T.CX ? q : -q)), tir = w.map((x) => [x, this.versRampe(x, 820)]).find((q) => q[1]), xf = tir ? tir[0] : w[0], go = tir && tir[1]; let t = 0;
+    b.alive = true; b.vx = b.vy = 0; b.mask = P.MASK_PF; b.rampIdx = null; b.bas = false; b.y = b.py = 1070; this.sfx('ouaf', 3); this.fx('drain', x0, 1060, {});
+    b.captured = { kind: 'rapporte', garde: true, t: 0, hold: 9, x0, y0: 1070, pas: (dt) => { t += dt; const u = Math.min(1, t / 0.75), e = doux(u); b.px = b.x; b.py = b.y; b.x = x0 + (T.CX - x0) * Math.min(1, e * 2) + (xf - T.CX) * Math.max(0, e * 2 - 1); b.y = 1070 - 250 * e; if (u >= 1) { b.captured = null; b.vx = go ? go.vx : (xf - T.CX) * 3; b.vy = go ? go.vy : -1180; b.loinT = 0; b.flipped = true; b.shot = null; this.lancers = (this.lancers || 0) + (go ? 1 : 0); this.sfx('kick'); this.fx('ring', b.x, b.y, { color: 'gold', r: 50 }); } } };
   };
 
   // ------------------------------------------------------------------ la Pilote : une boîte de vitesses
@@ -17255,13 +14161,27 @@ CM.BOSS_SFX = {
     if (d < 52) return; ctx.save(); ctx.translate(x0, y0); ctx.rotate(a); ctx.beginPath(); for (let q = 30 + ((t * 90) % 20); q < d - 20; q += 20) { ctx.moveTo(q - 5, -6); ctx.lineTo(q + 1, 0); ctx.lineTo(q - 5, 6); } ctx.globalAlpha = al * 0.9; ctx.strokeStyle = '#0c1128'; ctx.lineWidth = 6; ctx.stroke(); ctx.strokeStyle = col; ctx.lineWidth = 2.6; ctx.stroke(); ctx.restore();
   };
 
+  // vol de l'Astronaute : ce que vise chaque côté. Bleu et flèche à gauche, orange et flèche à droite ; les deux flèches si les deux côtés visent la même chose
+  R.mireVol = function (ctx, b, q, d, al, t) {
+    const x = q[0], y = q[1], col = d < 0 ? '#59d5ff' : d > 0 ? '#ffb347' : '#eaf7ff', dx = x - b.rx, dy = y - b.ry, l = Math.hypot(dx, dy) || 1, r = 19 + 1.5 * Math.sin(t * 7), op = ctx.globalCompositeOperation; ctx.globalCompositeOperation = 'source-over'; ctx.lineCap = ctx.lineJoin = 'round';
+    if (l > 70) { ctx.beginPath(); ctx.moveTo(b.rx + (dx / l) * 32, b.ry + (dy / l) * 32); ctx.lineTo(x - (dx / l) * 26, y - (dy / l) * 26); ctx.setLineDash([3, 13]); ctx.lineDashOffset = -t * 70; ctx.globalAlpha = al * 0.6; ctx.strokeStyle = '#0c1128'; ctx.lineWidth = 7; ctx.stroke(); ctx.globalAlpha = al * 0.9; ctx.strokeStyle = col; ctx.lineWidth = 4; ctx.stroke(); ctx.setLineDash([]); }
+    ctx.globalAlpha = al; for (const [w, c] of [[7.5, '#0c1128'], [3.6, col]]) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.stroke(); }
+    for (const s of d ? [d] : [-1, 1]) for (const [w, c] of [[9, '#0c1128'], [4.6, col]]) { const u = x + s * (r + 11 + 2 * Math.sin(t * 7)); ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(u - s * 3, y - 8); ctx.lineTo(u + s * 5, y); ctx.lineTo(u - s * 3, y + 8); ctx.stroke(); }
+    ctx.globalCompositeOperation = op;
+  };
+  R.jet = function (ctx, b, al, t) {
+    const a = Math.atan2(b.vy, b.vx); ctx.save(); ctx.translate(b.rx, b.ry); ctx.rotate(a + Math.PI); ctx.globalCompositeOperation = 'source-over'; for (const [h, w, c] of [[78, 15, '#ff7a2f'], [58, 10, '#ffd35a'], [36, 6, '#fffbe6']]) { const z = h * (0.85 + 0.15 * Math.sin(t * 43 + h)); ctx.globalAlpha = al * 0.9; ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(12, -w); ctx.quadraticCurveTo(z * 0.6, -w * 0.8, z, 0); ctx.quadraticCurveTo(z * 0.6, w * 0.8, 12, w); ctx.closePath(); ctx.fill(); } ctx.restore();
+  };
+
   const PRISES = { satellite: '#59d5ff', rival: '#ffb347', ame: '#c39bff', ballon: '#ff6f91', cle: '#8dffc4', projecteur: '#ff5ad6' };
   const EFFETS = {
     astro(ctx, g, v, k, t) {
       ctx.globalAlpha = 0.85 * k; ctx.drawImage(this.vigSpr, 0, 0, W, H);
       ctx.globalCompositeOperation = 'lighter'; const s = this.glowSprite('#bfeaff', 32); for (const [x, y, p, a] of SEMIS) { const u = ((y - t * 46 * p) % H + H) % H, z = 7 + 6 * p; ctx.globalAlpha = k * (0.35 + 0.3 * Math.sin(t * 2 + a)); ctx.drawImage(s, x + Math.sin(t * 0.9 + a) * 12 - z / 2, u - z / 2, z, z); }
-      for (const b of enJeu(g)) { // bulle
-        const m = v.but && v.but.get(b.id); if (m && m.x != null) this.fil(ctx, b.rx, b.ry, m.x, m.y, '#8fe6ff', k * m.k, t);
+      let n = 0; for (const b of enJeu(g)) { // bulle
+        const m = v.but && v.but.get(b.id), c = b.choix;
+        if (m && m.vif) this.jet(ctx, b, k, t); // elle fonce : flammes de la combinaison derrière elle
+        if (c && n++ < 2) for (const [q, d] of c.L && c.L === c.R ? [[c.L, 0]] : [[c.L, -1], [c.R, 1]]) if (q) this.mireVol(ctx, b, q, d, k * (m && m.c === q[3] ? 1 : 0.9), t);
         const r = 24 + 1.6 * Math.sin(t * 3 + b.id); ctx.globalAlpha = 0.5 * k; ctx.drawImage(this.glowSprite('#59d5ff', 64), b.rx - 34, b.ry - 34, 68, 68); ctx.globalAlpha = 0.95 * k; ctx.strokeStyle = '#d8f5ff'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(b.rx, b.ry, r, 0, TAU); ctx.stroke(); ctx.lineWidth = 3.4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(b.rx, b.ry, r - 5, -2.5, -1.7); ctx.stroke();
       }
     },
@@ -17383,7 +14303,17 @@ CM.BOSS_SFX = {
   // ------------------------------------------------------------------ le Chien : trois images de course, un petit saut quand il touche
   const chien = (r, ctx, x, y, s, ph, saut, k, z = 84) => { const n = 'chien' + (saut > 0.05 ? 0 : Math.floor(ph) % 3), h = Math.sin(Math.min(1, saut) * Math.PI) * 26 + (saut > 0.05 ? 0 : 5 * Math.abs(Math.sin(ph * 1.05))); r.ombre(ctx, x, y + 26, 24); ctx.globalAlpha = k; piece(ctx, n, x, y - 6 - h, z, saut > 0.05 ? -0.12 * s : 0, s); };
   EFFETS.chien = function (ctx, g, v, k, t) {
-    for (const c of v.chiens || []) { if (c.but && k > 0.4) { const u = 0.5 + 0.5 * Math.sin(t * 9); ctx.globalAlpha = 0.75 * k; for (const [w, q] of [[6, '#0c1128'], [2.8, '#ffe0a0']]) { ctx.strokeStyle = q; ctx.lineWidth = w; ctx.beginPath(); ctx.arc(c.but[0], c.but[1], 20 + 5 * u, 0, TAU); ctx.stroke(); } } chien(this, ctx, c.x, c.y, c.s, c.ph, c.saut || 0, k); }
+    const fonce = v.elan > 0 && !v.fete, rang = v.prises ? CM.Pouvoirs.chien.rang(g, v) : 1, frais = v.fort != null ? Math.max(0, 1 - (g.time - v.fort) * 2.5) : 0;
+    for (const c of v.chiens || []) {
+      if (c.but && k > 0.4) { const u = 0.5 + 0.5 * Math.sin(t * 9); ctx.globalAlpha = 0.75 * k; for (const [w, q] of [[6, '#0c1128'], [2.8, '#ffe0a0']]) { ctx.strokeStyle = q; ctx.lineWidth = w; ctx.beginPath(); ctx.arc(c.but[0], c.but[1], 20 + 5 * u, 0, TAU); ctx.stroke(); } }
+      // lancé à fond : deux images de lui derrière, et des traits de vitesse
+      const h = c.traces || (c.traces = []); h.push(c.x, c.y); if (h.length > 24) h.splice(0, 2);
+      if (fonce && h.length > 16 && c.saut < 0.05) { const vx = c.x - h[h.length - 10], vy = c.y - h[h.length - 9], d = Math.hypot(vx, vy); if (d > 14) { for (const [m, a] of [[0.55, 0.34], [1.1, 0.16]]) { ctx.globalAlpha = a * k; piece(ctx, 'chien' + (Math.floor(c.ph + 1) % 3), c.x - vx * m, c.y - vy * m - 6, 80, 0, c.s); } ctx.globalAlpha = 0.7 * k; ctx.strokeStyle = '#fff2c8'; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.beginPath(); for (const o of [-16, 0, 16]) { const nx = -vy / d, ny = vx / d; ctx.moveTo(c.x - (vx / d) * 40 + nx * o, c.y - 6 - (vy / d) * 40 + ny * o); ctx.lineTo(c.x - (vx / d) * (74 + o) + nx * o, c.y - 6 - (vy / d) * (74 + o) + ny * o); } ctx.stroke(); } }
+      chien(this, ctx, c.x, c.y, c.s, c.ph, c.saut || 0, k);
+      if (rang > 1 && !v.fete) { const z = 1.35 + 0.6 * frais, im = this.motPouvoir('×' + rang, rang >= 5 ? '#ffd34a' : '#ffe0a0'), dx = c.x > 500 ? -50 : 50; ctx.globalAlpha = k; ctx.drawImage(im, c.x + dx - 95 * z, c.y - 44 - 13 * z, 190 * z, 26 * z); }
+    }
+    // les os qu'il déterre : ils sautent, tournent et s'envolent
+    for (const o of v.os || []) { const u = Math.min(1, o.t / 1.1), y = o.y - 30 - 78 * Math.sin(Math.min(1, u * 1.25) * Math.PI * 0.5); lueur(this, ctx, o.or ? '#ffc93a' : '#ffe0a0', o.x, y, 46, 0.6 * (1 - u) * k); ctx.globalAlpha = k * Math.min(1, (1 - u) * 3); piece(ctx, 'os', o.x, y, 62 + (o.or ? 14 : 0), 6.3 * (1 - (1 - u) * (1 - u))); }
   };
   // il rapporte la bille : elle est dans sa gueule
   R.drawRapporte = function (ctx, g) { for (const b of g.w.balls) if (b.alive && b.captured && b.captured.kind === 'rapporte') { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 1030); ctx.clip(); chien(this, ctx, b.rx - 34, b.ry + 6, 1, this.time * 11, 0, 1, 96); const s = this.ballSprSize; ctx.globalAlpha = 1; ctx.drawImage(this.sprBille(b), b.rx + 6 - s / 2, b.ry + 2 - s / 2, s, s); ctx.restore(); this.overlay = true; } };
@@ -18548,7 +15478,7 @@ CM.BOSS_SFX = {
     const isBoss = s.id === 'boss';
     if (CM.Art) { CM.Art.load(run.tableId); if (isBoss) CM.Art.loadBoss(s.boss); }
     const au = this.app.audio;
-    if (au && au.preloadMusic) { const w = this.app.themeMus(run.tableId); au.preloadMusic(isBoss ? ['boss_' + s.boss] : [w, w + '_mb']); // la couche multibille est prête d'avance
+    if (au && au.preloadMusic) { const w = this.app.themeMus(run.tableId); au.preloadMusic(isBoss ? ['boss_' + s.boss] : [w]);
       if (isBoss && au.bossBank) au.bossBank.load(s.boss); }
     const ct = D.CONTRACT[s.contract];
     let head;
@@ -20067,7 +16997,7 @@ CM.BOSS_SFX = {
   const CM = globalThis.CM;
   const U = CM.U, D = CM.Data, T = CM.Table, UI = CM.UI, Input = CM.Input, bus = CM.bus;
   const LS = { meta: 'comete.meta.v1', settings: 'comete.settings.v1', run: 'comete.run.v1', build: 'comete.build.v1', upd: 'comete.update.v1' };
-  CM.BUILD = 'c2b23ef106'; // empreinte de cette version, posée à l'assemblage
+  CM.BUILD = '5b96b1a847'; // empreinte de cette version, posée à l'assemblage
   const store = {
     get(k, def) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* stockage indisponible */ } },
@@ -20198,8 +17128,8 @@ CM.BOSS_SFX = {
       });
     },
     // piste enregistrée pour chaque situation (v2) ; musique générative en attendant qu'elle soit prête
-    // les machines des années 80 et 90 ont chacune leur musique ; les autres jouent celle de leur monde
-    themeMus(id, world) { if (CM.MUSIC && CM.MUSIC['t_' + id]) return 't_' + id; const D = CM.Data; if (D.ORIGINE && D.ORIGINE[id]) return this.themeMus(D.ORIGINE[id], world); return 'w' + (world != null ? world : this.run ? Math.min(2, this.run.act) : 0); },
+    // chaque plateau a son thème (tools/audio/plateaux.py)
+    themeMus(id, world) { if (CM.MUSIC && CM.MUSIC['t_' + id]) return 't_' + id; const D = CM.Data; if (D.ORIGINE && D.ORIGINE[id]) return this.themeMus(D.ORIGINE[id], world); return 't_comete'; },
     // sous une machine, on entend sa musique à travers le plancher : elle s'éclaircit en approchant de l'objectif, et s'ouvre en grand pendant le multibille
     sourdine() {
       const v = this.audio && this.audio.mv2, g = this.game; if (!v || !v.setBase) return; let f = 20000;
@@ -20223,6 +17153,7 @@ CM.BOSS_SFX = {
       if (!A.music) return;
       this.musicMode = mode;
       const v2 = A.mv2;
+      if (v2 && !v2.ambiance) v2.ambiance = () => { const g = this.game; return g && this.mode === 'play' ? { attente: g.state === 'serve', multi: !!g.jackpotMode, k: g.target ? g.score / g.target : 0 } : null; }; // l'enchaînement suit la partie
       if (mode === 'pause') {
         if (v2 && v2.cur) { v2.setPaused(true); return; }
         A.music.setMode(mode); return;
@@ -20237,7 +17168,9 @@ CM.BOSS_SFX = {
         return;
       }
       A.music.setMode(mode);
-      if (v2 && v2.has(id)) v2.load(id).then(() => { if (this.musicMode === mode && A.ctx && A.ctx.state === 'running') this.setMusic(mode); }).catch(() => {});
+      if (v2 && v2.has(id)) v2.load(id).then(() => { if (this.musicMode === mode && A.ctx && A.ctx.state === 'running') this.setMusic(mode); }).catch(() => { // hors ligne, thème jamais écouté : celui de Comète, toujours à bord ; sinon la musique générative
+        const s = 't_comete'; if (id === s || !v2.has(s)) { v2.secours = true; return; } v2.load(s).then(() => { if (this.musicMode === mode && A.ctx && A.ctx.state === 'running') { v2.setTrack(s); v2.setStem(mode === 'multiball'); A.music.setMode('off'); } }).catch(() => { v2.secours = true; });
+      });
     },
     bossFree() { return !!(this.game && this.game.freeTable); }, // boss vaincu : la musique du monde revient
     playMusicMode() { return this.run && this.run.sector && this.run.sector.id === 'boss' && !this.bossFree() ? 'boss' : 'play'; },
@@ -21272,6 +18205,50 @@ CM.BOSS_SFX = {
   };
   // aperçu privé : revoir ce que voit une personne qui ouvre le jeu pour la première fois
   if (D.ESSAI) { const n0 = UI.s_newrun; UI.s_newrun = function () { return n0.call(this).replace('<div class="h-label">Réglages d’essai</div>', '<div class="h-label">Réglages d’essai</div><div class="glass set"><div><label>Première partie</label><div class="ds" style="opacity:.65;font-size:13px">Ce que voit une personne qui joue pour la première fois. Remplace la course en cours.</div></div><button class="btn small" data-act="premiere">Voir</button></div>'); }; }
+})();
+
+// ===== 14_retour.js =====
+/* COMÈTE — retour dans la partie. Quand Safari coupe la page en pleine partie (écran blanc, puis tout repart), le jeu revenait à l'accueil.
+   Pendant une manche, la partie est notée toutes les deux secondes ; au démarrage, si la note est fraîche, on revient droit dans la manche, en pause,
+   score compris. App fermée en arrière-plan par l'iPad : même retour pendant une demi-heure, au début de la bille en cours. */
+(() => {
+  const CM = globalThis.CM, App = CM.App, UI = CM.UI, CLE = 'comete.enjeu.v1';
+  const lire = () => { try { return JSON.parse(localStorage.getItem(CLE)); } catch (e) { return null; } };
+  const ecrire = (v) => { try { localStorage.setItem(CLE, JSON.stringify(v)); } catch (e) { /* stockage indisponible */ } };
+  const FRAIS = 45000, FOND = 1800000; // coupée sous les yeux du joueur ; fermée en arrière-plan
+  let pose = false, essais = 0, depuis = 0;
+  const G = CM.Game.prototype;
+
+  App.noteEnJeu = function (fond) {
+    const g = this.game, run = this.run, m = this.mode; if (m === 'roundEnd' || m === 'descente') return; // une seconde ou deux : la note précédente vaut encore
+    if (!g || !run || g.demo || (m !== 'play' && m !== 'paused') || g.state === 'over') { if (pose) { pose = false; try { localStorage.removeItem(CLE); } catch (e) { /* ignoré */ } } return; }
+    if (depuis && performance.now() - depuis > 30000) { essais = 0; depuis = 0; } // une demi-minute sans coupure : tout va bien
+    const J = run.toJSON(); let mid = run.mid;
+    if (!fond) mid = { round: run.round, table: run.tableId, target: g.target, ...g.snapshot() };
+    pose = true; ecrire({ t: Date.now(), fond: !!fond, n: essais, b: CM.BUILD, run: { ...J, mid } });
+  };
+  App.retourEnJeu = function () {
+    const v = lire(); try { localStorage.removeItem(CLE); } catch (e) { /* ignoré */ }
+    if (!v || !v.run || !(Date.now() - v.t < (v.fond ? FOND : FRAIS)) || v.n >= 3) return false; // trois coupures de suite au même endroit : l'accueil, pour ne pas tourner en rond
+    try {
+      const run = new CM.Run(CM.Run.migrate(v.run)); if (run.sansCarteSecrete) run.sansCarteSecrete(); if (!run.sector) return false;
+      this.run = run; run.phase = 'intro'; run.retry = (run.retry || 0) + 1; if (this.midRound()) run.mid.reprise = 1; else run.mid = null;
+      this.mode = 'menu'; this.beginRound(); if (this.mode !== 'play') return false;
+      essais = (v.n || 0) + 1; depuis = performance.now(); UI.clearBanner(); this.pause(); this.noteEnJeu();
+      if (!v.fond) setTimeout(() => UI.toast('La page s’est coupée. Ta partie est là, score compris.', 'gold', 5200), 400);
+      return true;
+    } catch (e) { console.warn('retour en jeu : ' + e.message); this.run = null; this.game = null; this.toTitle(); return false; }
+  };
+  const init0 = App.init;
+  App.init = function () {
+    const r = init0.call(this); if (this.mode === 'title') this.retourEnJeu();
+    setInterval(() => { if (!document.hidden) this.noteEnJeu(); }, 2000);
+    return r;
+  };
+  const vis0 = App.onVisibility;
+  App.onVisibility = function () { const r = vis0.call(this); if (document.hidden) this.noteEnJeu(true); return r; };
+  // une manche commencée, finie ou quittée : la note suit tout de suite
+  for (const k of ['beginRound', 'toTitle']) { const f = App[k]; App[k] = function (...a) { const r = f.apply(this, a); this.noteEnJeu(); return r; }; }
 })();
 
 </script>
