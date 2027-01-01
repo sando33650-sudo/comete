@@ -306,6 +306,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 .jo-c .jt{width:100%;aspect-ratio:1;box-shadow:0 0 0 2px rgba(255,255,255,.22)}
 .jo-c.sel{transform:scale(1.12)}.jo-c.sel .jt{box-shadow:0 0 0 4px var(--jc),0 6px 18px rgba(0,0,0,.45)}
 .jo-c:active{transform:scale(.95)}
+.jo-libre{display:flex;flex-direction:column;gap:14px;width:100%}.jo-libre .jo-liste{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;max-width:420px}.jo-libre .jo-c .jt{display:block;width:100%;height:auto;vertical-align:0}.jo-libre .jo-neuf{padding:9px 14px 9px 10px;min-height:92px}.jo-libre .jo-neuf .jt{width:58px;height:58px;flex:none}.jo-libre .jo-neuf b{font-size:18px}
 .jo-c .jo-cad{position:absolute;left:auto;top:auto;right:-3px;bottom:-3px;width:40%;height:40%;margin:0;padding:4px;box-sizing:border-box;border-radius:50%;background:#1c1733;color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
 .jo-essai{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:20px;border:1px dashed rgba(255,255,255,.3);width:100%;max-width:560px;margin:0 auto;box-sizing:border-box}
 .jo-essai .set{padding:10px 14px}
@@ -6775,11 +6776,11 @@ CM.BOSS_SFX = {
   };
   // anciennes reliques v1.0 → équivalents v1.1 (reprise des sauvegardes)
   D.RELIC_MIGRATE = { ressort: 'etincelle', lentille: 'lentilleg', chaine: 'maillon', echo: 'viseur', coeur: 'astrolabe' };
-  D.VERSION = '5.5.0';
+  D.VERSION = '5.6.0';
   // le jeu s'appelle une bêta tant que tout n'a pas été essayé, une course complète comprise (décision de Loïc du 30/12/2026) ; ensuite, passer à false
   D.BETA = true;
   D.ETIQUETTE = (D.BETA ? 'bêta ' : 'v') + D.VERSION.replace(/\.0$/, '');
-  D.QUOI = 'une musique par plateau, qui change au fil de la partie, les pouvoirs de l’Astronaute et du Chien refaits, et plus d’écran blanc en pleine manche';
+  D.QUOI = 'en partie libre, tu choisis ton plateau et ton héros';
 })();
 
 // ===== 05f_reliques.js =====
@@ -7130,7 +7131,7 @@ CM.BOSS_SFX = {
 /* COMÈTE v5.4 — les héros (demandes de Loïc des 29 et 30/12/2026) : on choisit qui joue la course.
    Aucun bouton : chacun a son truc à faire sur le plateau, et son pouvoir part tout seul. Chacun a sa famille de reliques, qui le
    renforce, et son plateau, où un événement rien qu'à lui se joue pour un trophée.
-   Trois héros sont là dès le départ, les autres se gagnent au fil du jeu ; depuis la 5.4, chaque machine du haut a le sien (onze). En partie libre, personne n'a de pouvoir : les scores restent comparables. */
+   Trois héros sont là dès le départ, les autres se gagnent au fil du jeu ; depuis la 5.4, chaque machine du haut a le sien (onze). En partie libre, on choisit le sien parmi les héros ouverts, ou une simple bille (5.6, demande de Loïc du 01/01/2027). */
 (() => {
   const D = globalThis.CM.Data;
   // quoi : ce qui remplit sa jauge (06d) ; N : combien il en faut (réglé plateau par plateau : D.SEUILS) ; ic : icône du pouvoir ; icq : icône de ce qu'il faut toucher
@@ -10478,7 +10479,7 @@ CM.BOSS_SFX = {
 /* COMÈTE v5.3 — les pouvoirs des héros (données : 05e_joueurs.js). Rien à toucher : chacun a son truc à faire sur le plateau.
    Chaque réussite remplit sa jauge ; pleine, le pouvoir part tout seul, au premier bon moment. Pendant le pouvoir, continuer à réussir
    le prolonge. Trois reliques de sa famille le rendent « super ». Sur son plateau, la jauge pleine lance son événement (06e_domicile.js).
-   Sans héros (partie libre, vitrine, courses commencées avant la 5.3), rien ici n'agit. */
+   Sans héros (partie libre sans héros, vitrine, courses commencées avant la 5.3), rien ici n'agit. */
 (() => {
   const CM = globalThis.CM, D = CM.Data, U = CM.U, P = CM.Phys, T = CM.Table, G = CM.Game.prototype, SUB = P.SUBSTEP;
   const libre = (b) => b.alive && !b.captured && !b.captive && !b.inShooter, libres = (g) => g.w.balls.filter(libre);
@@ -11280,7 +11281,7 @@ CM.BOSS_SFX = {
 /* COMÈTE — top scores, comme sur un vrai flipper (v5.2, demande de Loïc du 29/12/2026) : chaque plateau garde ses cinq
    meilleurs scores. On les voit en arrivant ; si on fait mieux que l'un d'eux, on signe de trois initiales, à chaque fois.
    Une même personne peut occuper plusieurs lignes. Deux tableaux par plateau : « l » partie libre (3 billes, aucune
-   amélioration : tout le monde à égalité), « c » en course. Les scores restent sur l'appareil ; quand un serveur est indiqué,
+   amélioration ; le héros se choisit depuis la 5.6), « c » en course. Les scores restent sur l'appareil ; quand un serveur est indiqué,
    ceux des copains s'y ajoutent, et rien ne se perd hors ligne. */
 (() => {
   const CM = globalThis.CM, D = CM.Data, U = CM.U, T = CM.Table, G = CM.Game.prototype;
@@ -11300,10 +11301,11 @@ CM.BOSS_SFX = {
   D.usine = (mode, id, noms = D.RIVAUX.map((q) => q[0])) => D.RIVAUX.map((q, i) => ({ j: noms[i], s: D.roundScore(D.baseUsine(mode, id) * q[mode === 'l' ? 1 : 2]), h: mode === 'c' ? D.RIVAUX_HEROS[i] : null, usine: true }));
 
   // la course minimale dont le jeu a besoin pour une partie libre : ni boutique, ni relique, ni objectif
-  CM.Run.libre = function (table) {
+  CM.Run.libre = function (table, joueur) {
     const r = CM.Run.create('comete', 0), td = T.TABLES[table];
     r.libre = true; r.round = (td.world || 0) * 3; r.relics = []; r.charms = []; r.charmSlots = 0; r.credits = 0; r.levels = {};
     r.sector = { id: 'libre', name: 'Partie libre', table, contract: null, module: null }; r.phase = 'play';
+    if (joueur && D.JOUEUR && D.JOUEUR[joueur]) { r.joueur = joueur; r.etat = joueur === 'faucheuse' ? { vies: 1 } : { offre: 1 }; } // son pouvoir, et son événement s'il est chez lui
     return r;
   };
   const cfg0 = CM.Run.prototype.makeGameConfig;
@@ -11311,7 +11313,8 @@ CM.BOSS_SFX = {
     if (!this.libre) return cfg0.call(this);
     const td = T.TABLES[this.tableId];
     return { libre: true, mods: D.baseMods(), levels: {}, balls: D.LIBRE.billes, target: Math.round(D.TARGETS[0] * (td.targetMul || 1)), rng: this.rngFor('libre' + (this.retry || 0)),
-      contract: null, relicCount: 0, theme: this.theme, boss: null, relics: [], relicState: {}, module: null, act: this.act, round: this.round, credits: 0, table: this.tableId, secret: false };
+      contract: null, relicCount: 0, theme: this.theme, boss: null, relics: [], relicState: {}, module: null, act: this.act, round: this.round, credits: 0, table: this.tableId, secret: false,
+      ...(this.joueur ? { joueur: this.joueur, etat: this.etat || {}, nFam: 0, trophee: !!this.trophee, chez: this.herosChez() && !this.trophee } : {}) };
   };
 
   const but0 = G.nextGoal, verif0 = G.checkTarget, ecl0 = G.addCoins, msg0 = G.msg, eme = (D.eme = (n) => (n === 1 ? '1er' : n + 'e'));
@@ -11333,7 +11336,7 @@ CM.BOSS_SFX = {
 
   // ------------------------------------------------------------------ tableaux
   // L : scores signés sur cet appareil ; R : derniers scores reçus du classement partagé ; P : meilleur score de chaque joueur, quand R est coupé.
-  // Une ligne : [initiales, score, date, héros]. Le héros n'est là qu'en course, depuis la 5.4 ; sans lui, l'écran montre une bille.
+  // Une ligne : [initiales, score, date, héros]. Le héros est là en course depuis la 5.4, en partie libre depuis la 5.6 ; sans lui, l'écran montre une bille.
   const vide = () => ({ v: 2, moi: null, joueurs: [], L: { l: {}, c: {} }, R: { l: {}, c: {} }, P: { l: {}, c: {} }, envoye: {}, notes: [], at: 0 }), RENDUS = 10; // lignes par plateau dans une réponse du serveur
   const unHeros = (h) => (typeof h === 'string' && D.JOUEUR && Object.prototype.hasOwnProperty.call(D.JOUEUR, h) ? h : null), ligne = (q) => { const h = unHeros(q[3]), r = [q[0], q[1], q[2] || 0]; if (h) r.push(h); return r; };
   const tri = (a, b) => b[1] - a[1] || (a[2] || 0) - (b[2] || 0), cle = (m, t, j, s) => m + ':' + t + ':' + j + ':' + s, maintenant = () => Math.round(Date.now() / 1000);
@@ -11399,7 +11402,7 @@ CM.BOSS_SFX = {
     // signer : le score entre au tableau, avec le héros qui l'a fait (p.h, posé par App.signer)
     signe(p, j = this.data.moi) {
       if (!p.dedans || !INI.test(j || '')) return false; const t = this.data.L[p.mode], q = t[p.table] || (t[p.table] = []);
-      if (!q.some((x) => x[0] === j && x[1] === p.s)) q.push(ligne([j, p.s, maintenant(), p.mode === 'c' ? p.h : null])); t[p.table] = q.sort(tri).slice(0, N); p.signe = j; this.garde(); return true;
+      if (!q.some((x) => x[0] === j && x[1] === p.s)) q.push(ligne([j, p.s, maintenant(), p.h])); t[p.table] = q.sort(tri).slice(0, N); p.signe = j; this.garde(); return true;
     },
     pris(j) { for (const m of ['l', 'c']) for (const t in this.data.R[m]) if (this.data.R[m][t].some((q) => q[0] === j)) return !this.data.joueurs.includes(j); return false; }, // initiales déjà utilisées par quelqu'un d'autre
 
@@ -15602,7 +15605,7 @@ CM.BOSS_SFX = {
   const help0 = UI.s_help;
   UI.s_help = function () {
     const extra = `
-      <div class="card glass"><h4>${ic('crown', 'pi')} Top scores</h4><p>Chaque plateau affiche ses <b>${D.TOP} meilleurs scores</b>, et la liste ses <b>trois premiers joueurs</b>. Fais mieux que l’un des ${D.TOP} et tu signes de <b>trois lettres</b>, à chaque fois. Un tableau pour les courses, un autre pour la <b>partie libre</b> : 3 billes, sans boutique ni relique, tout le monde à égalité${CM.Tops.enLigne ? '. Les tableaux sont <b>partagés avec tous ceux qui ont le jeu</b> ; sans connexion, tes scores attendent et partent plus tard' : ''}.</p></div>
+      <div class="card glass"><h4>${ic('crown', 'pi')} Top scores</h4><p>Chaque plateau affiche ses <b>${D.TOP} meilleurs scores</b>, et la liste ses <b>trois premiers joueurs</b>. Fais mieux que l’un des ${D.TOP} et tu signes de <b>trois lettres</b>, à chaque fois. Un tableau pour les courses, un autre pour la <b>partie libre</b> : 3 billes, sans boutique ni relique, avec le héros de ton choix${CM.Tops.enLigne ? '. Les tableaux sont <b>partagés avec tous ceux qui ont le jeu</b> ; sans connexion, tes scores attendent et partent plus tard' : ''}.</p></div>
       <div class="card glass"><h4>${ic('table', 'pi')} Onze machines</h4><p>Chaque route mène à une machine différente, et une course montre d’abord celles que tu n’as pas encore vues. Monde 1 : <b>Comète</b>, <b>Carrousel</b>, <b>Turbo</b>, <b>Manoir</b>. Monde 2 : <b>Tourbillon</b>, <b>Vaisseau-mère</b>, <b>Donjon</b>, <b>Far West</b>. Monde 3 : <b>Singularité</b>, <b>Champ de force</b>, <b>Station Zéro</b>. Tous les flippers d’un côté bougent ensemble. Les règles de chaque machine sont rappelées avant la manche.</p></div>
       <div class="card glass"><h4>${ic('key', 'pi')} Passages secrets</h4><p>Chaque machine en cache un, et rien ne l’annonce. Quand la bille <b>sonne creux</b>, suis les <b>flèches violettes</b> sans la perdre. Le passage s’ouvre un court instant : tire dedans, et la bille tombe <b>sous la machine</b>. La manche continue là-dessous, avec un <b>trésor</b> à gagner.</p></div>
       <div class="card glass"><h4>${ic('star', 'pi')} Familles de reliques</h4><p>Chaque relique appartient à une <b>famille</b> (couleur). Réunis-en <b>2</b> puis <b>4</b> de la même famille pour débloquer des <b>effets de famille</b>. Les reliques s’<b>illuminent</b> en jeu quand elles se déclenchent.</p></div>
@@ -16382,7 +16385,7 @@ CM.BOSS_SFX = {
   const style = (id) => (D.SKINS[id] ? D.SKINS[id].afficheur : 'points');
   const nom = (id) => esc(T[id].name);
 
-  // ------------------------------------------------------------------ qui a fait ce score : la tête du héros en course, une bille en partie libre (et pour un score d'avant la 5.4)
+  // ------------------------------------------------------------------ qui a fait ce score : la tête du héros, ou une bille s'il n'y en avait pas (partie libre sans héros, score d'avant la 5.4)
   const heros = (h) => (h && D.JOUEUR[h]) || null;
   UI.teteScore = (h, cls = '') => { const j = heros(h); return j ? UI.teteJoueur(j, 'ts ' + cls) : `<i class="jt ts bille ${cls}"></i>`; };
   // la même, en pastille ronde, pour les tableaux en points ; dessinée une fois par taille
@@ -16448,7 +16451,7 @@ CM.BOSS_SFX = {
     };
     return `<div class="scr tops">
       <h1>${m === 'l' ? 'Partie libre' : 'Top scores'}</h1>
-      <div class="sub">${m === 'l' ? 'Choisis un plateau. Trois billes, sans boutique ni relique : tout le monde joue à égalité.' : `Les trois premiers joueurs de chaque plateau, en course. Touche un plateau pour voir ses ${N} meilleurs scores.`}</div>
+      <div class="sub">${m === 'l' ? 'Choisis un plateau, puis ton héros. Trois billes, sans boutique ni relique.' : `Les trois premiers joueurs de chaque plateau, en course. Touche un plateau pour voir ses ${N} meilleurs scores.`}</div>
       ${seg(m)}
       ${etat()}
       ${news.map(nouvelle).join('')}
@@ -16468,6 +16471,7 @@ CM.BOSS_SFX = {
       ${panneau(m, id)}
       <div class="recline">${r === 0 ? `${ic('crown', 'pi')} Tu es en tête. À garder !` : `<span>${r > 0 ? 'Prochain à battre' : 'Pour entrer dans les ' + N + ', bats'} ${UI.teteScore(dessus.h)} <b>${dessus.j}</b>, ${U.fmt(dessus.s)}</span>`}</div>
       ${etat()}
+      ${m === 'l' ? this.choixLibre(id) : ''}
       <div class="row">${m === 'l' ? `<button class="btn primary" data-act="libre" data-arg="${id}" style="min-width:220px">Jouer</button>` : ''}${mien ? `<button class="btn" data-act="defi" data-arg="${m}:${id}">Défier un copain</button>` : ''}</div>
       <div class="row"><button class="btn small" data-act="topListe">Tous les plateaux</button></div>
     </div></div>`;
@@ -16509,7 +16513,7 @@ CM.BOSS_SFX = {
       <div class="recline ${n.dedans ? 'new' : ''}">${n.dedans ? `<span>${ic('crown', 'pi')}${place(n.rang)} sur ${nom(id)}${n.signe ? '' : ', non signée'}</span>` : `<span>Il te manquait <b>${U.fmt(n.manque)}</b> points pour entrer dans les ${N}.</span>`}${n.dedans && !n.top && n.dessus ? `<small>Encore ${U.fmt(n.dessus.s - n.s + 1)} pour passer devant ${n.dessus.j}</small>` : ''}</div>
       <div class="stats four">${tile('Meilleure bille', U.fmt(Math.max(0, ...st.ballScores)))}${tile('Multi max', '×' + U.fmtMult(st.maxMult))}${tile('Jackpots', st.jackpots)}${tile('Multibilles', st.multiballs)}</div>
       <div class="row"><button class="btn primary" data-act="libre" data-arg="${id}" style="min-width:190px">Rejouer</button>${n.signe ? `<button class="btn" data-act="defi" data-arg="l:${id}:${n.s}">Défier un copain</button>` : ''}</div>
-      <div class="row"><button class="btn small" data-act="topListe">Autre plateau</button></div>
+      <div class="row"><button class="btn small" data-act="topTable" data-arg="${id}">Changer de héros</button><button class="btn small" data-act="topListe">Autre plateau</button></div>
     </div></div>`;
   };
 
@@ -16997,7 +17001,7 @@ CM.BOSS_SFX = {
   const CM = globalThis.CM;
   const U = CM.U, D = CM.Data, T = CM.Table, UI = CM.UI, Input = CM.Input, bus = CM.bus;
   const LS = { meta: 'comete.meta.v1', settings: 'comete.settings.v1', run: 'comete.run.v1', build: 'comete.build.v1', upd: 'comete.update.v1' };
-  CM.BUILD = '5b96b1a847'; // empreinte de cette version, posée à l'assemblage
+  CM.BUILD = 'f582ba2971'; // empreinte de cette version, posée à l'assemblage
   const store = {
     get(k, def) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* stockage indisponible */ } },
@@ -17312,16 +17316,16 @@ CM.BOSS_SFX = {
     voirTable(id) { this.mode = 'menu'; this.run = null; this.setTheme(D.themeOf(id)); this.menuBackdrop(id); UI.show('toptable', id); CM.Tops.maintenant(); },
     startLibre(id) {
       CM.Tops.maintenant();
-      this.run = CM.Run.libre(id); this.mode = 'menu'; this.meta.libres = (this.meta.libres || 0) + 1; this.saveMeta();
+      this.run = CM.Run.libre(id, this.herosLibre()); this.mode = 'menu'; this.meta.libres = (this.meta.libres || 0) + 1; this.saveMeta();
       this.setTheme(this.run.theme); this.playRound();
     },
     finLibre(run, res) {
-      const id = run.tableId; this.endWakeLock(); this.mode = 'menu'; this.run = null; this.menuBackdrop(id); this.setMusic('menu');
-      this.signer('l', [{ id, s: res.score }], ([n]) => UI.show('librefin', { res, n, id }));
+      const id = run.tableId, heros = run.joueur || null; this.endWakeLock(); this.mode = 'menu'; this.run = null; this.menuBackdrop(id); this.setMusic('menu');
+      this.signer('l', [{ id, s: res.score }], ([n]) => UI.show('librefin', { res, n, id, heros }), heros);
     },
     // comme sur un vrai flipper : chaque score qui entre dans les cinq meilleurs d'un plateau se signe, à chaque fois
-    signer(mode, faits, suite) {
-      const h = (mode === 'c' && this.run && this.run.joueur) || null, L = faits.map((q) => Object.assign(CM.Tops.place(mode, q.id, q.s), { h })), E = L.filter((q) => q.dedans);
+    signer(mode, faits, suite, heros) {
+      const h = (mode === 'c' ? this.run && this.run.joueur : heros) || null, L = faits.map((q) => Object.assign(CM.Tops.place(mode, q.id, q.s), { h })), E = L.filter((q) => q.dedans);
       if (E.length) UI.show('initiales', { E, suite: () => suite(L) }); else suite(L);
     },
     record(run) { const s = run.stats.totalScore, M = this.meta; if (s > (M.best || 0)) { M.best = s; M.bestHeros = run.joueur || null; } }, // le record de course garde la tête de son héros
@@ -17921,10 +17925,27 @@ CM.BOSS_SFX = {
   UI.handle = function (act, arg, el) {
     switch (act) {
       case 'joueur': this.sfx('uiTap'); this.choisirJoueur(arg); return;
+      case 'libreHeros': this.choisirLibre(arg); return;
       case 'essai': this.app.setSetting(arg, !this.app.settings[arg]); this.sfx('uiTap'); { const y = this.scr.scrollTop; this.show('newrun'); this.scr.scrollTop = y; } return;
       case 'start': if (!this.app.joueurOuvert(this.sel.joueur)) { this.sfx('uiError'); return; } this.app.tropheeNeuf = null; this.sfx('uiBuy'); this.app.startRun('comete', this.sel.asc, this.sel.joueur); return;
       default: return h0.call(this, act, arg, el);
     }
+  };
+
+  // ------------------------------------------------------------------ partie libre : le plateau, puis le héros (demande de Loïc du 01/01/2027)
+  // le dernier choisi reste ; au tout début, celui de la course. « aucun » : une simple bille, sans pouvoir
+  App.herosLibre = function () { const v = this.settings.libreHeros || this.settings.joueur || J0; return v === 'aucun' ? null : this.joueurOuvert(v) ? v : J0; };
+  const ditLibre = (ui, table) => {
+    const j = D.JOUEUR[ui.app.herosLibre()]; if (!j) return '<div class="jo-neuf calme" style="--jc:#cfd6e4;--j1:#4a5268;--j2:#232838"><i class="jt ts bille"></i><div><b>Sans héros</b><span>Trois billes et tes flippers, sans pouvoir.</span></div></div>';
+    const chez = j.chez === table; return `<div class="jo-neuf calme" style="${couleurs(j)}">${tete(j)}<div><small>${esc(j.nom)}${chez ? (j.elle ? ', chez elle' : ', chez lui') : ''}</small><b>${esc(j.pouvoir)}</b><span>${esc(j.quand)}${chez ? ` Jauge pleine : ${esc(j.fete.nom)}.` : ''}</span></div>${chez ? piece('t_' + j.id) : ''}</div>`;
+  };
+  UI.choixLibre = function (table) {
+    const app = this.app, h = app.herosLibre(), T = app.meta.trophees || {};
+    return `<div class="jo-libre" data-table="${table}"><div class="jo-liste">${D.JOUEURS.map((q) => { const o = app.joueurOuvert(q.id); return `<button class="jo-c ${q.id === h ? 'sel' : ''} ${o ? '' : 'ferme'} ${T[q.id] ? 'dore' : ''}" data-act="libreHeros" data-arg="${q.id}" style="${couleurs(q)}" aria-label="${o ? esc(q.nom) : 'Héros à débloquer'}">${tete(q)}${o ? '' : ic('lock', 'jo-cad')}</button>`; }).join('')}<button class="jo-c ${h ? '' : 'sel'}" data-act="libreHeros" data-arg="aucun" style="--jc:#cfd6e4" aria-label="Sans héros"><i class="jt ts bille"></i></button></div><div id="joLibreDit">${ditLibre(this, table)}</div></div>`;
+  };
+  UI.choisirLibre = function (id) {
+    const j = D.JOUEUR[id]; if (j && !this.app.joueurOuvert(id)) { this.sfx('uiError'); this.toast(j.indice, null, 3600); return; } this.sfx('uiTap'); this.app.setSetting('libreHeros', id);
+    const B = this.scr.querySelector('.jo-libre'); if (!B) return; for (const b of B.querySelectorAll('.jo-c')) b.classList.toggle('sel', b.dataset.arg === id); document.getElementById('joLibreDit').innerHTML = ditLibre(this, B.dataset.table);
   };
 
   // ------------------------------------------------------------------ le médaillon : rien à toucher, il montre où en est le héros
@@ -18006,9 +18027,12 @@ CM.BOSS_SFX = {
   };
   // ce qu'il y a à faire se lit avant de lancer la bille ; les trois premières manches seulement, et chez lui
   const manche0 = App.beginRound;
-  App.beginRound = function () {
-    const r = manche0.apply(this, arguments), g = this.game, J = g && g.joueur, m = this.meta; if (!J || !this.settings.hints || this.guide) return r; const n = ((m.pvD = m.pvD || {})[J.id] = (m.pvD[J.id] || 0) + 1); if (n > 3 && !g.chezLui) return r; this.saveMeta();
-    setTimeout(() => { if (this.game === g && this.mode === 'play' && !g.fete && !g.pv) UI.dire({ titre: g.chezLui ? `${J.nom} est chez ${J.elle ? 'elle' : 'lui'}` : J.pouvoir, txt: J.quand, ms: 4200 }); }, 500); return r;
+  App.beginRound = function () { const r = manche0.apply(this, arguments); this.diteHeros(); return r; };
+  const libre0 = App.startLibre;
+  App.startLibre = function () { const r = libre0.apply(this, arguments); this.diteHeros(); return r; };
+  App.diteHeros = function () {
+    const g = this.game, J = g && g.joueur, m = this.meta; if (!J || !this.settings.hints || this.guide) return; const n = ((m.pvD = m.pvD || {})[J.id] = (m.pvD[J.id] || 0) + 1); if (n > 3 && !g.chezLui) return; this.saveMeta();
+    setTimeout(() => { if (this.game === g && this.mode === 'play' && !g.fete && !g.pv) UI.dire({ titre: g.chezLui ? `${J.nom} est chez ${J.elle ? 'elle' : 'lui'}` : J.pouvoir, txt: J.quand, ms: 4200 }); }, 500);
   };
 
   // ------------------------------------------------------------------ les événements : bandeau, trophée
@@ -18027,11 +18051,11 @@ CM.BOSS_SFX = {
 
   // ------------------------------------------------------------------ un héros te rejoint
   UI.arrivee = function (j) { this.app.audio.play('joueurNouveau'); this.dire({ j, titre: j.nom, txt: 'Nouveau héros !', pri: 3, ms: 3600 }); };
-  const carte = (ui) => {
+  const carte = (ui, j = heros()) => {
     const L = ui.app.arrivees || [], neuf = ui.app.tropheeNeuf; ui.app.arrivees = ui.app.tropheeNeuf = null; let h = L.map((id) => { const j = D.JOUEUR[id]; return `<div class="jo-neuf" style="${couleurs(j)}">${tete(j)}<div><small>Nouveau héros</small><b>${esc(j.nom)}</b><span>${esc(j.pouvoir.replace(/([^!])$/, '$1.'))} ${esc(j.quand)}</span></div></div>`; }).join('');
-    const j = heros(); if (j && neuf === j.id) h += `<div class="jo-neuf dore" style="${couleurs(j)}">${piece('t_' + j.id)}<div><small>Trophée</small><b>${esc(j.trophee.nom)}</b><span>${esc(j.trophee.dit)} Jusqu’à la fin de la course.</span></div></div>`; return h;
+    if (j && neuf === j.id) h += `<div class="jo-neuf dore" style="${couleurs(j)}">${piece('t_' + j.id)}<div><small>Trophée</small><b>${esc(j.trophee.nom)}</b><span>${esc(j.trophee.dit)}${heros() ? ' Jusqu’à la fin de la course.' : ''}</span></div></div>`; return h;
   };
-  for (const [s, apres] of [['s_roundend', '</h1>'], ['s_gameover', '</h1>'], ['s_librefin', '</h1>'], ['s_victory', '</h1>']]) { const f0 = UI[s]; if (f0) UI[s] = function (d) { const h = f0.call(this, d), c = carte(this); return c ? h.replace(apres, apres + c) : h; }; }
+  for (const [s, apres] of [['s_roundend', '</h1>'], ['s_gameover', '</h1>'], ['s_librefin', '</h1>'], ['s_victory', '</h1>']]) { const f0 = UI[s]; if (f0) UI[s] = function (d) { const h = f0.call(this, d), c = d && d.heros ? carte(this, D.JOUEUR[d.heros]) : carte(this); return c ? h.replace(apres, apres + c) : h; }; }
 
   // au bout de la course, c'est lui qu'on fête
   const vic0 = UI.s_victory;
@@ -18081,7 +18105,7 @@ CM.BOSS_SFX = {
     return codex0.call(this).replace('<h2>Tables</h2>', `<h2>Héros — ${n} / ${D.JOUEURS.length}${nt ? ` · trophées ${nt} / ${D.JOUEURS.length}` : ''}</h2><div class="codex">${D.JOUEURS.map((j) => { const o = app.joueurOuvert(j.id); return `<div class="card glass ${o ? '' : 'ferme'}"><div class="top">${tete(j, 'pt')}<div style="flex:1"><div class="nm" style="font-size:15px">${o ? esc(j.nom) : '???'}</div><div class="rr" style="color:${j.col}">${o ? esc(j.pouvoir) : 'À débloquer'}</div></div>${o ? piece('t_' + j.id, T[j.id] ? '' : 'ombre') : ''}</div><div class="ds" style="font-size:13px">${esc(o ? j.quand + ' ' + j.dit : j.indice)}</div>${o ? `<div class="ds" style="font-size:13px;opacity:.75">Chez ${j.elle ? 'elle' : 'lui'} : ${esc(nomTable(j.chez))}. Reliques ${esc(fam(j).name)}.</div>` : ''}</div>`; }).join('')}</div><h2>Tables</h2>`);
   };
   const help0 = UI.s_help;
-  UI.s_help = function () { return help0.call(this).replace('<div class="help">', `<div class="help"><div class="card glass"><h4>${ic('crosshair', 'pi')} Ton héros et son pouvoir</h4><p>Tu choisis qui joue au début d’une course. Chacun a <b>quelque chose à toucher</b> sur le plateau, qui brille à sa couleur. Assez de réussites, et son pouvoir part <b>tout seul</b>.</p><p>Les reliques de sa <b>famille</b> le renforcent ; trois le rendent <b>super</b>. Et sur <b>son plateau</b>, un événement rien qu’à lui t’attend, avec un trophée à garder jusqu’au bout de la course.</p><p>D’autres héros se débloquent au fil du jeu : ${D.JOUEURS.length} en tout. En course, la <b>tête du héros</b> qui a fait un score reste à côté de lui dans les top scores. En partie libre, personne n’a de pouvoir : une simple bille.</p></div>`); };
+  UI.s_help = function () { return help0.call(this).replace('<div class="help">', `<div class="help"><div class="card glass"><h4>${ic('crosshair', 'pi')} Ton héros et son pouvoir</h4><p>Tu choisis qui joue au début d’une course. Chacun a <b>quelque chose à toucher</b> sur le plateau, qui brille à sa couleur. Assez de réussites, et son pouvoir part <b>tout seul</b>.</p><p>Les reliques de sa <b>famille</b> le renforcent ; trois le rendent <b>super</b>. Et sur <b>son plateau</b>, un événement rien qu’à lui t’attend, avec un trophée à garder jusqu’au bout de la course.</p><p>D’autres héros se débloquent au fil du jeu : ${D.JOUEURS.length} en tout. En course, la <b>tête du héros</b> qui a fait un score reste à côté de lui dans les top scores. En <b>partie libre</b>, tu choisis ton plateau et ton héros, ou une simple bille.</p></div>`); };
   // en-tête des écrans de course : la tête du héros à côté de la manche
   const tete0 = UI.runHeader;
   if (tete0) UI.runHeader = function () { const h = tete0.apply(this, arguments), j = heros(); return j ? h.replace('<div class="topbar">', `<div class="topbar avecj">${tete(j, 'pt')}`) : h; };

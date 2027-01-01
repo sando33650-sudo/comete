@@ -1,4 +1,4 @@
-# Comète — Flipper roguelike · bêta 5.5
+# Comète — Flipper roguelike · bêta 5.6
 
 > Le jeu est une **bêta** : il ne s'appellera « version » que lorsque tout aura été essayé, une course complète comprise (`D.BETA` dans `src/05b_content.js`).
 
@@ -6,7 +6,7 @@ Flipper roguelike jouable au doigt, en plein écran, sur iPad (portrait ou paysa
 
 Au départ d'une course, on choisit son **héros** (onze en tout) : chacun a un pouvoir qui part tout seul, un plateau rien qu'à lui, et la plupart se débloquent au fil du jeu. La toute première partie commence sans rien à choisir, sur Comète, avec une première bille guidée.
 
-En **partie libre**, on choisit un plateau et on joue trois billes pour le **top score**, à égalité avec les copains : personne n'y a de pouvoir.
+En **partie libre**, on choisit son plateau et son héros (ou aucun), et on joue trois billes pour le **top score**.
 
 ## Installer sur iPad comme une application (PWA)
 
@@ -48,6 +48,11 @@ La course en cours et la progression sont conservées, quelle que soit la versio
 | Pouvoir du héros | Rien à toucher : il part tout seul | — |
 | Pause | Bouton ❚❚ | Échap |
 
+## Nouveautés de la bêta 5.6
+
+- **Partie libre avec un héros** : sur la page d'un plateau, on choisit son héros parmi ceux qu'on a débloqués, ou « Sans héros ». Son pouvoir marche comme en course, et son événement commence s'il est chez lui. Le dernier choisi reste pour la fois d'après. Un héros encore fermé dit comment le débloquer.
+- La tête du héros reste à côté du score, en partie libre aussi. Avec un héros, les scores montent de deux à quatre fois, parfois plus (simulation) : ceux faits avant, sans héros, gardent une bille à côté d'eux.
+
 ## Nouveautés de la bêta 5.5
 
 - **Écran blanc en pleine partie** : corrigé. Le jeu créait et jetait environ deux cents petits nœuds sonores par seconde ; le moteur de Safari a un défaut qui fait tomber la page quand l'un d'eux est jeté au mauvais moment. Les bruitages se jouent maintenant avec un jeu de voix fixe, réutilisé (`Audio.voix` dans `src/01_audio.js`) : plus rien n'est jeté.
@@ -86,7 +91,7 @@ Il y en a maintenant un par machine. Les cinq arrivants se débloquent en jouant
 
 ### La tête du héros à côté du score
 
-- En course, chaque score garde la tête du héros qui l'a fait : accueil, liste des plateaux, tableaux, signature, présentation de la manche, « untel est passé devant toi », record de course. En **partie libre**, une simple bille : personne n'y a de pouvoir. Les scores d'avant la 5.4 montrent une bille aussi, le jeu ne sait pas qui les a faits.
+- En course, chaque score garde la tête du héros qui l'a fait : accueil, liste des plateaux, tableaux, signature, présentation de la manche, « untel est passé devant toi », record de course. En **partie libre**, une simple bille, jusqu'à la 5.6. Les scores d'avant la 5.4 montrent une bille aussi, le jeu ne sait pas qui les a faits.
 - Le serveur des top scores sait garder ce héros (`serveur/scores.js`, colonne ajoutée par `serveur/migration-heros.sql`). Tant qu'il n'est pas mis à jour, les têtes restent sur l'appareil ; ensuite, elles partent toutes seules, une fois. Les jeux plus anciens continuent de marcher avec lui.
 
 ### Ce qu'on prend aux boss
@@ -213,7 +218,7 @@ Chaque héros a son plateau. Là, la jauge pleine lance **son événement** : le
 - Un héros à débloquer n'est qu'une silhouette, avec un indice. Quand il arrive, il s'annonce en pleine partie, puis sur l'écran de fin de manche.
 - La jauge se garde d'une manche à l'autre, et elle est dans la sauvegarde. Bille au lanceur ou dans un trou : le pouvoir attend qu'elle ressorte.
 - Les héros remplacent les trois « noyaux » de départ (Comète, Pulsar, Quasar), qui n'étaient que des bonus. Une course commencée avant la 5.3 se termine comme avant, sans pouvoir.
-- Pas de pouvoir en partie libre : les top scores entre copains restent comparables.
+- En partie libre, pas de pouvoir jusqu'à la 5.5 ; depuis la 5.6, on y choisit son héros.
 - **Aperçu privé** : assemblé avec `ESSAI = True` dans `build.py`, il ajoute trois réglages d'essai sous le choix du héros (*Tout ouvrir*, *Première partie*, *Commencer sur son plateau*, *Jauge rapide*) et garde les scores sur l'appareil. `ESSAI = False` pour la mise en ligne.
 
 ### Top scores : les trois premiers
