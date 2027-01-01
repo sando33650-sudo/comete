@@ -1,4 +1,4 @@
-# Comète — Flipper roguelike · bêta 5.6
+# Comète — Flipper roguelike · bêta 5.7
 
 > Le jeu est une **bêta** : il ne s'appellera « version » que lorsque tout aura été essayé, une course complète comprise (`D.BETA` dans `src/05b_content.js`).
 
@@ -48,6 +48,19 @@ La course en cours et la progression sont conservées, quelle que soit la versio
 | Pouvoir du héros | Rien à toucher : il part tout seul | — |
 | Pause | Bouton ❚❚ | Échap |
 
+## Nouveautés de la bêta 5.7
+
+- **Un build qui se tient paie vraiment.** Les objectifs n'ont pas bougé. Trois familles de reliques ne rapportaient presque rien quand on les réunissait, elles sont au niveau des autres :
+
+| Famille | 2 reliques | 4 reliques |
+|---|---|---|
+| Fournaise | Bumpers et slingshots : points ×3, et +40 de bonus par touche | Toutes les 8 touches de bumper ou de slingshot : multiplicateur +1 |
+| Trajectoire | Rampes, orbites et trou noir : points ×2, et 5,5 s pour enchaîner un combo | Dès le deuxième tir d'un combo, chaque tir donne +1 au multiplicateur |
+| Fortune | Tous les points +40 %, et +2 ✦ par manche gagnée | Tous les points encore +40 %, et de meilleurs intérêts |
+
+- **La Pilote**, pouvoir SUPER : elle démarre à ×4 au lieu de ×2, et monte jusqu'à ×9.
+- **Le Clown** : son numéro dure 10 secondes, compte double, et chaque rebond l'allonge plus. En SUPER : deux billes de plus et points ×4. C'était le seul héros avec qui on gagnait moins souvent que sans héros.
+
 ## Nouveautés de la bêta 5.6
 
 - **Partie libre avec un héros** : sur la page d'un plateau, on choisit son héros parmi ceux qu'on a débloqués, ou « Sans héros ». Son pouvoir marche comme en course, et son événement commence s'il est chez lui. Le dernier choisi reste pour la fois d'après. Un héros encore fermé dit comment le débloquer.
@@ -82,7 +95,7 @@ Il y en a maintenant un par machine. Les cinq arrivants se débloquent en jouant
 | Héros | Famille | Chaque relique | À trois, SUPER | Chez lui | Événement | Trophée |
 |---|---|---|---|---|---|---|
 | Le Chien | Gardien | +1,5 s de course | un deuxième chien court avec lui | Comète | *La chasse aux os* : attrape 28 os avec lui | Gamelle d’or : il part courir au début de chaque manche |
-| La Pilote | Trajectoire | +1,5 s à fond | jusqu’à ×9 | Turbo | *Le tour chronométré* : passe les 7 balises, dans l’ordre | Coupe d’or : pied au plancher au début de chaque bille |
+| La Pilote | Trajectoire | +1,5 s à fond | démarre à ×4, jusqu’à ×9 | Turbo | *Le tour chronométré* : passe les 7 balises, dans l’ordre | Coupe d’or : pied au plancher au début de chaque bille |
 | Le Capitaine | Fortune | +1,5 s de marée | les vagues jettent aussi des ✦ | Tourbillon | *Le trésor englouti* : ouvre les 7 coffres | Ancre d’or : la marée monte au début de chaque manche |
 | Le Martien | Gravité | +1 enlèvement | points ×4 au lieu de ×2 | Vaisseau-mère | *Le vol des vaches* : fais enlever 12 vaches | Soucoupe d’or : la soucoupe arrive au début de chaque manche |
 | La Pharaonne | Constellation | +1,5 s d’or | l’or paie deux fois plus | Singularité | *Les scarabées sacrés* : attrape 10 scarabées | Masque d’or : le toucher d’or au début de chaque manche |
@@ -180,7 +193,7 @@ Au départ d'une course, on choisit son héros. **Rien à toucher pendant la par
 | L'Astronaute | Les grands tirs : rampes, orbites, trous | **Apesanteur** : la bille vole 7 secondes et ne peut pas se perdre. Taper à gauche ou à droite la fait foncer sur la mire de ce côté, et les points doublent. Chaque grand tir ajoute 0,7 seconde | Au départ |
 | Le Bandit | Les cibles | **Plein midi** : quand la bille revient sur un flipper, le temps ralentit et une ligne montre où elle va partir ; un tir qui passe à moins de 7° d'une rampe y est ramené. Dans le mille, points ×3, puis ×4, ×5… Trois tirs, et ceux qui réussissent ne sont pas décomptés (six au plus) | Au départ |
 | La Faucheuse | Les âmes qui flottent : passer dedans | **Sursis** : une vie d'avance. La dernière bille tombe, elle la repose sur un flipper. Dans une même manche, chaque vie demande deux âmes de plus que la précédente | Au départ |
-| Le Clown | Les rebonds sur les bumpers et les slings | **Jonglage** : une bille de plus pendant 8 secondes, aucune ne se perd. Chaque rebond fait durer le numéro | Lancer le multibille du Carrousel |
+| Le Clown | Les rebonds sur les bumpers et les slings | **Jonglage** : une bille de plus pendant 10 secondes, points doublés, aucune ne se perd. Chaque rebond fait durer le numéro | Lancer le multibille du Carrousel |
 | Le Fantôme | Les lettres du plateau | **Possession** : on pilote la bille 6 secondes (gauche, droite, les deux pour monter). Elle passe au travers des bumpers et des cibles, et tout compte triple | Lancer le multibille du Donjon |
 | Le DJ | Des éléments différents : chacun ajoute un son | **Basses à fond** : pendant 8 secondes, chaque battement de la musique envoie une onde qui tape tout autour de la bille | Trouver un plateau caché |
 
@@ -193,7 +206,7 @@ Chaque héros a sa famille. La boutique en propose plus souvent, et montre sur l
 | L'Astronaute | Gravité | +1,5 s de vol | points ×4 quand tu la lances, ×2 sinon |
 | Le Bandit | Fortune | +1 tir | tirs réussis ×5 |
 | La Faucheuse | Gardien | 1 âme de moins à trouver | deux vies d'avance |
-| Le Clown | Fournaise | +1,5 s de jonglage | deux billes de plus |
+| Le Clown | Fournaise | +1,5 s de jonglage | deux billes de plus et points ×4 |
 | Le Fantôme | Constellation | +1,5 s de pilotage | points ×5 |
 | Le DJ | Trajectoire | +1,5 s de basses | ondes bien plus larges |
 

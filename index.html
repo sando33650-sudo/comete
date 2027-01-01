@@ -6533,16 +6533,17 @@ CM.BOSS_SFX = {
   const fmtN = (v) => (Math.round(v * 100) / 100).toString().replace('.', ',');
 
   // ---------- Familles (effets d'ensemble à 2 et 4 reliques) ----------
+  const attise = (g, i, st) => { st.c = (st.c || 0) + 1; if (st.c % 8 === 0) { g.addMult(1); g.providerFx('fam:feu', '+1 ×'); } };
   D.FAMILIES = [
     { id: 'feu', name: 'Fournaise', icon: 'flame', color: '#ff7a45', theme: 'Bumpers, slings, chaos',
       tiers: [
-        { n: 2, desc: 'Bumpers et slingshots : +40 de bonus par touche.', apply: (m) => { m.fluxAdd.bumper += 40; m.fluxAdd.sling += 40; } },
-        { n: 4, desc: 'Toutes les 20 touches de bumper : multiplicateur +1.', on: { bumper(g, i, st) { st.c = (st.c || 0) + 1; if (st.c % 20 === 0) { g.addMult(1); g.providerFx('fam:feu', '+1 ×'); } } }, roundStart(g, st) { st.c = 0; } },
+        { n: 2, desc: 'Bumpers et slingshots : points ×3, et +40 de bonus par touche.', apply: (m) => { for (const k of ['bumper', 'sling']) { m.pts[k] *= 3; m.fluxAdd[k] += 40; } } },
+        { n: 4, desc: 'Toutes les 8 touches de bumper ou de slingshot : multiplicateur +1.', on: { bumper: attise, sling: attise }, roundStart(g, st) { st.c = 0; } },
       ] },
     { id: 'traj', name: 'Trajectoire', icon: 'arc', color: '#36f1ff', theme: 'Rampe, orbites, combos',
       tiers: [
-        { n: 2, desc: 'Combos : 5,5 s pour enchaîner au lieu de 4 s.', apply: (m) => { m.comboWindow += 1.5; } },
-        { n: 4, desc: 'Chaque combo de 3 tirs ou plus : multiplicateur +1.', on: { combo(g, i) { if (i.n >= 3) { g.addMult(1); g.providerFx('fam:traj', '+1 ×'); } } } },
+        { n: 2, desc: 'Rampes, orbites et trou noir : points ×2. Combos : 5,5 s pour enchaîner au lieu de 4 s.', apply: (m) => { for (const k of ['ramp', 'orbit', 'scoop']) m.pts[k] *= 2; m.comboWindow += 1.5; } },
+        { n: 4, desc: 'Dès le deuxième tir d’un combo, chaque tir donne +1 au multiplicateur.', on: { combo(g, i) { if (i.n >= 2) { g.addMult(1); g.providerFx('fam:traj', '+1 ×'); } } } },
       ] },
     { id: 'astre', name: 'Constellation', icon: 'star', color: '#ffd166', theme: 'Couloirs, cibles, multiplicateur',
       tiers: [
@@ -6556,8 +6557,8 @@ CM.BOSS_SFX = {
       ] },
     { id: 'or', name: 'Fortune', icon: 'coin', color: '#7dffb0', theme: 'Éclats ✦ et intérêts',
       tiers: [
-        { n: 2, desc: '+2 ✦ par manche gagnée.', apply: (m) => { m.roundCoins += 2; } },
-        { n: 4, desc: 'Garder tes ✦ rapporte plus : 1 ✦ tous les 4 ✦, jusqu’à 8 par manche.', apply: (m) => { m.interestPer = 4; m.interestCap = Math.max(m.interestCap, 8); } },
+        { n: 2, desc: 'Tous tes points : +40 %, et +2 ✦ par manche gagnée.', apply: (m) => { m.globalPts *= 1.4; m.roundCoins += 2; } },
+        { n: 4, desc: 'Tous tes points : encore +40 %. Garder tes ✦ rapporte plus : 1 ✦ tous les 4 ✦, jusqu’à 8 par manche.', apply: (m) => { m.globalPts *= 1.4; m.interestPer = 4; m.interestCap = Math.max(m.interestCap, 8); } },
       ] },
     { id: 'garde', name: 'Gardien', icon: 'shield', color: '#8fd3ff', theme: 'Sécurité et contrôle',
       tiers: [
@@ -6776,11 +6777,11 @@ CM.BOSS_SFX = {
   };
   // anciennes reliques v1.0 → équivalents v1.1 (reprise des sauvegardes)
   D.RELIC_MIGRATE = { ressort: 'etincelle', lentille: 'lentilleg', chaine: 'maillon', echo: 'viseur', coeur: 'astrolabe' };
-  D.VERSION = '5.6.0';
+  D.VERSION = '5.7.0';
   // le jeu s'appelle une bêta tant que tout n'a pas été essayé, une course complète comprise (décision de Loïc du 30/12/2026) ; ensuite, passer à false
   D.BETA = true;
   D.ETIQUETTE = (D.BETA ? 'bêta ' : 'v') + D.VERSION.replace(/\.0$/, '');
-  D.QUOI = 'en partie libre, tu choisis ton plateau et ton héros';
+  D.QUOI = 'réunir des reliques de la même famille paie vraiment';
 })();
 
 // ===== 05f_reliques.js =====
@@ -7159,10 +7160,10 @@ CM.BOSS_SFX = {
       fam: 'garde', plus: '1 âme de moins à trouver', plusSeuil: -1, sup: 'deux vies d’avance au lieu d’une',
       chez: 'manoir', mot: 'Le Manoir : elle connaît tout le monde ici.', trophee: { nom: 'Faux d’or', le: 'la faux d’or', ic: 'scythe', dit: 'Une vie d’avance au début de chaque manche.' },
       fete: { nom: 'La ronde de minuit', but: 'Attrape les 8 âmes', quoi: 'ame', n: 8, T: 28 } },
-    { id: 'clown', nom: 'Le Clown', pouvoir: 'Jonglage', ic: 'juggle', icq: 'bumper', col: '#ff6f91', fond: ['#d4356b', '#48104a'], duree: 8, billes: 1, supBilles: 2, suiteS: 0.05, cible: 1.3,
-      quoi: 'rebond', un: 'rebond', des: 'rebonds', annonce: 'Aucune bille ne se perd',
-      quand: 'Fais rebondir la bille sur les bumpers et les slings.', dit: 'Il lance une bille de plus pendant 8 secondes. Aucune ne peut se perdre.', suite: 'Pendant son numéro, chaque rebond le fait durer un peu plus.',
-      fam: 'feu', plus: '+1,5 s de jonglage', plusDuree: 1.5, sup: 'deux billes de plus au lieu d’une',
+    { id: 'clown', nom: 'Le Clown', pouvoir: 'Jonglage', ic: 'juggle', icq: 'bumper', col: '#ff6f91', fond: ['#d4356b', '#48104a'], duree: 10, billes: 1, supBilles: 2, mul: 2, supMul: 4, suiteS: 0.3, cible: 1.3,
+      quoi: 'rebond', un: 'rebond', des: 'rebonds', annonce: 'Points ×2, aucune bille ne se perd',
+      quand: 'Fais rebondir la bille sur les bumpers et les slings.', dit: 'Il lance une bille de plus pendant 10 secondes. Tous les points comptent double et aucune bille ne peut se perdre.', suite: 'Pendant son numéro, chaque rebond le fait durer un peu plus.',
+      fam: 'feu', plus: '+1,5 s de jonglage', plusDuree: 1.5, sup: 'deux billes de plus au lieu d’une, et points ×4',
       chez: 'carrousel', mot: 'Le Carrousel : son chapiteau, son public.', trophee: { nom: 'Nez d’or', le: 'le nez d’or', ic: 'nez', dit: 'Un numéro au début de chaque manche.', une: 1 },
       fete: { nom: 'Lâcher de ballons', but: 'Crève 30 ballons', quoi: 'ballon', n: 30, T: 22 },
       cle: 'mb:carrousel', indice: 'Il fait son numéro au Carrousel. Lance le multibille là-bas.' },
@@ -7188,10 +7189,10 @@ CM.BOSS_SFX = {
       chez: 'comete', mot: 'Comète : sa niche est dans la fusée.', trophee: { nom: 'Gamelle d’or', le: 'la gamelle d’or', ic: 'bone', dit: 'Il part courir au début de chaque manche.', une: 1 },
       fete: { nom: 'La chasse aux os', but: 'Attrape 28 os avec lui', quoi: 'os', n: 28, T: 16 },
       cle: 'course', indice: 'Il attend que tu rentres. Termine une course, gagnée ou perdue.' },
-    { id: 'pilote', nom: 'La Pilote', elle: 1, pouvoir: 'Pied au plancher', ic: 'rpm', icq: 'spin', col: '#ff8a6a', fond: ['#e0342c', '#3a0a26'], duree: 9, cible: 1.15, vitMax: 6, supVit: 9, tient: 1.5,
+    { id: 'pilote', nom: 'La Pilote', elle: 1, pouvoir: 'Pied au plancher', ic: 'rpm', icq: 'spin', col: '#ff8a6a', fond: ['#e0342c', '#3a0a26'], duree: 9, cible: 1.15, vitMax: 6, supBas: 4, supVit: 9, tient: 1.5,
       quoi: 'tour', un: 'tour', des: 'tours', annonce: 'Enchaîne : ×2, ×3… jusqu’à ×6',
       quand: 'Fais monter le compte-tours : tourniquet, rampes et orbites.', dit: 'Pendant 9 secondes, ce que tu touches fait passer les vitesses : tes points comptent ×2, ×3, et jusqu’à ×6. Aucune bille ne se perd.', suite: 'Chaque grand tir ajoute 2 secondes. Si tu ne touches plus rien, elle rétrograde.',
-      fam: 'traj', plus: '+1,5 s à fond', plusDuree: 1.5, sup: 'jusqu’à ×9',
+      fam: 'traj', plus: '+1,5 s à fond', plusDuree: 1.5, sup: 'elle démarre à ×4 et monte jusqu’à ×9',
       chez: 'turbo', mot: 'Turbo : elle connaît chaque virage.', trophee: { nom: 'Coupe d’or', le: 'la coupe d’or', ic: 'rpm', dit: 'Pied au plancher au début de chaque bille.' },
       fete: { nom: 'Le tour chronométré', but: 'Passe les 7 balises, dans l’ordre', quoi: 'balise', n: 7, T: 29 },
       cle: 'mb:turbo', indice: 'Elle chauffe son moteur chez Turbo. Lance le multibille là-bas.' },
@@ -10133,7 +10134,7 @@ CM.BOSS_SFX = {
     dividendes: (S) => { S.x.dividendes = 15000; },
     ancre: (S) => { S.x.ancre = 50; },
   };
-  const EFF_FAM = { 'feu:4': (S) => add(S.mul, 'bumper', 1 / 20), 'traj:4': (S) => add(S.mul, 'combo3', 1) };
+  const EFF_FAM = { 'feu:4': (S) => { S.x.attise = 8; }, 'traj:4': (S) => add(S.mul, 'combo', 1) };
   const EFF_TRAIT = {
     'bumper:5': (S) => { S.capBumper += 1.5; add(S.mul, 'bumper', 0.05); }, 'sling:3': (S) => { S.capSling += 1; add(S.mul, 'sling', 0.05); }, 'sling:5': (S) => { S.x.kickSling = 12; },
     'lane:5': (S) => { S.x.skillLettres = 2; }, 'target:5': (S) => add(S.mul, 'drop', 0.15), 'spinner:5': (S) => add(S.mul, 'spin', 1 / 25), 'orbit:3': (S) => add(S.mul, 'loop', 1), 'orbit:5': (S) => { S.x.lettreOrbite = 1; },
@@ -10145,7 +10146,7 @@ CM.BOSS_SFX = {
     if (ch.sans) rel.splice(rel.indexOf(ch.sans), 1); if (ch.plus) rel.push(ch.plus); if (ch.niveau) niv[ch.niveau] = (niv[ch.niveau] || 1) + 1;
     const v = Object.create(run); v.relics = rel; v.levels = niv; v.sector = null; // sans l'anomalie de la route : elle ne dure qu'une manche
     const m = v.computeMods(), S = { m, niv, rel, pts: {}, bonus: {}, mul: {}, dep: m.startMult, capSling: 0, capBumper: 0, billes: 3 + m.extraBalls, credits: Math.max(0, run.credits - (ch.prix || 0)), av: Math.max(0, Math.min(3, (8 - (run.round || 0)) / 2)), // reliques qui grandissent : comptées après quelques manches
-      x: { ricochet: 0, foudre: 0, chaine: 0, supernova: 0, forge: 0, finBumper: 0, accel: 0, finTir: 0, lettre: 0, finMult: 1, astro: 0, finBonus: 1, finTrou: 1, tirelire: 0, marchand: 0, dividendes: 0, ancre: 0, kickSling: 0, skillLettres: 0, lettreOrbite: 0 } };
+      x: { ricochet: 0, foudre: 0, chaine: 0, supernova: 0, forge: 0, finBumper: 0, accel: 0, finTir: 0, lettre: 0, finMult: 1, astro: 0, finBonus: 1, finTrou: 1, tirelire: 0, marchand: 0, dividendes: 0, ancre: 0, kickSling: 0, skillLettres: 0, lettreOrbite: 0, attise: 0 } };
     for (const k of [...Object.keys(BASE), 'bonus', 'module', 'boss', 'jackpot']) { const lv = niv[D.UPGRADE_OF[k]] || 1; S.pts[k] = lv * (m.pts[k] || 1); S.bonus[k] = [lv * (m.flux[k] || 1) * m.fluxMulAll, m.fluxAdd[k] || 0]; }
     S.mul.lanesDone = m.laneMultGain;
     for (const id of rel) { const e = EFF[id] || (D.RELIC[id] && D.RELIC[id].fiche); if (e) e(S, run.relicState && run.relicState[id]); }
@@ -10179,7 +10180,7 @@ CM.BOSS_SFX = {
     o('lettre', 'mult', 'Lettre du haut par cible fixe', x.lettre, f.n, 1, 'lane'); o('lettreo', 'mult', 'Lettre du haut par orbite', x.lettreOrbite, f.n, 1, 'lane'); o('lettres', 'mult', 'Lettres du haut par skill shot', x.skillLettres, f.n, 1, 'lane');
     o('forge', 'pts', 'Bumpers +1 niveau', x.forge, (v) => (v ? 'à ' + v + ' touches' : 'non'), 1, 'bumper');
     o('dep', 'mult', 'Multiplicateur au départ d’une bille', S.dep, f.x); o('temps', 'mult', 'Multiplicateur toutes les 20 s', m.infiniteMult ? 1 : 0, f.plus); o('astro', 'mult', 'Multiplicateur de départ, par mot du haut', x.astro, f.plus, 1, 'lane');
-    o('mc3', 'mult', 'Multiplicateur par combo de 3 tirs', S.mul.combo3 || 0, f.plus); o('mjp', 'mult', 'Multiplicateur par jackpot', S.mul.jackpot || 0, f.plus); o('ancre', 'mult', 'Multiplicateur gardé d’une bille à l’autre', x.ancre, f.pc);
+    o('mc3', 'mult', 'Multiplicateur par tir enchaîné en combo', S.mul.combo || 0, f.plus); o('attise', 'mult', 'Multiplicateur toutes les 8 touches de bumper ou de slingshot', x.attise ? 1 : 0, f.plus, 1, 'bumper'); o('mjp', 'mult', 'Multiplicateur par jackpot', S.mul.jackpot || 0, f.plus); o('ancre', 'mult', 'Multiplicateur gardé d’une bille à l’autre', x.ancre, f.pc);
     o('fmult', 'mult', 'Multiplicateur en fin de bille', x.finMult, f.x); o('fbonus', 'bonus', 'Bonus en fin de bille', x.finBonus * m.endBonusMul, f.x); o('ftrou', 'bonus', 'Bonus en fin de bille, trou noir visité', x.finTrou, f.x);
     o('fbump', 'bonus', 'Bonus de fin de bille, par bumper', x.finBumper, f.plus, 1, 'bumper'); o('ftir', 'bonus', 'Bonus de fin de bille, par grand tir', x.finTir, f.plus);
     o('billes', 'garde', 'Billes par manche', S.billes, f.n); o('save', 'garde', 'Bille rendue si perdue avant', m.ballSave, f.s); o('grav', 'garde', 'Gravité', m.gravityMul, f.grav, -1);
@@ -10191,8 +10192,8 @@ CM.BOSS_SFX = {
     return L;
   };
   // lignes qui viennent d'un palier de famille : montrées avec la famille, pas avec la relique
-  const PALIER = { 'feu:2': ['b:bumper', 'b:sling'], 'feu:4': ['m:bumper'], 'traj:2': ['fen'], 'traj:4': ['mc3'], 'astre:2': ['mot'], 'astre:4': ['dep'], 'grav:2': ['mbe'], 'grav:4': ['mbx', 'jp'], 'or:2': ['cman'], 'or:4': ['cint', 'cper'], 'garde:2': ['save'], 'garde:4': ['billes'] };
-  const PROPRE = { noyau: ['b:bumper'], cartographe: ['mot'], cartecielle: ['mot'], satellite: ['jp'], investisseur: ['cint'], sablier: ['save'], ame: ['billes'] };
+  const PALIER = { 'feu:2': ['p:bumper', 'p:sling', 'b:bumper', 'b:sling'], 'feu:4': ['attise'], 'traj:2': ['fen', 'p:ramp', 'p:orbit', 'p:scoop'], 'traj:4': ['mc3'], 'astre:2': ['mot'], 'astre:4': ['dep'], 'grav:2': ['mbe'], 'grav:4': ['mbx', 'jp'], 'or:2': ['cman', 'g'], 'or:4': ['cint', 'cper', 'g'], 'garde:2': ['save'], 'garde:4': ['billes'] };
+  const PROPRE = { noyau: ['b:bumper'], soufflet: ['p:sling', 'b:sling'], gravitation: ['p:orbit'], cartographe: ['mot'], cartecielle: ['mot'], satellite: ['jp'], investisseur: ['cint'], coffre: ['g'], collection: ['g'], sablier: ['save'], ame: ['billes'] };
   // ce qui change entre deux fiches ; bon = true si c'est à l'avantage du joueur
   const VIDE = ['pilier', 'kicks', 'forge']; // zéro = l'effet n'existe pas
   const ecart = (A, B) => {
@@ -10233,7 +10234,7 @@ CM.BOSS_SFX = {
       if (m.orbitIsRamp) mu += (S.mul.ramp || 0) * ev('orbit') * part; if (m.scoopIsRamp) mu += (S.mul.ramp || 0) * ev('scoop') * part;
       const ns = ev('sling') * part, nb0 = ev('bumper') * f1 * part;
       if (S.capSling) mu += Math.min(S.capSling, (S.mul.sling || 0) * ns); if (S.capBumper) mu += Math.min(S.capBumper, 0.05 * nb0); const reste = (S.mul.bumper || 0) - (S.capBumper ? 0.05 : 0); if (reste > 0) mu += reste * nb0;
-      if (m.infiniteMult) mu += b[2] / 20; if (x.astro) mu += x.astro * mots * (i / N + S.av); if (x.ancre) mu += Math.max(0, avant - 1) / 2;
+      if (x.attise) mu += (ns + nb0) / x.attise; if (m.infiniteMult) mu += b[2] / 20; if (x.astro) mu += x.astro * mots * (i / N + S.av); if (x.ancre) mu += Math.max(0, avant - 1) / 2;
       avant = mu = Math.max(1, Math.min(m.multMax, mu)); const v = F * part * mu * x.finMult * x.finBonus * m.endBonusMul * (x.finTrou > 1 && b[3] ? x.finTrou : 1); B += v; if (x.dividendes) coins += Math.min(3, Math.floor(v / x.dividendes));
     });
     const k = (N + D.MESURE.bille * (m.extraBalls - M.xb)) / N; coins += (x.tirelire ? Math.floor((ev('bumper') * f1) / x.tirelire) : 0) + m.roundCoins + Math.min(m.interestCap, Math.floor(S.credits / m.interestPer)) + m.starCoins * Math.max(0, M.et - 1);
@@ -10975,9 +10976,9 @@ CM.BOSS_SFX = {
 
   // ------------------------------------------------------------------ la Pilote : une boîte de vitesses
   X.pilote = {
-    debut(g, v) { v.vit = 2; v.rien = 0; v.der = 2; },
+    debut(g, v) { v.bas = g.sup ? g.joueur.supBas : 2; v.vit = v.der = v.bas; v.rien = 0; },
     mul: (g, v) => Math.floor(v.vit + 1e-6),
-    pendant(g, v, dt) { g.protege(dt); const q = g.joueur; v.fort = Math.max(0, (v.fort || 0) - dt * 3); if (!(dt > 0) || !g.libres().length) return; v.rien += dt; if (v.rien > q.tient) { v.rien -= 0.6; if (v.vit > 2) { v.vit = Math.max(2, Math.ceil(v.vit) - 1); v.der = Math.floor(v.vit); g.sfx('vitesse', v.der, true); } } },
+    pendant(g, v, dt) { g.protege(dt); const q = g.joueur; v.fort = Math.max(0, (v.fort || 0) - dt * 3); if (!(dt > 0) || !g.libres().length) return; v.rien += dt; if (v.rien > q.tient) { v.rien -= 0.6; if (v.vit > v.bas) { v.vit = Math.max(v.bas, Math.ceil(v.vit) - 1); v.der = Math.floor(v.vit); g.sfx('vitesse', v.der, true); } } },
     touche(g, v, kind, s) { if (!s) return; const q = g.joueur; v.rien = 0; v.vit = Math.min(g.sup ? q.supVit : q.vitMax, v.vit + (s === 'spinner' ? 0.12 : s === 'rebond' ? 0.4 : 1)); const n = Math.floor(v.vit + 1e-6); if (n > v.der) { v.der = n; v.fort = 1; g.sfx('vitesse', n); g.emit('pouvoir', 'suite', q); } },
     suite(g, v, kind, s, x, y) { if (GRAND[kind]) g.prolonge(2, 22, x, y); },
     txt: (g, v) => '×' + Math.floor(v.vit + 1e-6),
@@ -15608,7 +15609,7 @@ CM.BOSS_SFX = {
       <div class="card glass"><h4>${ic('crown', 'pi')} Top scores</h4><p>Chaque plateau affiche ses <b>${D.TOP} meilleurs scores</b>, et la liste ses <b>trois premiers joueurs</b>. Fais mieux que l’un des ${D.TOP} et tu signes de <b>trois lettres</b>, à chaque fois. Un tableau pour les courses, un autre pour la <b>partie libre</b> : 3 billes, sans boutique ni relique, avec le héros de ton choix${CM.Tops.enLigne ? '. Les tableaux sont <b>partagés avec tous ceux qui ont le jeu</b> ; sans connexion, tes scores attendent et partent plus tard' : ''}.</p></div>
       <div class="card glass"><h4>${ic('table', 'pi')} Onze machines</h4><p>Chaque route mène à une machine différente, et une course montre d’abord celles que tu n’as pas encore vues. Monde 1 : <b>Comète</b>, <b>Carrousel</b>, <b>Turbo</b>, <b>Manoir</b>. Monde 2 : <b>Tourbillon</b>, <b>Vaisseau-mère</b>, <b>Donjon</b>, <b>Far West</b>. Monde 3 : <b>Singularité</b>, <b>Champ de force</b>, <b>Station Zéro</b>. Tous les flippers d’un côté bougent ensemble. Les règles de chaque machine sont rappelées avant la manche.</p></div>
       <div class="card glass"><h4>${ic('key', 'pi')} Passages secrets</h4><p>Chaque machine en cache un, et rien ne l’annonce. Quand la bille <b>sonne creux</b>, suis les <b>flèches violettes</b> sans la perdre. Le passage s’ouvre un court instant : tire dedans, et la bille tombe <b>sous la machine</b>. La manche continue là-dessous, avec un <b>trésor</b> à gagner.</p></div>
-      <div class="card glass"><h4>${ic('star', 'pi')} Familles de reliques</h4><p>Chaque relique appartient à une <b>famille</b> (couleur). Réunis-en <b>2</b> puis <b>4</b> de la même famille pour débloquer des <b>effets de famille</b>. Les reliques s’<b>illuminent</b> en jeu quand elles se déclenchent.</p></div>
+      <div class="card glass"><h4>${ic('star', 'pi')} Familles de reliques</h4><p>Chaque relique appartient à une <b>famille</b> (couleur). Réunis-en <b>2</b> puis <b>4</b> de la même famille pour débloquer des <b>effets de famille</b> : c’est le meilleur moyen d’aller au bout d’une course. Celle de ton <b>héros</b> compte double : chaque relique renforce son pouvoir, et à <b>${D.SUPER}</b> il devient <b>SUPER</b>. Les reliques s’<b>illuminent</b> en jeu quand elles se déclenchent.</p></div>
       <div class="card glass"><h4>${ic('bumper', 'pi')} Traits de la table</h4><p>Améliore un élément au <b>niveau 3</b> puis <b>5</b> : il gagne un <b>trait</b> (bumpers électriques, rampe double…) et change d’aspect sur la table.</p></div>
       <div class="card glass"><h4>${ic('asteroid', 'pi')} Phénomènes</h4><p>Chaque route impose un <b>phénomène</b> qui ajoute quelque chose au plateau : portails, amas, pluie de météores… La bille passe <b>au travers</b> de l’astéroïde, des satellites et de la comète filante : les croiser suffit, rien ne la bloque.</p></div>
       <div class="card glass"><h4>${ic('crystal', 'pi')} Cinq raretés, et une collection</h4><p>Reliques et charmes : <b style="color:${D.RARITY[1].color}">commune</b>, <b style="color:${D.RARITY[2].color}">peu commune</b>, <b style="color:${D.RARITY[3].color}">rare</b>, <b style="color:${D.RARITY[4].color}">épique</b>, <b style="color:${D.RARITY[5].color}">légendaire</b>. Les plus rares sortent plus souvent dans les derniers mondes. Certaines se <b>gagnent en jouant</b> : le Codex dit comment, et où tu en es.</p></div>
@@ -17001,7 +17002,7 @@ CM.BOSS_SFX = {
   const CM = globalThis.CM;
   const U = CM.U, D = CM.Data, T = CM.Table, UI = CM.UI, Input = CM.Input, bus = CM.bus;
   const LS = { meta: 'comete.meta.v1', settings: 'comete.settings.v1', run: 'comete.run.v1', build: 'comete.build.v1', upd: 'comete.update.v1' };
-  CM.BUILD = 'f582ba2971'; // empreinte de cette version, posée à l'assemblage
+  CM.BUILD = 'df9067451a'; // empreinte de cette version, posée à l'assemblage
   const store = {
     get(k, def) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* stockage indisponible */ } },
