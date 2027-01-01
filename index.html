@@ -12,8 +12,9 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="description" content="Comète — un flipper roguelike néon et cosmique : physique réaliste, reliques, boutique, boss.">
 <link rel="manifest" href="manifest.webmanifest">
+<!-- une seule icône, légère et demandée en premier : Safari prend la plus grande annoncée, et pose une image de la page si elle n’est pas arrivée à temps -->
+<link rel="preload" as="image" href="icone-180.png" fetchpriority="high">
 <link rel="apple-touch-icon" sizes="180x180" href="icone-180.png">
-<link rel="apple-touch-icon" sizes="512x512" href="icone-512.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
 
 <title>Comète — Flipper roguelike</title>
@@ -6777,11 +6778,11 @@ CM.BOSS_SFX = {
   };
   // anciennes reliques v1.0 → équivalents v1.1 (reprise des sauvegardes)
   D.RELIC_MIGRATE = { ressort: 'etincelle', lentille: 'lentilleg', chaine: 'maillon', echo: 'viseur', coeur: 'astrolabe' };
-  D.VERSION = '5.7.0';
+  D.VERSION = '5.7.1';
   // le jeu s'appelle une bêta tant que tout n'a pas été essayé, une course complète comprise (décision de Loïc du 30/12/2026) ; ensuite, passer à false
   D.BETA = true;
   D.ETIQUETTE = (D.BETA ? 'bêta ' : 'v') + D.VERSION.replace(/\.0$/, '');
-  D.QUOI = 'réunir des reliques de la même famille paie vraiment';
+  D.QUOI = 'icône plus rapide à l’installation';
 })();
 
 // ===== 05f_reliques.js =====
@@ -17002,7 +17003,7 @@ CM.BOSS_SFX = {
   const CM = globalThis.CM;
   const U = CM.U, D = CM.Data, T = CM.Table, UI = CM.UI, Input = CM.Input, bus = CM.bus;
   const LS = { meta: 'comete.meta.v1', settings: 'comete.settings.v1', run: 'comete.run.v1', build: 'comete.build.v1', upd: 'comete.update.v1' };
-  CM.BUILD = 'df9067451a'; // empreinte de cette version, posée à l'assemblage
+  CM.BUILD = 'f993d15549'; // empreinte de cette version, posée à l'assemblage
   const store = {
     get(k, def) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* stockage indisponible */ } },
@@ -17786,7 +17787,7 @@ CM.BOSS_SFX = {
     const joue = (this.app.meta.runs || 0) > 0, L = [];
     if (E.cadre) L.push(pas(1, ic('lien'), 'Ouvre le jeu à sa propre adresse', `<b>${D.LIEN.replace('https://', '')}</b><br><button class="btn small" data-act="ecranLien">Copier l’adresse</button>`));
     const n = L.length;
-    if (IOS) L.push(pas(n + 1, ic('partager'), 'Touche Partager', 'Dans Safari, en bas ou en haut de l’écran. Selon la version, il est derrière le bouton •••.'), pas(n + 2, ic('ajouter'), 'Choisis « Sur l’écran d’accueil »', 'Fais défiler la liste si besoin, puis touche Ajouter. Il n’y est pas ? Ouvre d’abord le jeu dans Safari.'), pas(n + 3, `<img src="icone-192.png" alt="">`, 'Ouvre le jeu avec son icône', 'Il prend tout l’écran, sans barre d’adresse, et marche aussi sans connexion.'));
+    if (IOS) L.push(pas(n + 1, ic('partager'), 'Touche Partager', 'Dans Safari, en bas ou en haut de l’écran. Selon la version, il est derrière le bouton •••.'), pas(n + 2, ic('ajouter'), 'Choisis « Sur l’écran d’accueil »', 'Fais défiler la liste si besoin. Il n’y est pas ? Ouvre d’abord le jeu dans Safari. Attends ensuite que l’icône du flipper s’affiche, puis touche Ajouter.'), pas(n + 3, `<img src="icone-192.png" alt="">`, 'Ouvre le jeu avec son icône', 'Il prend tout l’écran, sans barre d’adresse, et marche aussi sans connexion.'));
     else L.push(E.invite ? pas(n + 1, ic('ajouter'), 'Installe le jeu', '<button class="btn small primary" data-act="ecranInstalle">Installer</button>') : pas(n + 1, ic('ajouter'), 'Ouvre le menu ⋮ du navigateur', 'Choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ».'), pas(n + 2, `<img src="icone-192.png" alt="">`, 'Ouvre le jeu avec son icône', 'Il prend tout l’écran et marche aussi sans connexion.'));
     return `<div class="scr" style="max-width:640px">
       <h1>Plein écran</h1>
