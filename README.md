@@ -1,4 +1,4 @@
-# Comète — Flipper roguelike · bêta 5.7.1
+# Comète — Flipper roguelike · bêta 5.7.2
 
 > Le jeu est une **bêta** : il ne s'appellera « version » que lorsque tout aura été essayé, une course complète comprise (`D.BETA` dans `src/05b_content.js`).
 
@@ -48,9 +48,10 @@ La course en cours et la progression sont conservées, quelle que soit la versio
 | Pouvoir du héros | Rien à toucher : il part tout seul | — |
 | Pause | Bouton ❚❚ | Échap |
 
-## Correction de la bêta 5.7.1
+## Correction des bêtas 5.7.1 et 5.7.2
 
 - **Icône à l'installation** : sur iPhone et iPad, Safari prenait la plus grande icône annoncée (248 Ko), qui arrivait parfois trop tard ; il posait alors une image de la page à la place. Il n'y a plus qu'une icône de 49 Ko, demandée avant tout le reste. Le guide d'installation dit d'attendre qu'elle s'affiche avant de toucher Ajouter.
+- **Lien partagé** : WhatsApp et Messages montrent l'icône et le nom du jeu (`partage.jpg`, balises Open Graph).
 
 ## Nouveautés de la bêta 5.7
 
