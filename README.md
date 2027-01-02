@@ -1,4 +1,4 @@
-# Comète — Flipper roguelike · bêta 5.7.2
+# Comète — Flipper roguelike · bêta 5.8
 
 > Le jeu est une **bêta** : il ne s'appellera « version » que lorsque tout aura été essayé, une course complète comprise (`D.BETA` dans `src/05b_content.js`).
 
@@ -48,6 +48,18 @@ La course en cours et la progression sont conservées, quelle que soit la versio
 | Pouvoir du héros | Rien à toucher : il part tout seul | — |
 | Pause | Bouton ❚❚ | Échap |
 
+## Nouveautés de la bêta 5.8 — « Nouveau départ »
+
+- **Tout le monde repart de zéro** : scores, héros, reliques, course en cours et classement partagé. Les réglages restent. Un mot l'explique une seule fois, au premier lancement. Rien n'est effacé sur l'appareil ni sur le serveur : le jeu range ses données sous de nouveaux noms et ne lit plus les anciens. Une progression copiée avant la 5.8 n'est plus acceptée.
+- **Signature de trois à cinq lettres** ou chiffres.
+- **Classement partagé** : il garde maintenant le héros à côté de chaque score.
+- **L'Astronaute** faisait des parties sans fin. Son vol dure 5 secondes, compte moins de points (×1,5, et ×3 en SUPER), et n'arrête plus le temps de la bille rendue. **Le Chien** et **la Pilote** ont des pouvoirs plus courts et qui reviennent moins vite.
+- **Pour tous les héros** (sauf le DJ et la Faucheuse) : sur une même bille, chaque pouvoir demande une jauge plus remplie que le précédent. La bille suivante repart à la normale.
+- **Bille rendue au départ** : 8 secondes au lieu de 12.
+- **Trou mystère** : une seule bille offerte par manche, et son bouclier ne s'ajoute plus à celui qui est déjà là.
+- **Quitter en pause ne coûte plus rien** : score, bonus et bille sont notés tout de suite, en course comme en partie libre.
+- Corrigés : le score qui s'affichait à 0 quand on tournait la tablette pendant une pause ; la mise à jour qui pouvait effacer les fichiers d'un autre jeu installé à la même adresse.
+
 ## Correction des bêtas 5.7.1 et 5.7.2
 
 - **Icône à l'installation** : sur iPhone et iPad, Safari prenait la plus grande icône annoncée (248 Ko), qui arrivait parfois trop tard ; il posait alors une image de la page à la place. Il n'y a plus qu'une icône de 49 Ko, demandée avant tout le reste. Le guide d'installation dit d'attendre qu'elle s'affiche avant de toucher Ajouter.
@@ -91,8 +103,8 @@ Il y en a maintenant un par machine. Les cinq arrivants se débloquent en jouant
 
 | Héros | Ce qui remplit sa jauge | Son pouvoir | Pour l'avoir |
 |---|---|---|---|
-| Le Chien | Tape la bille avec tes flippers : il adore qu’on la lance. | **Va chercher !** : Pendant 8 secondes, il court toucher tout ce qui rapporte, et ses prises comptent ×2, ×3, jusqu’à ×5. Toutes les cinq prises, il déterre un os. Si ta bille tombe, il te la relance dans une rampe. Chaque coup de flipper le fait foncer, chaque grand tir ajoute 1,5 seconde. | Terminer une course, gagnée ou perdue |
-| La Pilote | Fais monter le compte-tours : tourniquet, rampes et orbites. | **Pied au plancher** : Pendant 9 secondes, ce que tu touches fait passer les vitesses : tes points comptent ×2, ×3, et jusqu’à ×6. Aucune bille ne se perd. Chaque grand tir ajoute 2 secondes. Si tu ne touches plus rien, elle rétrograde. | Lancer le multibille de Turbo |
+| Le Chien | Tape la bille avec tes flippers : il adore qu’on la lance. | **Va chercher !** : Pendant 8 secondes, il court toucher tout ce qui rapporte, et ses prises comptent ×2, ×3, jusqu’à ×4. Toutes les cinq prises, il déterre un os. Si ta bille tombe, il te la relance dans une rampe. Chaque coup de flipper le fait foncer, chaque grand tir ajoute 1 seconde. | Terminer une course, gagnée ou perdue |
+| La Pilote | Fais monter le compte-tours : tourniquet, rampes et orbites. | **Pied au plancher** : Pendant 9 secondes, ce que tu touches fait passer les vitesses : tes points comptent ×2, ×3, et jusqu’à ×6. Aucune bille ne se perd. Chaque grand tir ajoute 1,5 seconde. Si tu ne touches plus rien, elle rétrograde. | Lancer le multibille de Turbo |
 | Le Capitaine | Passe dans les couloirs : en haut, sur les côtés, près des flippers. | **Marée haute** : La mer monte pendant 10 secondes : la bille rebondit sur l’eau, et des vagues la portent vers ce qui rapporte. Chaque vague rapporte plus que la précédente, et chaque couloir fait durer la marée. | Lancer le multibille du Tourbillon |
 | Le Martien | Garde la bille dans le haut du plateau : chaque seconde compte. | **Enlèvement** : Une soucoupe suit ta bille. Trois fois, quand elle redescend, son rayon l’aspire et la relâche tout en haut. Tes points comptent double. Le rayon touche tout ce qu’il croise. | Lancer le multibille du Vaisseau-mère |
 | La Pharaonne | Allume des lettres et touche des cibles. | **Toucher d’or** : Pendant 10 secondes, tout ce que tu touches se change en or, et chaque seconde tout cet or te paie encore. Aucune bille ne se perd. Chaque élément changé en or ajoute une demi-seconde. | Lancer le multibille de Singularité |
@@ -195,7 +207,7 @@ Au départ d'une course, on choisit son héros. **Rien à toucher pendant la par
 
 | Héros | Ce qui remplit sa jauge | Son pouvoir | Pour l'avoir |
 |---|---|---|---|
-| L'Astronaute | Les grands tirs : rampes, orbites, trous | **Apesanteur** : la bille vole 7 secondes et ne peut pas se perdre. Taper à gauche ou à droite la fait foncer sur la mire de ce côté, et les points doublent. Chaque grand tir ajoute 0,7 seconde | Au départ |
+| L'Astronaute | Les grands tirs : rampes, orbites, trous | **Apesanteur** : la bille vole 5 secondes et ne peut pas se perdre. Taper à gauche ou à droite la fait foncer sur la mire de ce côté, et ce tir rapporte moitié plus | Au départ |
 | Le Bandit | Les cibles | **Plein midi** : quand la bille revient sur un flipper, le temps ralentit et une ligne montre où elle va partir ; un tir qui passe à moins de 7° d'une rampe y est ramené. Dans le mille, points ×3, puis ×4, ×5… Trois tirs, et ceux qui réussissent ne sont pas décomptés (six au plus) | Au départ |
 | La Faucheuse | Les âmes qui flottent : passer dedans | **Sursis** : une vie d'avance. La dernière bille tombe, elle la repose sur un flipper. Dans une même manche, chaque vie demande deux âmes de plus que la précédente | Au départ |
 | Le Clown | Les rebonds sur les bumpers et les slings | **Jonglage** : une bille de plus pendant 10 secondes, points doublés, aucune ne se perd. Chaque rebond fait durer le numéro | Lancer le multibille du Carrousel |
@@ -208,7 +220,7 @@ Chaque héros a sa famille. La boutique en propose plus souvent, et montre sur l
 
 | Héros | Famille | Chaque relique | À trois, le pouvoir devient SUPER |
 |---|---|---|---|
-| L'Astronaute | Gravité | +1,5 s de vol | points ×4 quand tu la lances, ×2 sinon |
+| L'Astronaute | Gravité | +0,5 s de vol | points ×3 quand tu la lances, ×1,5 sinon |
 | Le Bandit | Fortune | +1 tir | tirs réussis ×5 |
 | La Faucheuse | Gardien | 1 âme de moins à trouver | deux vies d'avance |
 | Le Clown | Fournaise | +1,5 s de jonglage | deux billes de plus et points ×4 |
@@ -599,7 +611,7 @@ Chaque route mène à l'une des deux tables du monde ; le boss se joue sur l'aut
 - **Extra ball** : un exploit par plateau, une fois par manche, et une autre à la troisième étoile.
 - **Combos** : rampe, orbites et trou noir enchaînés en moins de 4 s.
 - **Manche** : 3 billes, toutes jouées. Objectif = première étoile et manche gagnée ; étoiles suivantes à ×2, ×4, ×8… de l'objectif (+2 ✦ chacune, et une extra ball pour la troisième).
-- **Sauvegarde de bille** de 12 s au lancement, **kickback** à gauche (cibles fixes), **skill shot** sur la lettre clignotante.
+- **Sauvegarde de bille** de 8 s au lancement, **kickback** à gauche (cibles fixes), **skill shot** sur la lettre clignotante.
 - **Économie** : éclats ✦ gagnés en fin de manche (étoiles, défi, intérêts).
 - **Scores** : cinq par plateau, en partie libre et en course ; on signe chaque score qui entre dans les cinq.
 - **Passage secret** : l'endroit qui sonne creux, puis les flèches violettes, puis tirer dedans.
