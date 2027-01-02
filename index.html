@@ -501,6 +501,10 @@ button.tcard:active{transform:scale(.98)}
 .collee{position:sticky;bottom:calc(var(--sab,0px) + 10px);z-index:3;pointer-events:none}.collee .btn{pointer-events:auto}
 .row.tete{gap:10px}
 .ttop{gap:16px;padding:22px;align-items:stretch}
+.toptab{max-width:640px}.tt-g,.tt-d{display:contents}.tt-g>*,.tt-d>*{order:3}.tt-g>:first-child{order:1}.ttop .seg{order:2}.tt-d>*{order:4}.ttop .tt-d>.seg{order:2}
+/* écran couché : le tableau à gauche, le héros et Jouer à droite, sans rien à faire défiler */
+@media (orientation:landscape) and (min-width:640px){.toptab{max-width:1080px}.ttop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:center}.tt-g,.tt-d{display:flex;flex-direction:column;gap:14px;min-width:0}.tt-g .panneau{width:100%}}
+@media (orientation:landscape) and (min-width:640px) and (max-height:520px){.ttop{gap:16px;padding:12px 14px}.tt-g,.tt-d{gap:8px}.tt-g>:first-child{display:none}.ttop .btn.primary{padding-top:11px;padding-bottom:11px}.ttop .jo-libre{gap:8px}.ttop .jo-libre .jo-liste{gap:7px;max-width:330px}.ttop .jo-libre .jo-neuf{min-height:0;padding:6px 12px 6px 8px}.ttop .jo-libre .jo-neuf .jt{width:44px;height:44px}.ttop .jo-libre .jo-neuf b{font-size:16px;margin:0}.ttop .jo-libre .jo-neuf span{font-size:12.5px}.ttop .seg button{padding:7px 14px}}
 .lien{font:700 14px var(--f-ui);text-decoration:underline;text-underline-offset:3px;opacity:.85;padding:10px 6px;color:var(--ink)}
 .clavier{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;width:min(470px,100%);margin:0 auto}
 .clavier button{height:clamp(44px,12.5vw,56px);min-width:0;padding:0;border-radius:12px;font:800 20px var(--f-ui);background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
@@ -6789,11 +6793,11 @@ CM.BOSS_SFX = {
   };
   // anciennes reliques v1.0 → équivalents v1.1 (reprise des sauvegardes)
   D.RELIC_MIGRATE = { ressort: 'etincelle', lentille: 'lentilleg', chaine: 'maillon', echo: 'viseur', coeur: 'astrolabe' };
-  D.VERSION = '5.8.0';
+  D.VERSION = '5.8.1';
   // le jeu s'appelle une bêta tant que tout n'a pas été essayé, une course complète comprise (décision de Loïc du 30/12/2026) ; ensuite, passer à false
   D.BETA = true;
   D.ETIQUETTE = (D.BETA ? 'bêta ' : 'v') + D.VERSION.replace(/\.0$/, '');
-  D.QUOI = 'tout le monde repart de zéro';
+  D.QUOI = 'TILT, charmes et bonus gardés après une pause';
 })();
 
 // ===== 05f_reliques.js =====
@@ -7479,7 +7483,7 @@ CM.BOSS_SFX = {
       this.mult = m.keepMult ? Math.max(this.mult, m.startMult) : m.startMult;
       this.stats.maxMult = Math.max(this.stats.maxMult, this.mult);
       this.ballSave = m.ballSave; this.ballSaveRunning = false;
-      this.tilt = 0; this.tilted = false; this.tiltWarn = 0;
+      this.tilt = 0; this.tilted = false; this.tiltWarn = 0; this.renfort = 0;
       for (const f of this.E.flippers) f.enabled = true;
       if (m.kickbackStart) this.kickbackLit = true;
       this.skillLane = Math.floor(this.rng() * 4);
@@ -7594,7 +7598,7 @@ CM.BOSS_SFX = {
     useCharm(id) {
       if (this.state !== 'play' && this.state !== 'serve') return false;
       const c = D.CHARM[id]; if (!c) return false;
-      const cx = T.CX, cy = 600;
+      const cx = T.CX, cy = 600, n0 = this.liveBalls();
       switch (id) {
         case 'bouclier': this.ballSave = Math.max(0, this.ballSave) + 20; this.ballSaveRunning = true; this.msg('BOUCLIER', { color: 'a', sub: 'Sauvegarde 20 s' }); break;
         case 'jumeau': this.queueLaunch(1); this.msg('COMÈTE JUMELLE', { color: 'b' }); break;
@@ -7607,6 +7611,7 @@ CM.BOSS_SFX = {
         case 'pluiedor': this.pluie = { t: 15, n: 0, or: 0 }; this.msg('PLUIE D’OR', { color: 'gold', sub: '15 s : tout ce que tu touches rapporte' }); break;
         case 'nova': this.flux *= 2; this.msg('NOVA', { color: 'gold', sub: 'Bonus doublé : ' + U.fmt(this.flux) }); break;
       }
+      if (id === 'jumeau' || id === 'essaim') this.renfort = (this.renfort || 0) + this.liveBalls() - n0; // billes dues à un charme : rendues si la page tombe
       this.sfx('charm', id);
       this.emit('flash', 'a', 0.25);
       return true;
@@ -16484,15 +16489,15 @@ CM.BOSS_SFX = {
   // ------------------------------------------------------------------ un plateau
   UI.s_toptable = function (id) {
     id = this.topId = id || this.topId; const m = (this.topMode = this.topMode || 'l'), L = Tops.liste(m, id), mien = Tops.mien(m, id), r = Tops.moi ? L.findIndex((q) => q.j === Tops.moi && !q.usine) : -1, dessus = r > 0 ? L[r - 1] : r < 0 ? L[N - 1] : null;
-    return `<div class="scr" style="max-width:640px"><div class="glass card ttop">
+    return `<div class="scr toptab"><div class="glass card ttop"><div class="tt-g">
       ${this.tableChip(id, true)}
-      ${seg(m)}
       ${panneau(m, id)}
       <div class="recline">${r === 0 ? `${ic('crown', 'pi')} Tu es en tête. À garder !` : `<span>${r > 0 ? 'Prochain à battre' : 'Pour entrer dans les ' + N + ', bats'} ${UI.teteScore(dessus.h)} <b>${dessus.j}</b>, ${U.fmt(dessus.s)}</span>`}</div>
-      ${etat()}
+      ${etat()}</div><div class="tt-d">
+      ${seg(m)}
       ${m === 'l' ? this.choixLibre(id) : ''}
-      <div class="row">${m === 'l' ? `<button class="btn primary" data-act="libre" data-arg="${id}" style="min-width:220px">Jouer</button>` : ''}${mien ? `<button class="btn" data-act="defi" data-arg="${m}:${id}">Défier un copain</button>` : ''}</div>
-      <div class="row"><button class="btn small" data-act="topListe">Tous les plateaux</button></div>
+      <div class="row jouer">${m === 'l' ? `<button class="btn primary" data-act="libre" data-arg="${id}" style="min-width:220px">Jouer</button>` : ''}${mien ? `<button class="btn" data-act="defi" data-arg="${m}:${id}">Défier un copain</button>` : ''}</div>
+      <div class="row"><button class="btn small" data-act="topListe">Tous les plateaux</button></div></div>
     </div></div>`;
   };
 
@@ -17020,7 +17025,7 @@ CM.BOSS_SFX = {
   const CM = globalThis.CM;
   const U = CM.U, D = CM.Data, T = CM.Table, UI = CM.UI, Input = CM.Input, bus = CM.bus;
   const LS = { meta: 'comete.meta.v2', settings: 'comete.settings.v1', run: 'comete.run.v2', build: 'comete.build.v1', upd: 'comete.update.v1' };
-  CM.BUILD = 'cd48ac7fb4'; // empreinte de cette version, posée à l'assemblage
+  CM.BUILD = '3d5bcbf336'; // empreinte de cette version, posée à l'assemblage
   const store = {
     get(k, def) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* stockage indisponible */ } },
@@ -18254,7 +18259,8 @@ CM.BOSS_SFX = {
 /* COMÈTE — retour dans la partie. Quand Safari coupe la page en pleine partie (écran blanc, puis tout repart), le jeu revenait à l'accueil.
    Pendant une manche, la partie est notée toutes les deux secondes ; au démarrage, si la note est fraîche, on revient droit dans la manche, en pause,
    score compris. App mise en arrière-plan, fermée ou rechargée : même retour pendant douze heures ; au-delà, la course se reprend depuis l'accueil, au même score.
-   La bille en jeu revient au lanceur avec le bonus déjà amassé et ce qui lui restait de protection ; une bille déjà perdue le reste. */
+   La bille en jeu revient au lanceur avec le bonus déjà amassé, ce qui lui restait de protection et ce qu'un charme avait encore à donner.
+   Une bille déjà perdue le reste, et une bille en TILT aussi : recharger la page ne sert jamais à effacer une faute. */
 (() => {
   const CM = globalThis.CM, App = CM.App, UI = CM.UI, CLE = 'comete.enjeu.v2';
   const lire = () => { try { return JSON.parse(localStorage.getItem(CLE)); } catch (e) { return null; } };
@@ -18263,21 +18269,34 @@ CM.BOSS_SFX = {
   let pose = false, essais = 0, depuis = 0;
   const G = CM.Game.prototype;
 
-  App.noteEnJeu = function (fond) {
+  // fond : l'app passe en arrière-plan ; course : la course enregistrée doit suivre aussi, sans attendre
+  App.noteEnJeu = function (fond, course = fond) {
     const g = this.game, run = this.run, m = this.mode; if (m === 'roundEnd' || m === 'descente') return; // une seconde ou deux : la note précédente vaut encore
     if (!g || !run || g.demo || (m !== 'play' && m !== 'paused') || g.state === 'over') { if (pose) { pose = false; try { localStorage.removeItem(CLE); } catch (e) { /* ignoré */ } } return; }
     if (depuis && performance.now() - depuis > 30000) { essais = 0; depuis = 0; } // une demi-minute sans coupure : tout va bien
     const mid = { round: run.round, table: run.tableId, target: g.target, ...g.snapshot(), vif: g.vif() };
-    if (fond && !run.libre) { run.mid = mid; this.save(); } // la course enregistrée repart du même score
+    if (course && !run.libre) { run.mid = mid; this.save(); } // la course enregistrée repart du même score
     pose = true; ecrire({ t: Date.now(), fond: !!fond, n: fond ? 0 : essais, b: CM.BUILD, run: { ...run.toJSON(), mid } });
   };
-  // ce que la photo de début de bille ne dit pas : le bonus amassé, la protection qui reste, la bille déjà tombée
-  G.vif = function () { const b = this.state === 'bonus' ? this.bonus : null; return { flux: b && b.applied ? 0 : Math.round(this.flux), garde: Math.max(0, Math.round(this.ballSave * 10) / 10), debut: this.ballStartScore, perdue: b ? 1 : 0, tilt: this.tilted ? 1 : 0 }; };
+  // ce que la photo de début de bille ne dit pas : le bonus amassé, la protection qui reste, le charme en cours, la bille déjà tombée, le TILT
+  const reste = (t) => Math.max(0, Math.round((t || 0) * 10) / 10);
+  G.vif = function () {
+    const b = this.state === 'bonus' ? this.bonus : null, pl = this.pluie;
+    return { flux: b && b.applied ? 0 : Math.round(this.flux), garde: reste(this.ballSave), mb: reste(this.mbSave), debut: this.ballStartScore, perdue: b ? 1 : 0, tilt: this.tilted ? 1 : 0,
+      x2: reste(this.surcharge), poteau: reste(this.rempartT), lent: reste(this.slowmo), or: pl && pl.t > 0 ? { ...pl } : undefined, billes: b ? 0 : Math.max(0, Math.min(this.renfort || 0, this.liveBalls() - 1)) };
+  };
   G.reprendVif = function (v) {
     this.flux = v.flux || 0; if (v.debut != null) this.ballStartScore = Math.min(this.score, v.debut);
-    this.ballSave = Math.min(this.ballSave, Math.max(MINI, v.garde || 0));
-    if (v.perdue && this.state === 'serve') { for (const b of this.w.balls) if (!b.captive) b.alive = false; this.launchQueue = 0; this.tilted = !!v.tilt; this.endOfBall(); }
+    this.ballSave = Math.max(v.garde || 0, v.mb || 0, Math.min(this.ballSave, MINI)); // un bouclier peut durer plus que la protection normale
+    this.surcharge = v.x2 || 0; this.rempartT = v.poteau || 0; if (v.or) this.pluie = { ...v.or }; if (v.lent) { this.slowmo = v.lent; this.slowmoScale = 0.5; }
+    if (this.state !== 'serve') return;
+    if (v.perdue || v.tilt) { for (const b of this.w.balls) if (!b.captive) b.alive = false; this.launchQueue = 0; this.tilted = !!v.tilt; this.endOfBall(); return; }
+    if (v.billes) { this.queueLaunch(v.billes); this.renfort = v.billes; this.mbSave = v.mb || 0; }
   };
+  // un TILT ou un charme utilisé sont notés tout de suite : fermer l'app à cet instant n'y change rien
+  const tilt0 = G.doTilt, charme0 = App.useCharm;
+  G.doTilt = function () { tilt0.call(this); if (App.game === this) App.noteEnJeu(false, true); };
+  App.useCharm = function (i) { const n = this.run && this.run.charms.length, r = charme0.call(this, i); if (this.run && this.run.charms.length < n) this.noteEnJeu(false, true); return r; };
   App.retourEnJeu = function () {
     const v = lire(); try { localStorage.removeItem(CLE); } catch (e) { /* ignoré */ }
     if (!v || !v.run || !(Date.now() - v.t < (v.fond ? FOND : FRAIS)) || v.n >= 3) return false; // trois coupures de suite au même endroit : l'accueil, pour ne pas tourner en rond
@@ -18300,7 +18319,7 @@ CM.BOSS_SFX = {
   App.onVisibility = function () { const r = vis0.call(this); if (document.hidden) this.noteEnJeu(true); return r; };
   // une manche commencée, finie ou quittée : la note suit tout de suite
   const manche0 = App.beginRound;
-  App.beginRound = function (...a) { const m = this.midRound(), v = m && m.vif, r = manche0.apply(this, a); if (v && this.mode === 'play' && this.game) this.game.reprendVif(v); return r; };
+  App.beginRound = function (...a) { const m = this.midRound(), v = m && m.vif, r = manche0.apply(this, a); if (v && this.mode === 'play' && this.game) { this.game.reprendVif(v); UI.updateHud(0, true); } return r; }; // le bonus et la protection repris s'affichent tout de suite, même en pause
   for (const k of ['beginRound', 'toTitle']) { const f = App[k]; App[k] = function (...a) { const r = f.apply(this, a); this.noteEnJeu(); return r; }; }
 })();
 

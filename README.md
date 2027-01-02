@@ -1,4 +1,4 @@
-# Comète — Flipper roguelike · bêta 5.8
+# Comète — Flipper roguelike · bêta 5.8.1
 
 > Le jeu est une **bêta** : il ne s'appellera « version » que lorsque tout aura été essayé, une course complète comprise (`D.BETA` dans `src/05b_content.js`).
 
@@ -47,6 +47,13 @@ La course en cours et la progression sont conservées, quelle que soit la versio
 | Secousse | Coup sec à la tablette, ou glissement rapide vers le haut (attention au TILT) | ↑ |
 | Pouvoir du héros | Rien à toucher : il part tout seul | — |
 | Pause | Bouton ❚❚ | Échap |
+
+## Correction de la bêta 5.8.1
+
+- **TILT** : recharger la page ou fermer l'application ne l'efface plus. La bille reste perdue, et son bonus aussi (sauf avec l'Amortisseur).
+- **Charmes** : ce qu'un charme utilisé avait encore à donner est gardé après une coupure. Cela vaut pour le Bouclier, la Surcharge, Chronos, le Rempart, la Pluie d'or, et pour les billes de l'Essaim et de la Comète jumelle.
+- **Réserve de bonus** : elle s'affiche dès le retour dans la partie, sans attendre Reprendre.
+- **Partie libre, écran couché** : le tableau des scores est à gauche, les héros et le bouton Jouer à droite. Plus rien à faire défiler sur tablette.
 
 ## Nouveautés de la bêta 5.8 — « Nouveau départ »
 
